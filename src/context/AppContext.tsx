@@ -63,6 +63,7 @@ interface AppContextValue {
   createPost: (post: Omit<CommunityPost, 'id' | 'createdAt' | 'likes' | 'comments' | 'shares'>) => void;
   toggleLikePost: (postId: string) => void;
   toggleBookmarkPost: (postId: string) => void;
+  sharePost: (postId: string) => void;
   addComment: (postId: string, content: string) => void;
   deletePostAdmin: (postId: string) => void;
   groups: CommunityGroup[];
@@ -119,10 +120,6 @@ interface AppContextValue {
   setSearchQuery: (q: string) => void;
   recentSearches: string[];
   runGlobalSearch: (q: string) => void;
-
-  // AI Drawer shortcut
-  aiDrawerOpen: boolean;
-  setAiDrawerOpen: (open: boolean) => void;
 }
 
 const DEFAULT_USER: UserProfile = {
@@ -291,7 +288,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [notifications, setNotifications] = useState<NotificationEntry[]>(INITIAL_NOTIFICATIONS);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [recentSearches, setRecentSearches] = useState<string[]>(['Nmap', 'SQL Injection', 'Linux Permissions', 'Kali']);
-  const [aiDrawerOpen, setAiDrawerOpen] = useState<boolean>(false);
 
   useEffect(() => {
     localStorage.setItem('cyberhub_lang', language);
@@ -401,6 +397,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const toggleBookmarkPost = (postId: string) => {
     setPosts((prev) =>
       prev.map((p) => (p.id === postId ? { ...p, bookmarkedByMe: !p.bookmarkedByMe } : p))
+    );
+  };
+
+  const sharePost = (postId: string) => {
+    setPosts((prev) =>
+      prev.map((p) => (p.id === postId ? { ...p, shares: p.shares + 1 } : p))
     );
   };
 
@@ -689,6 +691,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         createPost,
         toggleLikePost,
         toggleBookmarkPost,
+        sharePost,
         addComment,
         deletePostAdmin,
         groups,
@@ -731,8 +734,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setSearchQuery,
         recentSearches,
         runGlobalSearch,
-        aiDrawerOpen,
-        setAiDrawerOpen,
       }}
     >
       {children}

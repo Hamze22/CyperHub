@@ -35,8 +35,8 @@ export const LandingPage: React.FC = () => {
 
   const features = [
     {
-      title: 'AI Cybersecurity Academy',
-      desc: 'Step-by-step text lessons with diagrams, code blocks, and an AI Tutor supporting English & Somali explanations.',
+      title: 'Cybersecurity Academy',
+      desc: 'Step-by-step video lessons, diagrams, code blocks, and slides supporting English & Somali explanations.',
       icon: GraduationCap,
       color: 'text-[#0B5FFF] bg-[#EFF4FD]',
       page: 'academy' as const,
@@ -89,7 +89,7 @@ export const LandingPage: React.FC = () => {
     { num: '01', title: 'Create a free account', desc: 'Join in seconds with your learning profile and security interest.' },
     { num: '02', title: 'Join the cybersecurity community', desc: 'Connect with peers, browse discussions, and ask questions.' },
     { num: '03', title: 'Explore learning materials & terminals', desc: 'Read Academy lessons and test simulated terminal commands.' },
-    { num: '04', title: 'Upgrade to Premium', desc: 'Unlock full AI Tutor, labs, pentest tools, and exams for $10/year.' },
+    { num: '04', title: 'Upgrade to Premium', desc: 'Unlock full Academy tracks, labs, pentest tools, and exams for $10/year.' },
     { num: '05', title: 'Learn, practice and earn certificates', desc: 'Complete courses & labs to earn verifiable CyberHub certificates.' },
   ];
 
@@ -97,7 +97,7 @@ export const LandingPage: React.FC = () => {
     { feature: 'Community Access (Posts, Comments & Groups)', free: true, premium: true },
     { feature: 'User Profile & Direct Connections', free: true, premium: true },
     { feature: 'Limited Terminal Demonstration', free: true, premium: true },
-    { feature: 'Full AI Academy & AI Learning Assistant', free: false, premium: true },
+    { feature: 'Full Cybersecurity Academy & Guided Slides', free: false, premium: true },
     { feature: 'Advanced Multi-OS Terminal Access', free: false, premium: true },
     { feature: 'Full Penetration Testing Tools Library', free: false, premium: true },
     { feature: 'Interactive Cyber Labs & CTF Challenges', free: false, premium: true },

@@ -2,7 +2,6 @@ import React, { useState, useRef, useEffect } from 'react';
 import {
   Search,
   Bell,
-  Sparkles,
   Menu,
   ChevronDown,
   User,
@@ -14,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { SafeImage, CyberLogo } from '../ui/Primitives';
+import { PWAInstallButton } from '../ui/PWAInstallButton';
 import { t } from '../../data/i18n';
 
 interface TopBarProps {
@@ -25,7 +25,6 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenSidebar }) => {
     user,
     language,
     setLanguage,
-    currentPage,
     navigate,
     notifications,
     unreadNotificationsCount,
@@ -34,7 +33,6 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenSidebar }) => {
     searchQuery,
     setSearchQuery,
     runGlobalSearch,
-    setAiDrawerOpen,
     logoutDemo,
   } = useApp();
 
@@ -136,17 +134,8 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenSidebar }) => {
           <span>{language.toUpperCase()}</span>
         </button>
 
-        {/* AI Assistant Drawer Shortcut (hidden on Terminal page to keep Terminal standalone) */}
-        {currentPage !== 'terminal' && (
-          <button
-            onClick={() => setAiDrawerOpen(true)}
-            aria-label="Open CyberHub AI Assistant"
-            className="min-h-[40px] px-2.5 sm:px-3.5 flex items-center gap-1.5 rounded-xl bg-[#EFF4FD] border border-[#0B5FFF]/25 text-[#0B5FFF] hover:bg-[#E2EBFA] text-xs font-bold transition-colors"
-          >
-            <Sparkles className="w-4 h-4" />
-            <span className="hidden md:inline">AI Tutor</span>
-          </button>
-        )}
+        {/* Add to Home Screen / PWA Install Button */}
+        <PWAInstallButton />
 
         {/* Notifications */}
         <div ref={notifRef} className="relative">

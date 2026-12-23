@@ -413,7 +413,7 @@ export const DashboardHome: React.FC = () => {
                 </div>
                 <div className="space-y-1.5">
                   <div className="font-bold text-[#0B5FFF] flex items-center gap-1"><Crown className="w-3.5 h-3.5 text-[#D97706]" /> Premium</div>
-                  <div className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-[#0E9F6E]" /> AI Academy</div>
+                  <div className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-[#0E9F6E]" /> CyberHub Academy</div>
                   <div className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-[#0E9F6E]" /> Labs & Certs</div>
                 </div>
               </div>

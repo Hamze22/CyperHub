@@ -5,7 +5,6 @@ import {
   MessageSquareWarning,
   BookOpen,
   FileText,
-  Sparkles,
   Terminal,
   FlaskConical,
   Wrench,
@@ -31,7 +30,6 @@ type AdminTab =
   | 'moderation'
   | 'courses'
   | 'lessons'
-  | 'ai'
   | 'terminals'
   | 'labs'
   | 'tools'
@@ -85,7 +83,6 @@ export const AdminView: React.FC = () => {
     { id: 'moderation', label: 'Moderation', icon: MessageSquareWarning },
     { id: 'courses', label: 'Courses', icon: BookOpen },
     { id: 'lessons', label: 'Lessons', icon: FileText },
-    { id: 'ai', label: 'AI Content', icon: Sparkles },
     { id: 'terminals', label: 'Terminals', icon: Terminal },
     { id: 'labs', label: 'Labs', icon: FlaskConical },
     { id: 'tools', label: 'Tools', icon: Wrench },
@@ -155,7 +152,7 @@ export const AdminView: React.FC = () => {
     };
     addCourse(newCourse);
     setCourseTitle('');
-    notifyAdmin('New course added to AI Academy!');
+    notifyAdmin('New course added to CyberHub Academy!');
   };
 
   const handleAddQuiz = (e: React.FormEvent) => {
@@ -393,7 +390,6 @@ export const AdminView: React.FC = () => {
               <h2 className="text-base font-bold text-[#0F172A] capitalize">{activeTab} Management (Sample Data)</h2>
               <div className="text-xs text-[#5A6B89] space-y-2">
                 {activeTab === 'lessons' && <p>Total active structured text lessons across courses: {courses.reduce((s, c) => s + c.modules.reduce((ms, m) => ms + m.lessons.length, 0), 0)}.</p>}
-                {activeTab === 'ai' && <p>AI Tutor & AI Terminal Assistant route via `/api/ai/agent` with bilingual EN/SO support and offline intelligence fallback.</p>}
                 {activeTab === 'terminals' && <p>Configured simulated environments ({TERMINAL_ENVIRONMENTS.length}): {TERMINAL_ENVIRONMENTS.map((e) => e.shortName).join(', ')}.</p>}
                 {activeTab === 'labs' && <p>{labs.length} interactive Cyber Labs & CTF challenges configured with answer validation.</p>}
                 {activeTab === 'tools' && <p>{tools.length} penetration testing tools documented across 10 security categories.</p>}

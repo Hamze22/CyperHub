@@ -124,10 +124,10 @@ export const INITIAL_POSTS: CommunityPost[] = [
     authorCountry: 'Global',
     type: 'Announcement',
     category: 'Platform',
-    tags: ['AISecurity', 'NewLabs', 'SomaliSupport'],
-    title: 'New AI Security Lab & Somali AI Tutor translations live!',
+    tags: ['EthicalHacking', 'KaliLinux', 'Somali'],
+    title: 'Koorsada labaad ee Ethical Hacking & Cyber Security waa diyaar!',
     content:
-      'We just added the AI Security & Prompt Injection track plus bilingual English & Somali explanations inside the AI Tutor sidebar. Test it inside any Academy lesson!',
+      'Waxaan ku soo darnay Akadeemiyada CyberHub koorsada cusub ee Ethical Hacking & Cyber Security oo Af-Soomaali ah (10 cashar oo dhammaystiran). Ka bilow Kali Linux Masterclass ilaa diyaarinta Lab-kaaga iyo casharrada dhabta ah!',
     createdAt: '1d ago',
     likes: 64,
     likedByMe: false,

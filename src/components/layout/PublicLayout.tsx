@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Menu, X, Globe, ArrowRight } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { CyberLogo } from '../ui/Primitives';
+import { PWAInstallButton } from '../ui/PWAInstallButton';
 import { AppPage } from '../../types';
 
 export const PublicHeader: React.FC = () => {
@@ -45,6 +46,7 @@ export const PublicHeader: React.FC = () => {
 
         {/* Desktop actions */}
         <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+          <PWAInstallButton />
           <button
             onClick={() => setLanguage(language === 'en' ? 'so' : 'en')}
             className="flex items-center gap-1.5 px-3 h-10 rounded-xl bg-[#F4F7FC] border border-[#E2E8F0] text-xs font-bold text-[#0F172A] hover:border-[#0B5FFF]/40 transition-colors"
@@ -151,14 +153,14 @@ export const PublicFooter: React.FC = () => {
           <div className="space-y-3">
             <CyberLogo />
             <p className="text-xs text-[#5A6B89] leading-relaxed">
-              Global cybersecurity community & AI-powered learning platform. Practice safely inside simulated labs and build verified security skills.
+              Global cybersecurity community & interactive learning platform. Practice safely inside simulated labs and build verified security skills.
             </p>
           </div>
 
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#0F172A] mb-3">Platform</h4>
             <ul className="space-y-2 text-xs text-[#5A6B89]">
-              <li><button onClick={() => navigate('academy')} className="hover:text-[#0B5FFF]">AI Academy</button></li>
+              <li><button onClick={() => navigate('academy')} className="hover:text-[#0B5FFF]">CyberHub Academy</button></li>
               <li><button onClick={() => navigate('labs')} className="hover:text-[#0B5FFF]">Cyber Labs</button></li>
               <li><button onClick={() => navigate('tools')} className="hover:text-[#0B5FFF]">Pentest Tools</button></li>
               <li><button onClick={() => navigate('pricing')} className="hover:text-[#0B5FFF]">Pricing ($10/Year)</button></li>

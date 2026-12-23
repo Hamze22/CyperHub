@@ -77,12 +77,12 @@ export const PricingView: React.FC = () => {
               <div className="text-3xl font-bold text-[#0F172A] mt-1 tabular-nums">
                 $10 <span className="text-sm font-normal text-[#5A6B89]">/ Year</span>
               </div>
-              <p className="text-xs text-[#5A6B89] mt-1">Full access to AI Academy, Labs, Tools & Certificates</p>
+              <p className="text-xs text-[#5A6B89] mt-1">Full access to Academy, Labs, Tools & Certificates</p>
             </div>
             <Crown className="w-7 h-7 text-[#D97706]" />
           </div>
           <ul className="space-y-2.5 text-xs sm:text-sm text-[#0F172A]">
-            <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#0E9F6E]" /> Full AI Academy & AI Tutor (English & Somali)</li>
+            <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#0E9F6E]" /> Full Cybersecurity Academy & Slides (English & Somali)</li>
             <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#0E9F6E]" /> Advanced multi-OS simulated terminals</li>
             <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#0E9F6E]" /> All 21 Penetration Testing Tools & 12 Lab tracks</li>
             <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#0E9F6E]" /> Full Quizzes, Exams & Completion Certificates</li>

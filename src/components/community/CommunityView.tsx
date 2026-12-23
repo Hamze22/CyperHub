@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
-  Heart,
-  MessageSquare,
+  ThumbsUp,
+  MessageCircle,
   Bookmark,
   Share2,
   Flag,
@@ -9,7 +9,6 @@ import {
   Users,
   Search,
   Code2,
-  Image as ImageIcon,
   UserPlus,
   UserCheck,
   Mail,
@@ -25,6 +24,7 @@ export const CommunityView: React.FC = () => {
     createPost,
     toggleLikePost,
     toggleBookmarkPost,
+    sharePost,
     addComment,
     groups,
     toggleJoinGroup,
@@ -40,19 +40,17 @@ export const CommunityView: React.FC = () => {
     'Latest' | 'Popular' | 'Following' | 'Q&A' | 'Discussions' | 'Announcements' | 'Challenges'
   >('Latest');
 
-  // Post composer
-  const [title, setTitle] = useState('');
+  // Facebook-style text-only composer (no images)
   const [content, setContent] = useState('');
   const [postType, setPostType] = useState<CommunityPost['type']>('Discussion');
   const [category, setCategory] = useState('Web Security');
-  const [tagsText, setTagsText] = useState('owasp, learning');
   const [codeSnippet, setCodeSnippet] = useState('');
   const [showCodeInput, setShowCodeInput] = useState(false);
-  const [includeSampleImg, setIncludeSampleImg] = useState(false);
 
   // Interactions
   const [expandedPostId, setExpandedPostId] = useState<string | null>(posts[0]?.id || null);
   const [commentInputs, setCommentInputs] = useState<Record<string, string>>({});
+  const commentInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
   const [toast, setToast] = useState('');
   const [reportModalPost, setReportModalPost] = useState<CommunityPost | null>(null);
   const [reportReason, setReportReason] = useState('Off-topic or spam');
@@ -61,6 +59,8 @@ export const CommunityView: React.FC = () => {
   const [activeDmId, setActiveDmId] = useState(dms[0]?.id || '');
   const [dmInput, setDmInput] = useState('');
 
+  const firstName = user.fullName.split(' ')[0] || user.username;
+
   const showToast = (msg: string) => {
     setToast(msg);
     setTimeout(() => setToast(''), 2600);
@@ -68,7 +68,7 @@ export const CommunityView: React.FC = () => {
 
   const handleCreatePost = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title.trim() || !content.trim()) return;
+    if (!content.trim()) return;
     createPost({
       authorId: user.id,
       authorName: user.fullName,
@@ -78,21 +78,46 @@ export const CommunityView: React.FC = () => {
       authorCountry: user.country,
       type: postType,
       category,
-      tags: tagsText
-        .split(',')
-        .map((t) => t.trim())
-        .filter(Boolean),
-      title: title.trim(),
+      tags: [],
+      title: '',
       content: content.trim(),
       codeSnippet: showCodeInput && codeSnippet.trim() ? codeSnippet.trim() : undefined,
-      imagePreview: includeSampleImg ? '/src/assets/images/course_web_security_1794945377421.jpg' : undefined,
     });
-    setTitle('');
     setContent('');
     setCodeSnippet('');
     setShowCodeInput(false);
-    setIncludeSampleImg(false);
-    showToast('Post published to CyberHub Community!');
+    showToast('Qoraalkaaga waa la soo dhigay!');
+  };
+
+  const handleSharePost = async (post: CommunityPost) => {
+    sharePost(post.id);
+    const shareText = post.title ? `${post.title}\n\n${post.content}` : post.content;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: post.authorName,
+          text: shareText,
+          url: window.location.href,
+        });
+        showToast('Qoraalka waa la wadaagay!');
+        return;
+      } catch {
+        // Fallback to clipboard copy
+      }
+    }
+    try {
+      await navigator.clipboard?.writeText(`${shareText}\n\n${window.location.href}`);
+    } catch {
+      // Ignore clipboard failures
+    }
+    showToast('Link-ka qoraalka waa la koobiyay!');
+  };
+
+  const handleFocusComment = (postId: string) => {
+    setExpandedPostId(postId);
+    setTimeout(() => {
+      commentInputRefs.current[postId]?.focus();
+    }, 60);
   };
 
   const filteredPosts = posts
@@ -130,8 +155,10 @@ export const CommunityView: React.FC = () => {
       {/* Header & Top Switcher */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">Cybersecurity Community</h1>
-          <p className="text-xs text-[#5A6B89] mt-1">Share write-ups, ask questions, join study groups, and connect with learners worldwide.</p>
+          <h1 className="text-2xl font-bold text-[#0F172A]">Bulshada CyberHub</h1>
+          <p className="text-xs text-[#5A6B89] mt-1">
+            Qor fikradahaaga, weydii su’aalo, oo ka qaybgal doodaha amniga internet-ka (Like · Comment · Share).
+          </p>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
@@ -156,47 +183,47 @@ export const CommunityView: React.FC = () => {
         </div>
       </div>
 
-      {/* FEED SECTION */}
+      {/* FEED SECTION (Facebook-style text-only feed) */}
       {section === 'feed' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-8 space-y-5">
-            {/* Post Composer */}
-            <form onSubmit={handleCreatePost} className="cyber-card p-5 space-y-3.5">
-              <div className="flex items-center gap-3">
-                <SafeImage src={user.avatar} alt={user.fullName} className="w-9 h-9 rounded-full object-cover" />
-                <input
-                  type="text"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder="Post headline (e.g., How I solved the SQLi lab)..."
-                  className="flex-1 h-10 px-3.5 rounded-xl bg-[#F4F7FC] border border-[#E2E8F0] text-sm text-[#0F172A] focus:outline-none focus:border-[#0B5FFF]"
+          <div className="lg:col-span-8 space-y-4">
+            {/* Facebook-style Text Composer (Zero images) */}
+            <form onSubmit={handleCreatePost} className="cyber-card p-4 sm:p-5 space-y-3">
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#0B5FFF] text-white font-bold text-sm flex items-center justify-center shrink-0">
+                  {user.fullName
+                    .split(' ')
+                    .map((w) => w[0])
+                    .join('')
+                    .slice(0, 2)
+                    .toUpperCase()}
+                </div>
+
+                <textarea
+                  rows={3}
+                  value={content}
+                  onChange={(e) => setContent(e.target.value)}
+                  placeholder={`Maxaa maskaxdaada ku jira, ${firstName}? Qor su'aal, talo, ama waxaad maanta baratay...`}
+                  className="flex-1 p-3.5 rounded-2xl bg-[#F0F2F5] border border-transparent text-sm text-[#0F172A] placeholder-[#64748B] focus:outline-none focus:border-[#0B5FFF]/40 focus:bg-white transition-colors resize-none"
                 />
               </div>
-
-              <textarea
-                rows={3}
-                value={content}
-                onChange={(e) => setContent(e.target.value)}
-                placeholder="Share a tip, ask a cybersecurity question, or post your study progress..."
-                className="w-full p-3.5 rounded-xl bg-[#F4F7FC] border border-[#E2E8F0] text-sm text-[#0F172A] placeholder-[#64748B] focus:outline-none focus:border-[#0B5FFF] focus:bg-white transition-colors"
-              />
 
               {showCodeInput && (
                 <textarea
                   rows={3}
                   value={codeSnippet}
                   onChange={(e) => setCodeSnippet(e.target.value)}
-                  placeholder="Paste bash command or code snippet..."
+                  placeholder="Ku dar amar terminal ama code snippet..."
                   className="w-full p-3 rounded-xl bg-[#0A1324] border border-[#0B5FFF]/40 font-mono text-xs text-[#38BDF8] placeholder-[#64748B]"
                 />
               )}
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-[#E2E8F0]">
                 <div className="flex flex-wrap items-center gap-2">
                   <select
                     value={postType}
                     onChange={(e) => setPostType(e.target.value as CommunityPost['type'])}
-                    className="h-9 px-2.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#0F172A]"
+                    className="h-9 px-2.5 rounded-xl bg-[#F0F2F5] text-xs font-semibold text-[#0F172A] focus:outline-none"
                   >
                     <option value="Discussion">Discussion</option>
                     <option value="Question">Question</option>
@@ -206,49 +233,35 @@ export const CommunityView: React.FC = () => {
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="h-9 px-2.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#0F172A]"
+                    className="h-9 px-2.5 rounded-xl bg-[#F0F2F5] text-xs font-semibold text-[#0F172A] focus:outline-none"
                   >
                     <option>Web Security</option>
+                    <option>Ethical Hacking</option>
                     <option>Linux</option>
                     <option>Networking</option>
-                    <option>Ethical Hacking</option>
                     <option>CTF</option>
                   </select>
-                  <input
-                    type="text"
-                    value={tagsText}
-                    onChange={(e) => setTagsText(e.target.value)}
-                    placeholder="tags..."
-                    className="h-9 w-32 px-2.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#5A6B89]"
-                  />
                   <button
                     type="button"
                     onClick={() => setShowCodeInput((v) => !v)}
-                    className={`h-9 px-2.5 rounded-lg border text-xs flex items-center gap-1 ${
-                      showCodeInput ? 'bg-[#0B5FFF]/20 border-[#0B5FFF] text-[#0F172A]' : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#5A6B89]'
+                    className={`h-9 px-3 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors ${
+                      showCodeInput
+                        ? 'bg-[#EFF4FD] text-[#0B5FFF] border border-[#0B5FFF]/30'
+                        : 'bg-[#F0F2F5] text-[#5A6B89] hover:text-[#0F172A]'
                     }`}
                   >
                     <Code2 className="w-3.5 h-3.5" />
                     Code
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setIncludeSampleImg((v) => !v)}
-                    className={`h-9 px-2.5 rounded-lg border text-xs flex items-center gap-1 ${
-                      includeSampleImg ? 'bg-[#0B5FFF]/20 border-[#0B5FFF] text-[#0F172A]' : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#5A6B89]'
-                    }`}
-                  >
-                    <ImageIcon className="w-3.5 h-3.5" />
-                    Image
-                  </button>
                 </div>
 
                 <button
                   type="submit"
-                  className="px-4 h-9 rounded-xl cyber-gradient-btn text-white text-xs font-semibold flex items-center gap-1.5"
+                  disabled={!content.trim()}
+                  className="px-5 h-9 rounded-xl cyber-gradient-btn disabled:opacity-50 text-white text-xs font-bold flex items-center gap-1.5"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  Publish
+                  Post
                 </button>
               </div>
             </form>
@@ -260,7 +273,7 @@ export const CommunityView: React.FC = () => {
                   <button
                     key={tab}
                     onClick={() => setFeedFilter(tab)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${
+                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
                       feedFilter === tab
                         ? 'bg-[#0B5FFF] text-white'
                         : 'bg-white border border-[#E2E8F0] text-[#5A6B89] hover:text-[#0F172A]'
@@ -272,42 +285,72 @@ export const CommunityView: React.FC = () => {
               )}
             </div>
 
-            {/* Posts */}
+            {/* Text-Only Facebook-Style Posts */}
             <div className="space-y-4">
               {filteredPosts.map((post) => {
                 const isExpanded = expandedPostId === post.id;
+                const initials = post.authorName
+                  .split(' ')
+                  .map((w) => w[0])
+                  .join('')
+                  .slice(0, 2)
+                  .toUpperCase();
+
                 return (
-                  <article key={post.id} className="cyber-card p-5 space-y-3.5">
+                  <article key={post.id} className="cyber-card p-4 sm:p-5 space-y-3">
+                    {/* Post Author Header */}
                     <div className="flex items-start justify-between gap-3">
                       <button
+                        type="button"
                         onClick={() => {
                           const found = communityUsers.find((u) => u.username === post.authorUsername);
                           if (found) setSelectedMember(found);
                         }}
                         className="flex items-center gap-3 text-left group"
                       >
-                        <SafeImage src={post.authorAvatar} alt={post.authorName} className="w-10 h-10 rounded-full object-cover" />
+                        <div className="w-10 h-10 rounded-full bg-[#EFF4FD] border border-[#0B5FFF]/20 text-[#0B5FFF] font-extrabold text-xs flex items-center justify-center shrink-0">
+                          {initials}
+                        </div>
                         <div>
-                          <div className="text-sm font-semibold text-[#0F172A] group-hover:text-[#0B5FFF] transition-colors">
+                          <div className="text-sm font-bold text-[#0F172A] group-hover:text-[#0B5FFF] transition-colors">
                             {post.authorName}
                           </div>
                           <div className="text-xs text-[#5A6B89]">
-                            @{post.authorUsername} · {post.createdAt} · {post.category} · {post.type}
+                            {post.createdAt} · {post.category} · {post.type}
                           </div>
                         </div>
                       </button>
-                      <button
-                        onClick={() => setReportModalPost(post)}
-                        aria-label="Report post"
-                        className="text-[#5A6B89] hover:text-[#D97706] p-1.5 rounded-lg"
-                      >
-                        <Flag className="w-4 h-4" />
-                      </button>
+
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => toggleBookmarkPost(post.id)}
+                          aria-label="Save post"
+                          className={`p-1.5 rounded-lg transition-colors ${
+                            post.bookmarkedByMe ? 'text-[#0B5FFF] bg-[#EFF4FD]' : 'text-[#5A6B89] hover:bg-[#F0F2F5]'
+                          }`}
+                        >
+                          <Bookmark className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setReportModalPost(post)}
+                          aria-label="Report post"
+                          className="text-[#5A6B89] hover:text-[#D97706] hover:bg-[#F0F2F5] p-1.5 rounded-lg transition-colors"
+                        >
+                          <Flag className="w-4 h-4" />
+                        </button>
+                      </div>
                     </div>
 
-                    <div>
-                      <h3 className="text-base font-semibold text-[#0F172A]">{post.title}</h3>
-                      <p className="text-xs sm:text-sm text-[#5A6B89] mt-1.5 leading-relaxed">{post.content}</p>
+                    {/* Pure Text Post Body (No images) */}
+                    <div className="space-y-1.5">
+                      {post.title && (
+                        <h3 className="text-base font-bold text-[#0F172A] leading-snug">{post.title}</h3>
+                      )}
+                      <p className="text-sm sm:text-[15px] text-[#0F172A] leading-relaxed whitespace-pre-line">
+                        {post.content}
+                      </p>
                     </div>
 
                     {post.codeSnippet && (
@@ -316,67 +359,89 @@ export const CommunityView: React.FC = () => {
                       </pre>
                     )}
 
-                    {post.imagePreview && (
-                      <div className="rounded-xl overflow-hidden border border-[#E2E8F0]">
-                        <SafeImage src={post.imagePreview} alt={post.title} className="w-full max-h-56 object-cover" />
-                      </div>
-                    )}
-
                     {post.tags.length > 0 && (
-                      <div className="text-xs text-[#0B5FFF] font-mono">
-                        {post.tags.map((tag) => `#${tag}`).join('  ·  ')}
+                      <div className="text-xs text-[#0B5FFF] font-semibold">
+                        {post.tags.map((tag) => `#${tag}`).join('  ')}
                       </div>
                     )}
 
-                    <div className="pt-2 border-t border-[#E2E8F0] flex items-center justify-between text-xs text-[#5A6B89]">
-                      <div className="flex items-center gap-5">
-                        <button
-                          onClick={() => toggleLikePost(post.id)}
-                          className={`flex items-center gap-1.5 hover:text-[#D97706] ${post.likedByMe ? 'text-[#D97706]' : ''}`}
-                        >
-                          <Heart className="w-4 h-4" />
-                          <span className="tabular-nums">{post.likes}</span>
-                        </button>
-                        <button
-                          onClick={() => setExpandedPostId(isExpanded ? null : post.id)}
-                          className="flex items-center gap-1.5 hover:text-[#0B5FFF]"
-                        >
-                          <MessageSquare className="w-4 h-4" />
-                          <span className="tabular-nums">{post.comments.length}</span>
-                        </button>
-                        <button
-                          onClick={() => {
-                            navigator.clipboard?.writeText(window.location.href);
-                            showToast('Post link copied to clipboard!');
-                          }}
-                          className="flex items-center gap-1.5 hover:text-[#0F172A]"
-                        >
-                          <Share2 className="w-4 h-4" />
-                          <span className="tabular-nums">{post.shares}</span>
-                        </button>
-                      </div>
+                    {/* Facebook-Style Counts Row */}
+                    <div className="flex items-center justify-between text-xs text-[#5A6B89] pt-1">
                       <button
-                        onClick={() => toggleBookmarkPost(post.id)}
-                        className={`flex items-center gap-1 hover:text-[#0B5FFF] ${post.bookmarkedByMe ? 'text-[#0B5FFF]' : ''}`}
+                        type="button"
+                        onClick={() => toggleLikePost(post.id)}
+                        className="inline-flex items-center gap-1.5 hover:underline"
                       >
-                        <Bookmark className="w-4 h-4" />
-                        <span>{post.bookmarkedByMe ? 'Saved' : 'Save'}</span>
+                        <span className="w-5 h-5 rounded-full bg-[#0B5FFF] text-white inline-flex items-center justify-center">
+                          <ThumbsUp className="w-3 h-3" />
+                        </span>
+                        <span className="tabular-nums font-medium">{post.likes}</span>
+                      </button>
+
+                      <div className="flex items-center gap-3 tabular-nums">
+                        <button
+                          type="button"
+                          onClick={() => setExpandedPostId(isExpanded ? null : post.id)}
+                          className="hover:underline"
+                        >
+                          {post.comments.length} comment
+                        </button>
+                        <span>{post.shares} share</span>
+                      </div>
+                    </div>
+
+                    {/* Facebook-Style Equal 3-Button Action Bar: Like · Comment · Share */}
+                    <div className="grid grid-cols-3 border-t border-b border-[#E2E8F0] py-1 gap-1">
+                      <button
+                        type="button"
+                        onClick={() => toggleLikePost(post.id)}
+                        className={`flex items-center justify-center gap-2 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors ${
+                          post.likedByMe
+                            ? 'text-[#0B5FFF] bg-[#EFF4FD]'
+                            : 'text-[#5A6B89] hover:bg-[#F0F2F5] hover:text-[#0F172A]'
+                        }`}
+                      >
+                        <ThumbsUp className={`w-4 h-4 ${post.likedByMe ? 'fill-[#0B5FFF]' : ''}`} />
+                        <span>Like</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleFocusComment(post.id)}
+                        className="flex items-center justify-center gap-2 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#5A6B89] hover:bg-[#F0F2F5] hover:text-[#0F172A] transition-colors"
+                      >
+                        <MessageCircle className="w-4 h-4" />
+                        <span>Comment</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleSharePost(post)}
+                        className="flex items-center justify-center gap-2 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#5A6B89] hover:bg-[#F0F2F5] hover:text-[#0F172A] transition-colors"
+                      >
+                        <Share2 className="w-4 h-4" />
+                        <span>Share</span>
                       </button>
                     </div>
 
+                    {/* Comments & Replies */}
                     {isExpanded && (
-                      <div className="pt-3 border-t border-[#E2E8F0] space-y-3">
+                      <div className="pt-1 space-y-3">
                         {post.comments.map((c) => (
-                          <div key={c.id} className="p-3 rounded-xl bg-[#F8FAFC] space-y-1">
-                            <div className="flex items-center justify-between text-xs">
-                              <span className="font-semibold text-[#0F172A]">{c.authorName}</span>
-                              <span className="text-[#5A6B89]">{c.createdAt}</span>
+                          <div key={c.id} className="space-y-2">
+                            <div className="inline-block max-w-full rounded-2xl bg-[#F0F2F5] px-3.5 py-2.5 space-y-0.5">
+                              <div className="flex items-center gap-2 text-xs">
+                                <span className="font-bold text-[#0F172A]">{c.authorName}</span>
+                                <span className="text-[11px] text-[#5A6B89]">{c.createdAt}</span>
+                              </div>
+                              <p className="text-xs sm:text-sm text-[#0F172A] leading-relaxed">{c.content}</p>
                             </div>
-                            <p className="text-xs text-[#5A6B89]">{c.content}</p>
                             {c.replies?.map((r) => (
-                              <div key={r.id} className="mt-2 ml-4 pl-3 border-l border-[#E2E8F0] text-xs">
-                                <span className="font-semibold text-[#0B5FFF]">{r.authorName}: </span>
-                                <span className="text-[#5A6B89]">{r.content}</span>
+                              <div key={r.id} className="ml-5 pl-3 border-l-2 border-[#E2E8F0]">
+                                <div className="inline-block rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-xs">
+                                  <span className="font-bold text-[#0B5FFF]">{r.authorName} </span>
+                                  <span className="text-[#0F172A]">{r.content}</span>
+                                </div>
                               </div>
                             ))}
                           </div>
@@ -390,17 +455,33 @@ export const CommunityView: React.FC = () => {
                             addComment(post.id, val);
                             setCommentInputs((prev) => ({ ...prev, [post.id]: '' }));
                           }}
-                          className="flex gap-2"
+                          className="flex items-center gap-2 pt-1"
                         >
+                          <div className="w-8 h-8 rounded-full bg-[#0B5FFF] text-white font-bold text-[11px] flex items-center justify-center shrink-0">
+                            {user.fullName
+                              .split(' ')
+                              .map((w) => w[0])
+                              .join('')
+                              .slice(0, 2)
+                              .toUpperCase()}
+                          </div>
                           <input
+                            ref={(el) => {
+                              commentInputRefs.current[post.id] = el;
+                            }}
                             type="text"
                             value={commentInputs[post.id] || ''}
-                            onChange={(e) => setCommentInputs((prev) => ({ ...prev, [post.id]: e.target.value }))}
-                            placeholder="Write a helpful reply..."
-                            className="flex-1 h-9 px-3 rounded-xl bg-[#F4F7FC] border border-[#E2E8F0] text-xs text-[#0F172A]"
+                            onChange={(e) =>
+                              setCommentInputs((prev) => ({ ...prev, [post.id]: e.target.value }))
+                            }
+                            placeholder="Qor faallo..."
+                            className="flex-1 h-9 px-3.5 rounded-full bg-[#F0F2F5] text-xs sm:text-sm text-[#0F172A] placeholder-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#0B5FFF]/30"
                           />
-                          <button type="submit" className="px-3.5 h-9 rounded-xl bg-[#0B5FFF] text-white text-xs font-semibold">
-                            Reply
+                          <button
+                            type="submit"
+                            className="px-3.5 h-9 rounded-full bg-[#0B5FFF] hover:bg-[#004AE0] text-white text-xs font-bold shrink-0"
+                          >
+                            Dir
                           </button>
                         </form>
                       </div>
@@ -451,7 +532,14 @@ export const CommunityView: React.FC = () => {
                 {communityUsers.slice(0, 4).map((m) => (
                   <div key={m.id} className="flex items-center justify-between gap-2">
                     <button onClick={() => setSelectedMember(m)} className="flex items-center gap-2.5 text-left min-w-0">
-                      <SafeImage src={m.avatar} alt={m.fullName} className="w-8 h-8 rounded-full object-cover" />
+                      <div className="w-8 h-8 rounded-full bg-[#EFF4FD] text-[#0B5FFF] font-bold text-[11px] flex items-center justify-center shrink-0">
+                        {m.fullName
+                          .split(' ')
+                          .map((w) => w[0])
+                          .join('')
+                          .slice(0, 2)
+                          .toUpperCase()}
+                      </div>
                       <div className="min-w-0">
                         <div className="text-xs font-semibold text-[#0F172A] truncate">{m.fullName}</div>
                         <div className="text-[11px] text-[#5A6B89] truncate">{m.experienceLevel} · {m.country}</div>
@@ -519,7 +607,14 @@ export const CommunityView: React.FC = () => {
             {filteredMembers.map((m) => (
               <div key={m.id} className="cyber-card p-5 space-y-3">
                 <div className="flex items-center gap-3">
-                  <SafeImage src={m.avatar} alt={m.fullName} className="w-12 h-12 rounded-full object-cover" />
+                  <div className="w-12 h-12 rounded-full bg-[#EFF4FD] text-[#0B5FFF] font-extrabold text-sm flex items-center justify-center shrink-0">
+                    {m.fullName
+                      .split(' ')
+                      .map((w) => w[0])
+                      .join('')
+                      .slice(0, 2)
+                      .toUpperCase()}
+                  </div>
                   <div className="min-w-0">
                     <button onClick={() => setSelectedMember(m)} className="text-sm font-bold text-[#0F172A] hover:text-[#0B5FFF] truncate block">
                       {m.fullName}
@@ -632,7 +727,14 @@ export const CommunityView: React.FC = () => {
         {selectedMember && (
           <div className="space-y-4">
             <div className="flex items-center gap-4">
-              <SafeImage src={selectedMember.avatar} alt={selectedMember.fullName} className="w-16 h-16 rounded-full object-cover" />
+              <div className="w-16 h-16 rounded-full bg-[#EFF4FD] text-[#0B5FFF] font-extrabold text-lg flex items-center justify-center shrink-0">
+                {selectedMember.fullName
+                  .split(' ')
+                  .map((w) => w[0])
+                  .join('')
+                  .slice(0, 2)
+                  .toUpperCase()}
+              </div>
               <div>
                 <div className="text-base font-bold text-[#0F172A]">{selectedMember.fullName}</div>
                 <div className="text-xs text-[#5A6B89]">

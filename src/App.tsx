@@ -9,7 +9,6 @@ import { Sidebar } from './components/layout/Sidebar';
 import { TopBar } from './components/layout/TopBar';
 import { MobileBottomNav } from './components/layout/MobileBottomNav';
 import { PublicHeader, PublicFooter } from './components/layout/PublicLayout';
-import { AIAssistantDrawer } from './components/layout/AIAssistantDrawer';
 import { LandingPage } from './components/public/LandingPage';
 import { AuthPages } from './components/public/AuthPages';
 import { PublicInfoPages } from './components/public/PublicInfoPages';
@@ -126,7 +125,6 @@ const CyberHubShell: React.FC = () => {
       </div>
 
       <MobileBottomNav />
-      <AIAssistantDrawer />
     </div>
   );
 };

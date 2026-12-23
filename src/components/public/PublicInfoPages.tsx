@@ -38,7 +38,7 @@ export const PublicInfoPages: React.FC = () => {
             </div>
             <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0]">
               <div className="text-sm font-bold text-[#0F172A]">Bilingual Support</div>
-              <p className="text-xs text-[#5A6B89] mt-1">Supports English and Somali interface and AI Tutor explanations so more students can learn effectively.</p>
+              <p className="text-xs text-[#5A6B89] mt-1">Supports English and Somali interface and course explanations so more students can learn effectively.</p>
             </div>
             <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0]">
               <div className="text-sm font-bold text-[#0F172A]">Affordable Access</div>
@@ -110,8 +110,8 @@ export const PublicInfoPages: React.FC = () => {
               <p className="text-xs">The Virtual Terminal module runs deterministic frontend simulations of Ubuntu, Kali Linux, Debian, Alpine, Fedora, and PowerShell commands so learners can study command syntax safely without executing commands against real hosts.</p>
             </div>
             <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0]">
-              <h3 className="font-bold text-[#0F172A] mb-1">2. AI Tutor & Assistant</h3>
-              <p className="text-xs">When a server-side Gemini API key is configured, CyberHub AI routes requests through `/api/ai/agent`; otherwise it cleanly uses built-in structured cybersecurity explanations.</p>
+              <h3 className="font-bold text-[#0F172A] mb-1">2. Interactive Academy & Slides</h3>
+              <p className="text-xs">Every course combines structured video lessons, Somali explanations, terminal exercises, and downloadable study notes.</p>
             </div>
             <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0]">
               <h3 className="font-bold text-[#0F172A] mb-1">3. Certificates</h3>
