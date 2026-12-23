@@ -14,6 +14,7 @@ import {
   Settings,
   LifeBuoy,
   ShieldCheck,
+  HardDriveDownload,
   X,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -34,6 +35,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
     { id: 'community', label: t(language, 'navCommunity'), icon: Users },
     { id: 'academy', label: t(language, 'navAcademy'), icon: GraduationCap, match: ['course-detail', 'lesson-reader'] },
     { id: 'terminal', label: t(language, 'navTerminal'), icon: Terminal },
+    { id: 'os-downloads', label: t(language, 'navOsDownloads'), icon: HardDriveDownload },
     { id: 'labs', label: t(language, 'navLabs'), icon: FlaskConical, match: ['lab-detail'] },
     { id: 'tools', label: t(language, 'navTools'), icon: Wrench, match: ['tool-detail'] },
     { id: 'quizzes', label: t(language, 'navQuizzes'), icon: HelpCircle },

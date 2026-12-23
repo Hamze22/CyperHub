@@ -4,7 +4,7 @@ import { useApp } from '../../context/AppContext';
 import { askCyberHubAI } from '../../utils/aiClient';
 
 export const AIAssistantDrawer: React.FC = () => {
-  const { aiDrawerOpen, setAiDrawerOpen, user, language } = useApp();
+  const { aiDrawerOpen, setAiDrawerOpen, user, language, currentPage } = useApp();
   const [prompt, setPrompt] = useState('');
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState<{ role: 'user' | 'ai'; text: string }[]>([
@@ -17,7 +17,7 @@ export const AIAssistantDrawer: React.FC = () => {
     },
   ]);
 
-  if (!aiDrawerOpen) return null;
+  if (!aiDrawerOpen || currentPage === 'terminal') return null;
 
   const sendPrompt = async (customText?: string) => {
     const query = (customText ?? prompt).trim();

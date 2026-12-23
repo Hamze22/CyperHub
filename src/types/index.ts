@@ -26,6 +26,7 @@ export type AppPage =
   | 'pricing'
   | 'profile'
   | 'settings'
+  | 'os-downloads'
   | 'help'
   | 'about'
   | 'contact'
@@ -67,6 +68,10 @@ export interface LessonQuizQuestion {
 
 export interface AcademyLesson {
   id: string;
+  episodeNumber?: number;
+  videoId?: string;
+  subtitle?: string;
+  coverAccent?: 'royal' | 'emerald' | 'amber' | 'sky' | 'indigo' | 'cyan';
   title: string;
   duration: string;
   introduction: string;

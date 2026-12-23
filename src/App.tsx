@@ -4,6 +4,7 @@
  */
 import React, { useState } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
+import { LogoSplash } from './components/ui/LogoSplash';
 import { Sidebar } from './components/layout/Sidebar';
 import { TopBar } from './components/layout/TopBar';
 import { MobileBottomNav } from './components/layout/MobileBottomNav';
@@ -17,6 +18,7 @@ import { CommunityView } from './components/community/CommunityView';
 import { AcademyView } from './components/academy/AcademyView';
 import { LessonReaderView } from './components/academy/LessonReaderView';
 import { TerminalView } from './components/terminal/TerminalView';
+import { OsDownloadsView } from './components/os/OsDownloadsView';
 import { ToolsLibraryView } from './components/tools/ToolsLibraryView';
 import { CyberLabsView } from './components/labs/CyberLabsView';
 import { QuizzesView } from './components/quizzes/QuizzesView';
@@ -64,6 +66,8 @@ const CyberHubShell: React.FC = () => {
         return <LessonReaderView />;
       case 'terminal':
         return <TerminalView />;
+      case 'os-downloads':
+        return <OsDownloadsView />;
       case 'tools':
       case 'tool-detail':
         return <ToolsLibraryView />;
@@ -130,6 +134,7 @@ const CyberHubShell: React.FC = () => {
 export default function App() {
   return (
     <AppProvider>
+      <LogoSplash />
       <CyberHubShell />
     </AppProvider>
   );

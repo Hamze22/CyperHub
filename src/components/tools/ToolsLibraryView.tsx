@@ -289,7 +289,8 @@ export const ToolsLibraryView: React.FC = () => {
   };
 
   if (currentPage === 'tool-detail' && selectedTool) {
-    const relatedCourses = courses.filter((c) => selectedTool.relatedCourseIds.includes(c.id));
+    const matchedCourses = courses.filter((c) => selectedTool.relatedCourseIds.includes(c.id));
+    const relatedCourses = matchedCourses.length > 0 ? matchedCourses : courses.slice(0, 1);
     const binName = getToolBinaryName(selectedTool);
     const isUbuntu = toolOsMode === 'ubuntu';
     const srcFolder =

@@ -11,11 +11,9 @@ import {
   Check,
   X,
   CheckCircle2,
-  Shield,
-  Lock,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { SafeImage } from '../ui/Primitives';
+import { SafeImage, CyberLogo } from '../ui/Primitives';
 
 export const LandingPage: React.FC = () => {
   const { navigate, isAuthenticated } = useApp();
@@ -112,20 +110,7 @@ export const LandingPage: React.FC = () => {
       <section className="rounded-3xl cyber-hero-blue overflow-hidden p-6 sm:p-10 lg:p-14 text-white relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
           <div className="lg:col-span-7 space-y-6">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-white/15 border border-white/25 backdrop-blur-sm relative flex items-center justify-center shadow-lg">
-                <Shield className="w-7 h-7 text-white fill-white/10" />
-                <Lock className="w-3 h-3 text-[#06184C] fill-white absolute mt-0.5" />
-              </div>
-              <div>
-                <div className="text-xl font-extrabold tracking-tight leading-none">
-                  Cyber<span className="text-[#38BDF8]">Hub</span>
-                </div>
-                <div className="text-xs text-white/80 font-medium mt-1">
-                  Learn · Practice · Get Hired
-                </div>
-              </div>
-            </div>
+            <CyberLogo inverted />
 
             <div className="space-y-3">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight text-white [text-wrap:balance]">

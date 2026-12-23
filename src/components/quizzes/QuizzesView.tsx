@@ -56,7 +56,7 @@ export const QuizzesView: React.FC = () => {
     const correctCount = activeQuiz.questions.filter((q) => answers[q.id] === q.correctIndex).length;
     const scorePct = Math.round((correctCount / Math.max(1, total)) * 100);
     const passed = scorePct >= activeQuiz.passingScore;
-    const recCourse = courses.find((c) => c.id === activeQuiz.recommendedCourseId);
+    const recCourse = courses.find((c) => c.id === activeQuiz.recommendedCourseId) || courses[0];
 
     const handleSubmitQuiz = () => {
       setSubmitted(true);

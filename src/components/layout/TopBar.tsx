@@ -25,6 +25,7 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenSidebar }) => {
     user,
     language,
     setLanguage,
+    currentPage,
     navigate,
     notifications,
     unreadNotificationsCount,
@@ -95,7 +96,7 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenSidebar }) => {
           className="lg:hidden shrink-0"
           aria-label="Go to CyberHub Home"
         >
-          <CyberLogo compact size="sm" />
+          <CyberLogo size="sm" />
         </button>
 
         <form onSubmit={handleSearchSubmit} className="hidden sm:flex items-center flex-1 max-w-md relative">
@@ -135,15 +136,17 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenSidebar }) => {
           <span>{language.toUpperCase()}</span>
         </button>
 
-        {/* AI Assistant Drawer Shortcut */}
-        <button
-          onClick={() => setAiDrawerOpen(true)}
-          aria-label="Open CyberHub AI Assistant"
-          className="min-h-[40px] px-2.5 sm:px-3.5 flex items-center gap-1.5 rounded-xl bg-[#EFF4FD] border border-[#0B5FFF]/25 text-[#0B5FFF] hover:bg-[#E2EBFA] text-xs font-bold transition-colors"
-        >
-          <Sparkles className="w-4 h-4" />
-          <span className="hidden md:inline">AI Tutor</span>
-        </button>
+        {/* AI Assistant Drawer Shortcut (hidden on Terminal page to keep Terminal standalone) */}
+        {currentPage !== 'terminal' && (
+          <button
+            onClick={() => setAiDrawerOpen(true)}
+            aria-label="Open CyberHub AI Assistant"
+            className="min-h-[40px] px-2.5 sm:px-3.5 flex items-center gap-1.5 rounded-xl bg-[#EFF4FD] border border-[#0B5FFF]/25 text-[#0B5FFF] hover:bg-[#E2EBFA] text-xs font-bold transition-colors"
+          >
+            <Sparkles className="w-4 h-4" />
+            <span className="hidden md:inline">AI Tutor</span>
+          </button>
+        )}
 
         {/* Notifications */}
         <div ref={notifRef} className="relative">

@@ -1,568 +1,546 @@
 import React, { useState } from 'react';
 import {
-  BookOpen,
-  Clock,
-  Star,
-  Users,
   ArrowLeft,
   CheckCircle2,
   PlayCircle,
-  Lock,
-  Search,
-  Video,
   FileText,
-  Layers,
   Award,
   ExternalLink,
+  BookOpen,
+  Star,
+  Users,
+  Search,
   ListChecks,
+  Clock,
+  GraduationCap,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { ACADEMY_CATEGORIES, ACADEMY_CATEGORIES_SO } from '../../data/courses';
-import { Modal, SafeImage } from '../ui/Primitives';
-import { AcademyLevel, ExperienceLevel } from '../../types';
-
-const DIFFICULTY_SO: Record<'All' | ExperienceLevel, string> = {
-  All: 'Dhammaan',
-  Beginner: 'Bilow',
-  Intermediate: 'Dhexe',
-  Advanced: 'Sare',
-};
-
-const FILTER_TAB_SO: Record<'All' | 'Featured' | 'Recommended' | 'My Learning', string> = {
-  All: 'Dhammaan',
-  Featured: 'La Soo Xulay',
-  Recommended: 'Lagula Taliyay',
-  'My Learning': 'Waxbarashadayda',
-};
-
-const ACADEMY_LEVELS: {
-  id: 'All' | AcademyLevel;
-  badge: string;
-  title: string;
-  subtitle: string;
-}[] = [
-  {
-    id: 'All',
-    badge: 'DHAMMAAN',
-    title: 'Dhammaan Heerarka',
-    subtitle: 'Eeg manhajka oo dhan bilow ilaa khabiir',
-  },
-  {
-    id: 'LEVEL 01 – BEGINNER',
-    badge: 'HEERKA 01',
-    title: 'Bilow (Foundations)',
-    subtitle: 'Aasaaska Amniga, Shabakadaha, OSI & TCP/IP',
-  },
-  {
-    id: 'LEVEL 02 – INTERMEDIATE',
-    badge: 'HEERKA 02',
-    title: 'Dhexe (Technical & Ethical Hacking)',
-    subtitle: 'Linux, Kali Linux, Nmap, Web & OWASP Top 10',
-  },
-  {
-    id: 'LEVEL 03 – ADVANCED',
-    badge: 'HEERKA 03',
-    title: 'Heer Sare (Takhasusyo)',
-    subtitle: 'Pentesting, Red Team, SOC, DFIR, Malware, Cloud & DevSecOps',
-  },
-  {
-    id: 'LEVEL 04 – EXPERT',
-    badge: 'HEERKA 04',
-    title: 'Khabiir (Architecture & GRC)',
-    subtitle: 'PKI, NIST CSF 2.0, Shahaadooyin, Shaqo & AI Security',
-  },
-];
-
-function getCourseLevel(course: { academyLevel?: AcademyLevel; difficulty: ExperienceLevel }): AcademyLevel {
-  if (course.academyLevel) return course.academyLevel;
-  if (course.difficulty === 'Beginner') return 'LEVEL 01 – BEGINNER';
-  if (course.difficulty === 'Intermediate') return 'LEVEL 02 – INTERMEDIATE';
-  return 'LEVEL 03 – ADVANCED';
-}
+import { Modal } from '../ui/Primitives';
+import { CustomVideoPlayer, LessonCoverPoster } from './CustomVideoPlayer';
+import { AcademyCourse, AcademyLesson } from '../../types';
 
 export const AcademyView: React.FC = () => {
   const {
     currentPage,
     courses,
-    enrolledCourseIds,
     completedLessonIds,
     selectedCourse,
+    setSelectedCourse,
+    selectedLesson,
+    setSelectedLesson,
+    isCourseVideoActive,
+    setIsCourseVideoActive,
+    markLessonComplete,
     openCourseDetail,
     openLessonReader,
     navigate,
-    user,
   } = useApp();
 
-  const [selectedLevel, setSelectedLevel] = useState<'All' | AcademyLevel>('All');
-  const [selectedCategory, setSelectedCategory] = useState('All');
-  const [filterTab, setFilterTab] = useState<'All' | 'Featured' | 'Recommended' | 'My Learning'>('All');
-  const [difficultyFilter, setDifficultyFilter] = useState<'All' | ExperienceLevel>('All');
-  const [query, setQuery] = useState('');
-  const [videoModalOpen, setVideoModalOpen] = useState(false);
-  const [pdfModalOpen, setPdfModalOpen] = useState(false);
+  const [pdfCourse, setPdfCourse] = useState<AcademyCourse | null>(null);
+  const [lessonQuery, setLessonQuery] = useState('');
 
-  if (currentPage === 'course-detail' && selectedCourse) {
-    const allLessonIds = selectedCourse.modules.flatMap((m) => m.lessons.map((l) => l.id));
-    const completedCount = allLessonIds.filter((id) => completedLessonIds.includes(id)).length;
-    const progressPct = Math.round((completedCount / Math.max(1, allLessonIds.length)) * 100);
-    const isEnrolled = enrolledCourseIds.includes(selectedCourse.id);
-    const courseLevel = getCourseLevel(selectedCourse);
+  const activeCourse = selectedCourse || courses[0];
+  const allLessons = activeCourse ? activeCourse.modules.flatMap((m) => m.lessons) : [];
+  const activeLesson =
+    allLessons.find((l) => l.id === selectedLesson?.id) || allLessons[0];
 
+  const completedCount = allLessons.filter((l) => completedLessonIds.includes(l.id)).length;
+  const progressPct = Math.round((completedCount / Math.max(1, allLessons.length)) * 100);
+
+  const handleWatchLesson = (lesson: AcademyLesson, courseOverride?: AcademyCourse) => {
+    if (courseOverride) {
+      setSelectedCourse(courseOverride);
+    }
+    setSelectedLesson(lesson);
+    setIsCourseVideoActive(true);
+    if (currentPage !== 'course-detail') {
+      navigate('course-detail');
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const filteredModules = activeCourse
+    ? activeCourse.modules
+        .map((mod) => ({
+          ...mod,
+          lessons: mod.lessons.filter(
+            (les) =>
+              !lessonQuery.trim() ||
+              les.title.toLowerCase().includes(lessonQuery.toLowerCase()) ||
+              (les.subtitle || '').toLowerCase().includes(lessonQuery.toLowerCase())
+          ),
+        }))
+        .filter((mod) => mod.lessons.length > 0)
+    : [];
+
+  const renderLessonList = (highlightActive: boolean) => (
+    <div className="space-y-4">
+      {filteredModules.map((mod) => (
+        <div key={mod.id} className="cyber-card overflow-hidden">
+          <div className="px-4 sm:px-5 py-3.5 bg-[#F8FAFC] border-b border-[#E2E8F0] flex items-center justify-between gap-2">
+            <h3 className="text-xs sm:text-sm font-extrabold text-[#0F172A]">{mod.title}</h3>
+            <span className="text-[11px] font-semibold text-[#5A6B89] shrink-0 tabular-nums">
+              {mod.lessons.length} cashar
+            </span>
+          </div>
+
+          <div className="divide-y divide-[#E2E8F0]">
+            {mod.lessons.map((lesson) => {
+              const globalIdx = allLessons.findIndex((l) => l.id === lesson.id);
+              const epLabel = String(lesson.episodeNumber ?? globalIdx + 1).padStart(2, '0');
+              const done = completedLessonIds.includes(lesson.id);
+              const isCurrent = highlightActive && lesson.id === activeLesson?.id;
+
+              return (
+                <div
+                  key={lesson.id}
+                  className={`p-3 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
+                    isCurrent ? 'bg-[#EFF4FD]' : 'bg-white hover:bg-[#F8FAFC]'
+                  }`}
+                >
+                  <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+                    {/* Compact Mini Video Screen Thumbnail (No title overlaid on image) */}
+                    <div className="w-24 sm:w-32 shrink-0">
+                      <LessonCoverPoster
+                        lesson={lesson}
+                        index={globalIdx}
+                        size="xs"
+                        onClick={() => handleWatchLesson(lesson)}
+                      />
+                    </div>
+
+                    {/* Title & Metadata Placed Cleanly Beside the Mini Screen */}
+                    <button
+                      type="button"
+                      onClick={() => handleWatchLesson(lesson)}
+                      className="min-w-0 flex-1 text-left space-y-1 focus:outline-none"
+                    >
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                        <span className={isCurrent ? 'text-[#0B5FFF]' : 'text-[#5A6B89]'}>
+                          {isCurrent ? `Hadda Shidan · Casharka ${epLabel}` : `Casharka ${epLabel}`}
+                        </span>
+                        <span className="text-[#94A3B8]">·</span>
+                        <span className="text-[#5A6B89] font-semibold inline-flex items-center gap-1 tabular-nums">
+                          <Clock className="w-3 h-3" />
+                          {lesson.duration}
+                        </span>
+                        {done && (
+                          <>
+                            <span className="text-[#94A3B8]">·</span>
+                            <span className="text-[#0E9F6E] inline-flex items-center gap-1">
+                              <CheckCircle2 className="w-3.5 h-3.5" />
+                              La Dhammeeyay
+                            </span>
+                          </>
+                        )}
+                      </div>
+
+                      <div className="text-sm sm:text-base font-bold text-[#0F172A] leading-snug line-clamp-2">
+                        {lesson.title}
+                      </div>
+
+                      {lesson.subtitle && (
+                        <div className="text-xs text-[#5A6B89] truncate">{lesson.subtitle}</div>
+                      )}
+                    </button>
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="flex items-center gap-2 shrink-0 pl-27 sm:pl-0">
+                    <button
+                      type="button"
+                      onClick={() => handleWatchLesson(lesson)}
+                      className={`px-3.5 py-2 rounded-xl text-xs font-bold min-h-[38px] transition-colors ${
+                        isCurrent
+                          ? 'bg-[#0B5FFF] text-white'
+                          : 'bg-[#EFF4FD] hover:bg-[#E2EBFA] text-[#0B5FFF]'
+                      }`}
+                    >
+                      {isCurrent ? 'Waa Shidan Yahay' : 'Daawo'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openLessonReader(activeCourse, lesson)}
+                      className="px-3 py-2 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0B5FFF] text-xs font-semibold text-[#0F172A] min-h-[38px]"
+                    >
+                      Slides
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+
+  // COURSE DETAIL VIEW (Identical clean list & top player experience for any selected course)
+  if (currentPage === 'course-detail' && activeCourse && activeLesson) {
     return (
       <div className="space-y-6 w-full">
-        <button
-          onClick={() => navigate('academy')}
-          className="inline-flex items-center gap-2 text-xs font-medium text-[#5A6B89] hover:text-[#0F172A]"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Dib ugu noqo Akadeemiyada
-        </button>
+        {/* Top Breadcrumb & Course PDF */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              setIsCourseVideoActive(false);
+              setLessonQuery('');
+              navigate('academy');
+            }}
+            className="inline-flex items-center gap-2 text-xs font-semibold text-[#5A6B89] hover:text-[#0F172A] min-h-[36px]"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Dib ugu noqo Koorsooyinka
+          </button>
 
-        <div className="cyber-card overflow-hidden p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-7 space-y-4">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-              <span className="px-2.5 py-1 rounded-lg bg-[#0B5FFF]/20 border border-[#0B5FFF]/40 text-[#0B5FFF]">
-                {courseLevel}
-              </span>
-              <span className="text-[#0B5FFF]">
-                {ACADEMY_CATEGORIES_SO[selectedCourse.category] || selectedCourse.category} ·{' '}
-                {DIFFICULTY_SO[selectedCourse.difficulty]} · {selectedCourse.duration}
-              </span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">{selectedCourse.title}</h1>
-            <p className="text-sm text-[#5A6B89] leading-relaxed">{selectedCourse.description}</p>
-            <div className="flex flex-wrap items-center gap-4 text-xs text-[#5A6B89]">
-              <span className="flex items-center gap-1 text-[#D97706] font-semibold">
-                <Star className="w-4 h-4" /> {selectedCourse.rating}
-              </span>
-              <span className="flex items-center gap-1 tabular-nums">
-                <Users className="w-4 h-4" /> {selectedCourse.studentsCount.toLocaleString()} arday
-              </span>
-              <span>
-                Macallinka: {selectedCourse.instructor.name} ({selectedCourse.instructor.role})
-              </span>
-            </div>
+          {activeCourse.pdfUrl && (
+            <button
+              type="button"
+              onClick={() => setPdfCourse(activeCourse)}
+              className="px-3.5 py-2 rounded-xl bg-[#EFF4FD] border border-[#0B5FFF]/30 hover:border-[#0B5FFF] text-xs font-bold text-[#0B5FFF] flex items-center gap-1.5 min-h-[40px]"
+            >
+              <FileText className="w-4 h-4" />
+              Akhri Buugga (PDF)
+            </button>
+          )}
+        </div>
 
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <button
-                onClick={() => openLessonReader(selectedCourse)}
-                className="px-6 py-3 rounded-xl cyber-gradient-btn text-white text-sm font-semibold flex items-center gap-2"
-              >
-                <PlayCircle className="w-4 h-4" />
-                {isEnrolled ? 'Sii Wad Slides-ka' : 'Bilow Slides-ka'}
-              </button>
-
-              {selectedCourse.videoUrl && (
-                <button
-                  onClick={() => setVideoModalOpen(true)}
-                  className="px-5 py-3 rounded-xl bg-[#EFF4FD] border border-[#0B5FFF]/40 hover:border-[#0B5FFF] text-xs sm:text-sm font-semibold text-[#0B5FFF] flex items-center gap-2 transition-colors"
-                >
-                  <Video className="w-4 h-4" />
-                  Daawo Muuqaalka Koorsada ({selectedCourse.duration})
-                </button>
-              )}
-
-              {selectedCourse.pdfUrl && (
-                <button
-                  onClick={() => setPdfModalOpen(true)}
-                  className="px-5 py-3 rounded-xl bg-[#EFF4FD] border border-[#0B5FFF]/40 hover:border-[#0B5FFF] text-xs sm:text-sm font-semibold text-[#0F172A] flex items-center gap-2 transition-colors"
-                >
-                  <FileText className="w-4 h-4 text-[#0B5FFF]" />
-                  Akhri Buugga (PDF)
-                </button>
-              )}
-
-              <div className="text-xs text-[#5A6B89] tabular-nums">
-                Horumarka: <strong className="text-[#0E9F6E]">{progressPct}%</strong> ({completedCount}/
-                {allLessonIds.length} cashar)
+        {/* IF A LESSON HAS BEEN CLICKED: Show ONE active video at the top with its title above it */}
+        {isCourseVideoActive ? (
+          <CustomVideoPlayer
+            lesson={activeLesson}
+            allLessons={allLessons}
+            onSelectLesson={(les) => handleWatchLesson(les)}
+            isCompleted={completedLessonIds.includes(activeLesson.id)}
+            onToggleComplete={() => markLessonComplete(activeLesson.id, activeCourse.id)}
+            onOpenSlides={() => openLessonReader(activeCourse, activeLesson)}
+            onClosePlayer={() => setIsCourseVideoActive(false)}
+          />
+        ) : (
+          /* BEFORE ANY LESSON IS CLICKED: Clean International Course Overview Banner */
+          <section className="cyber-card p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-7 space-y-3.5">
+              <div className="text-xs font-mono font-bold text-[#0B5FFF] uppercase tracking-wider">
+                {activeCourse.academyLevel || 'LEVEL 01 – BEGINNER'} · {allLessons.length} CASHAR · {activeCourse.duration}
               </div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] leading-tight">
+                {activeCourse.title}
+              </h1>
+              <p className="text-xs sm:text-sm text-[#5A6B89] leading-relaxed">
+                {activeCourse.description}
+              </p>
+              <div className="flex flex-wrap items-center gap-4 text-xs text-[#5A6B89]">
+                <span className="flex items-center gap-1 text-[#D97706] font-bold">
+                  <Star className="w-4 h-4 fill-[#F59E0B]" />
+                  {activeCourse.rating}
+                </span>
+                <span className="flex items-center gap-1 tabular-nums">
+                  <Users className="w-4 h-4" />
+                  {activeCourse.studentsCount.toLocaleString()} arday
+                </span>
+                <span>
+                  Macallinka: <strong className="text-[#0F172A]">{activeCourse.instructor.name}</strong>
+                </span>
+              </div>
+
+              <div className="pt-1 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => handleWatchLesson(activeLesson)}
+                  className="px-5 py-3 rounded-xl cyber-gradient-btn text-white text-xs sm:text-sm font-bold flex items-center gap-2 min-h-[44px]"
+                >
+                  <PlayCircle className="w-4 h-4" />
+                  Bilow Casharka {String(activeLesson.episodeNumber ?? 1).padStart(2, '0')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openLessonReader(activeCourse, activeLesson)}
+                  className="px-4 py-3 rounded-xl bg-[#EFF4FD] border border-[#0B5FFF]/25 text-xs sm:text-sm font-bold text-[#0B5FFF] hover:bg-[#E2EBFA] flex items-center gap-2 min-h-[44px]"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  Slides & Tababarka
+                </button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <LessonCoverPoster
+                lesson={activeLesson}
+                index={Math.max(0, allLessons.findIndex((l) => l.id === activeLesson.id))}
+                size="lg"
+                onClick={() => handleWatchLesson(activeLesson)}
+              />
+            </div>
+          </section>
+        )}
+
+        {/* Course Progress Bar + Curriculum Search */}
+        <div className="cyber-card p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1.5 flex-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-bold text-[#0F172A]">
+                Manhajka Koorsada ({completedCount}/{allLessons.length} cashar la dhammeeyay)
+              </span>
+              <span className="font-extrabold text-[#0E9F6E] tabular-nums">{progressPct}%</span>
+            </div>
+            <div className="h-2 rounded-full bg-[#EFF4FD] overflow-hidden">
+              <div
+                className="h-full bg-gradient-to-r from-[#0B5FFF] to-[#0E9F6E] transition-all duration-300"
+                style={{ width: `${Math.max(4, progressPct)}%` }}
+              />
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl overflow-hidden border border-[#E2E8F0]">
-              <SafeImage src={selectedCourse.thumbnail} alt={selectedCourse.title} className="w-full h-56 object-cover" />
-            </div>
+          <div className="relative w-full md:w-72 shrink-0">
+            <Search className="w-4 h-4 text-[#5A6B89] absolute left-3.5 top-3" />
+            <input
+              type="text"
+              value={lessonQuery}
+              onChange={(e) => setLessonQuery(e.target.value)}
+              placeholder="Raadi cashar..."
+              className="w-full h-10 pl-10 pr-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#0F172A]"
+            />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 space-y-6">
-            <div className="cyber-card p-6 space-y-4">
-              <h2 className="text-base font-bold text-[#0F172A]">Ujeeddooyinka Waxbarashada</h2>
-              <ul className="space-y-2.5 text-xs sm:text-sm text-[#5A6B89]">
-                {selectedCourse.learningObjectives.map((obj) => (
-                  <li key={obj} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#0E9F6E] shrink-0 mt-0.5" />
-                    <span>{obj}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        {/* Clean International Curriculum List (Compact screen on left, title beside it) */}
+        {renderLessonList(isCourseVideoActive)}
 
-            {selectedCourse.prerequisites && selectedCourse.prerequisites.length > 0 && (
-              <div className="cyber-card p-6 space-y-3">
-                <h2 className="text-base font-bold text-[#0F172A] flex items-center gap-2">
-                  <ListChecks className="w-4 h-4 text-[#0B5FFF]" />
-                  Shuruudaha Hore (Prerequisites)
-                </h2>
-                <ul className="space-y-2 text-xs sm:text-sm text-[#5A6B89]">
-                  {selectedCourse.prerequisites.map((req) => (
-                    <li key={req} className="flex items-start gap-2.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#0B5FFF] shrink-0 mt-2" />
-                      <span>{req}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+        {/* Learning Objectives, Capstone & References */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div className="lg:col-span-6 cyber-card p-5 space-y-3">
+            <h3 className="text-base font-bold text-[#0F172A] flex items-center gap-2">
+              <ListChecks className="w-4 h-4 text-[#0B5FFF]" />
+              Ujeeddooyinka Koorsada
+            </h3>
+            <ul className="space-y-2 text-xs sm:text-sm text-[#5A6B89]">
+              {activeCourse.learningObjectives.map((obj) => (
+                <li key={obj} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#0E9F6E] shrink-0 mt-0.5" />
+                  <span>{obj}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            {selectedCourse.capstoneProject && (
-              <div className="cyber-card p-6 space-y-2.5 border-[#0E9F6E]/30">
-                <h2 className="text-base font-bold text-[#0E9F6E] flex items-center gap-2">
+          <div className="lg:col-span-6 space-y-4">
+            {activeCourse.capstoneProject && (
+              <div className="cyber-card p-5 space-y-2 border-[#0E9F6E]/30">
+                <h3 className="text-base font-bold text-[#0E9F6E] flex items-center gap-2">
                   <Award className="w-4 h-4" />
-                  Mashruuca Dhammaystirka (Capstone Project)
-                </h2>
+                  Mashruuca Dhammaystirka (Capstone)
+                </h3>
                 <p className="text-xs sm:text-sm text-[#5A6B89] leading-relaxed">
-                  {selectedCourse.capstoneProject}
+                  {activeCourse.capstoneProject}
                 </p>
               </div>
             )}
 
-            {selectedCourse.references && selectedCourse.references.length > 0 && (
-              <div className="cyber-card p-6 space-y-3">
-                <h2 className="text-base font-bold text-[#0F172A]">Xigashooyinka Rasmiga ah</h2>
-                <div className="flex flex-col gap-2">
-                  {selectedCourse.references.map((ref) => (
+            {activeCourse.references && activeCourse.references.length > 0 && (
+              <div className="cyber-card p-5 space-y-3">
+                <h3 className="text-sm font-bold text-[#0F172A]">Xigashooyinka Rasmiga ah</h3>
+                <div className="flex flex-wrap gap-2">
+                  {activeCourse.references.map((ref) => (
                     <a
                       key={ref.url}
                       href={ref.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#5A6B89] hover:text-[#0B5FFF] hover:border-[#0B5FFF]/40 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#5A6B89] hover:text-[#0B5FFF] hover:border-[#0B5FFF]/40 transition-colors"
                     >
-                      <span className="truncate">{ref.title}</span>
-                      <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                      <span>{ref.title}</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   ))}
                 </div>
               </div>
             )}
           </div>
-
-          <div className="lg:col-span-7 cyber-card p-6 space-y-4">
-            <h2 className="text-base font-bold text-[#0F172A]">Manhajka Koorsada & Casharrada</h2>
-            <div className="space-y-4">
-              {selectedCourse.modules.map((mod) => (
-                <div key={mod.id} className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] overflow-hidden">
-                  <div className="px-4 py-3 border-b border-[#E2E8F0] text-xs font-semibold text-[#0F172A]">
-                    {mod.title}
-                  </div>
-                  <div className="divide-y divide-[#F1F5F9]">
-                    {mod.lessons.map((lesson) => {
-                      const done = completedLessonIds.includes(lesson.id);
-                      return (
-                        <button
-                          key={lesson.id}
-                          onClick={() => openLessonReader(selectedCourse, lesson)}
-                          className="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-[#EFF4FD] transition-colors gap-3"
-                        >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <CheckCircle2 className={`w-4 h-4 shrink-0 ${done ? 'text-[#0E9F6E]' : 'text-[#5A6B89]'}`} />
-                            <div className="min-w-0">
-                              <div className="text-xs sm:text-sm text-[#0F172A] truncate">{lesson.title}</div>
-                              <div className="text-[11px] text-[#5A6B89] truncate mt-0.5">
-                                {lesson.explanation.length >= 2 ? '8–9 Slides' : '7 Slides'} · Terminaal + Imtixaan
-                              </div>
-                            </div>
-                          </div>
-                          <span className="text-xs text-[#5A6B89] shrink-0 flex items-center gap-1">
-                            <Clock className="w-3.5 h-3.5" />
-                            {lesson.duration}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
 
         <Modal
-          open={videoModalOpen && Boolean(selectedCourse.videoUrl)}
-          onClose={() => setVideoModalOpen(false)}
-          title={`${selectedCourse.title} — Muuqaalka Koorsada`}
+          open={Boolean(pdfCourse?.pdfUrl)}
+          onClose={() => setPdfCourse(null)}
+          title={`${pdfCourse?.title || ''} — Buugga PDF`}
           maxWidth="max-w-4xl"
         >
-          <div className="space-y-3">
-            <div className="aspect-video w-full rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#F4F7FC]">
-              {selectedCourse.videoUrl && (
-                <iframe
-                  src={selectedCourse.videoUrl}
-                  title={selectedCourse.title}
-                  className="w-full h-full"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              )}
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5A6B89]">
-              <span>
-                Xigasho: <strong className="text-[#0F172A]">{selectedCourse.instructor.name}</strong> —{' '}
-                {selectedCourse.instructor.role}
-              </span>
-              <span>Muddada: {selectedCourse.duration}</span>
-            </div>
-          </div>
-        </Modal>
-
-        <Modal
-          open={pdfModalOpen && Boolean(selectedCourse.pdfUrl)}
-          onClose={() => setPdfModalOpen(false)}
-          title={`${selectedCourse.title} — Buugga PDF`}
-          maxWidth="max-w-4xl"
-        >
-          <div className="space-y-3">
-            <div className="h-[70vh] w-full rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#F4F7FC]">
-              {selectedCourse.pdfUrl && (
-                <iframe
-                  src={selectedCourse.pdfUrl}
-                  title={selectedCourse.title}
-                  className="w-full h-full"
-                />
-              )}
-            </div>
+          <div className="h-[70vh] w-full rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#F4F7FC]">
+            {pdfCourse?.pdfUrl && (
+              <iframe src={pdfCourse.pdfUrl} title={pdfCourse.title} className="w-full h-full" />
+            )}
           </div>
         </Modal>
       </div>
     );
   }
 
-  // ACADEMY HOMEPAGE (AF-SOOMAALI · 4 LEVELS)
-  const filteredCourses = courses.filter((c) => {
-    const courseLevel = getCourseLevel(c);
-    if (selectedLevel !== 'All' && courseLevel !== selectedLevel) return false;
-    if (selectedCategory !== 'All' && c.category !== selectedCategory) return false;
-    if (filterTab === 'Featured' && !c.isFeatured) return false;
-    if (filterTab === 'Recommended' && !c.isRecommended) return false;
-    if (filterTab === 'My Learning' && !enrolledCourseIds.includes(c.id)) return false;
-    if (difficultyFilter !== 'All' && c.difficulty !== difficultyFilter) return false;
-    const catSomali = (ACADEMY_CATEGORIES_SO[c.category] || c.category).toLowerCase();
-    if (
-      query.trim() &&
-      !c.title.toLowerCase().includes(query.toLowerCase()) &&
-      !c.category.toLowerCase().includes(query.toLowerCase()) &&
-      !catSomali.includes(query.toLowerCase()) &&
-      !c.description.toLowerCase().includes(query.toLowerCase())
-    ) {
-      return false;
-    }
-    return true;
-  });
+  // ACADEMY HOMEPAGE: Both Official Courses Showcased Side by Side
+  const totalAcademyLessons = courses.reduce(
+    (sum, c) => sum + c.modules.reduce((mSum, m) => mSum + m.lessons.length, 0),
+    0
+  );
 
   return (
     <div className="space-y-6 w-full">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">Akadeemiyada Amniga Cyber-ka (4 Heer)</h1>
-          <p className="text-xs sm:text-sm text-[#5A6B89] mt-1">
-            Waxbarasho si fudud loo fahmi karo oo ka kooban 4 heer (Bilow ilaa Khabiir), slides muuqaal ah oo ballaaran, jaantusyo farsamo oo la xaqiijiyay, terminaal is qoraya, iyo imtixaan.
+      {/* Academy Header Banner */}
+      <section className="rounded-3xl cyber-hero-blue p-6 sm:p-8 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="space-y-2.5 max-w-2xl">
+          <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#7DD3FC] flex items-center gap-2">
+            <GraduationCap className="w-4 h-4" />
+            AKADEEMIYADA CYBERHUB · {courses.length} KOORSO · {totalAcademyLessons} CASHAR
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+            Koorsooyinka Amniga Internet-ka & Ethical Hacking
+          </h1>
+          <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
+            Dooro koorsada aad rabto si aad u gasho manhajkeeda nidaamsan, muuqaallada cashar-casharka ah, iyo slides-ka tababarka.
           </p>
         </div>
 
-        <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-[#5A6B89] absolute left-3.5 top-3" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Raadi koorsooyin..."
-            className="w-full h-10 pl-10 pr-4 rounded-xl bg-white border border-[#E2E8F0] text-xs text-[#0F172A]"
-          />
+        <div className="grid grid-cols-2 gap-3 shrink-0">
+          <div className="rounded-2xl bg-white/10 border border-white/15 px-4 py-3 text-center">
+            <div className="text-xl sm:text-2xl font-extrabold text-white tabular-nums">
+              {courses.length}
+            </div>
+            <div className="text-[11px] font-semibold text-[#BAE6FD]">Koorsooyin</div>
+          </div>
+          <div className="rounded-2xl bg-white/10 border border-white/15 px-4 py-3 text-center">
+            <div className="text-xl sm:text-2xl font-extrabold text-[#34D399] tabular-nums">
+              {completedLessonIds.length}/{totalAcademyLessons}
+            </div>
+            <div className="text-[11px] font-semibold text-[#BAE6FD]">Casharro Dhammaystiran</div>
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* 4-Level Master Academy Roadmap Selector */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        {ACADEMY_LEVELS.map((lvl) => {
-          const count =
-            lvl.id === 'All'
-              ? courses.length
-              : courses.filter((c) => getCourseLevel(c) === lvl.id).length;
-          const active = selectedLevel === lvl.id;
+      {/* Equal 2-Column Showcase Grid for Course 1 & Course 2 */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {courses.map((course, courseIdx) => {
+          const courseLessons = course.modules.flatMap((m) => m.lessons);
+          const doneCount = courseLessons.filter((l) => completedLessonIds.includes(l.id)).length;
+          const pct = Math.round((doneCount / Math.max(1, courseLessons.length)) * 100);
+          const firstOrNextLesson =
+            courseLessons.find((l) => !completedLessonIds.includes(l.id)) || courseLessons[0];
+
           return (
-            <button
-              key={lvl.id}
-              onClick={() => setSelectedLevel(lvl.id)}
-              className={`p-4 rounded-2xl text-left transition-all border flex flex-col justify-between gap-2 ${
-                active
-                  ? 'bg-gradient-to-br from-[#0B5FFF]/25 to-[#1677FF]/20 border-[#0B5FFF] shadow-lg shadow-[#0B5FFF]/10'
-                  : 'bg-white border-[#E2E8F0] hover:border-[#0B5FFF]/50'
-              }`}
+            <article
+              key={course.id}
+              className="cyber-card p-5 sm:p-6 flex flex-col justify-between gap-5 hover:border-[#0B5FFF]/40 transition-colors"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] font-mono font-bold text-[#0B5FFF] tracking-wider">
-                  {lvl.badge}
-                </span>
-                <span className="text-[11px] font-semibold text-[#0E9F6E] tabular-nums">
-                  {count} koorso
-                </span>
+              <div className="space-y-4">
+                {/* Clean Non-YouTube Course Poster (No title overlaid on image) */}
+                {firstOrNextLesson && (
+                  <LessonCoverPoster
+                    lesson={firstOrNextLesson}
+                    index={courseIdx === 0 ? 0 : 12}
+                    size="sm"
+                    onClick={() => openCourseDetail(course)}
+                  />
+                )}
+
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-mono font-bold text-[#0B5FFF] uppercase tracking-wider">
+                      {course.academyLevel || `COURSE 0${courseIdx + 1}`} · {courseLessons.length} CASHAR · {course.duration}
+                    </span>
+                    <span className="flex items-center gap-1 text-[#D97706] font-bold tabular-nums">
+                      <Star className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
+                      {course.rating}
+                    </span>
+                  </div>
+
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] leading-snug">
+                    {course.title}
+                  </h2>
+
+                  <p className="text-xs sm:text-sm text-[#5A6B89] leading-relaxed line-clamp-3">
+                    {course.description}
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-4 text-xs text-[#5A6B89] pt-0.5">
+                    <span className="flex items-center gap-1.5 tabular-nums">
+                      <Users className="w-3.5 h-3.5 text-[#0B5FFF]" />
+                      {course.studentsCount.toLocaleString()} arday
+                    </span>
+                    <span>
+                      Qaybaha: <strong className="text-[#0F172A]">{course.modules.length} Module</strong>
+                    </span>
+                    <span>
+                      Heerka: <strong className="text-[#0F172A]">{course.difficulty}</strong>
+                    </span>
+                  </div>
+                </div>
               </div>
-              <div>
-                <div className="text-xs sm:text-sm font-bold text-[#0F172A] leading-snug">{lvl.title}</div>
-                <div className="text-[11px] text-[#5A6B89] mt-0.5 line-clamp-2">{lvl.subtitle}</div>
+
+              <div className="space-y-4 pt-2 border-t border-[#E2E8F0]">
+                <div className="space-y-1.5">
+                  <div className="flex justify-between text-xs font-semibold text-[#5A6B89] tabular-nums">
+                    <span>Horumarka Koorsada</span>
+                    <span className="text-[#0E9F6E] font-bold">
+                      {pct}% ({doneCount}/{courseLessons.length})
+                    </span>
+                  </div>
+                  <div className="h-2 rounded-full bg-[#EFF4FD] overflow-hidden">
+                    <div
+                      className="h-full bg-gradient-to-r from-[#0B5FFF] to-[#0E9F6E] transition-all duration-300"
+                      style={{ width: `${Math.max(4, pct)}%` }}
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => openCourseDetail(course)}
+                    className="px-5 py-2.5 rounded-xl cyber-gradient-btn text-white text-xs sm:text-sm font-bold flex items-center gap-2 min-h-[42px]"
+                  >
+                    <PlayCircle className="w-4 h-4" />
+                    Gal Koorsada ({courseLessons.length} Cashar)
+                  </button>
+
+                  {firstOrNextLesson && (
+                    <button
+                      type="button"
+                      onClick={() => openLessonReader(course, firstOrNextLesson)}
+                      className="px-4 py-2.5 rounded-xl bg-[#EFF4FD] border border-[#0B5FFF]/25 text-xs sm:text-sm font-bold text-[#0B5FFF] hover:bg-[#E2EBFA] flex items-center gap-1.5 min-h-[42px]"
+                    >
+                      <BookOpen className="w-4 h-4" />
+                      Slides & Lab-ka
+                    </button>
+                  )}
+
+                  {course.pdfUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setPdfCourse(course)}
+                      className="px-3.5 py-2.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#0B5FFF] text-xs font-bold text-[#0F172A] flex items-center gap-1.5 min-h-[42px]"
+                    >
+                      <FileText className="w-4 h-4 text-[#0B5FFF]" />
+                      Buugga PDF
+                    </button>
+                  )}
+                </div>
               </div>
-            </button>
+            </article>
           );
         })}
       </div>
 
-      {/* Primary View Tabs & Difficulty Filter */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-1.5">
-          {(['All', 'Featured', 'Recommended', 'My Learning'] as const).map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setFilterTab(tab)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${
-                filterTab === tab
-                  ? 'bg-gradient-to-r from-[#0B5FFF] to-[#1677FF] text-white'
-                  : 'bg-white border border-[#E2E8F0] text-[#5A6B89] hover:text-[#0F172A]'
-              }`}
-            >
-              {FILTER_TAB_SO[tab]}
-            </button>
-          ))}
+      <Modal
+        open={Boolean(pdfCourse?.pdfUrl)}
+        onClose={() => setPdfCourse(null)}
+        title={`${pdfCourse?.title || ''} — Buugga PDF`}
+        maxWidth="max-w-4xl"
+      >
+        <div className="h-[70vh] w-full rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#F4F7FC]">
+          {pdfCourse?.pdfUrl && (
+            <iframe src={pdfCourse.pdfUrl} title={pdfCourse.title} className="w-full h-full" />
+          )}
         </div>
-
-        <div className="flex flex-wrap gap-1.5">
-          {(['All', 'Beginner', 'Intermediate', 'Advanced'] as const).map((lvl) => (
-            <button
-              key={lvl}
-              onClick={() => setDifficultyFilter(lvl)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium ${
-                difficultyFilter === lvl
-                  ? 'bg-[#EFF4FD] text-[#0B5FFF] border border-[#0B5FFF]/40'
-                  : 'bg-[#F8FAFC] text-[#5A6B89]'
-              }`}
-            >
-              {DIFFICULTY_SO[lvl]}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Categories Horizontal Scrollable Strip */}
-      <div className="flex gap-2 overflow-x-auto pb-2">
-        {ACADEMY_CATEGORIES.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setSelectedCategory(cat)}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
-              selectedCategory === cat
-                ? 'bg-[#0B5FFF] text-white'
-                : 'bg-white border border-[#E2E8F0] text-[#5A6B89] hover:text-[#0F172A]'
-            }`}
-          >
-            {ACADEMY_CATEGORIES_SO[cat] || cat}
-          </button>
-        ))}
-      </div>
-
-      {/* Course Grid */}
-      {filteredCourses.length === 0 ? (
-        <div className="cyber-card p-10 text-center space-y-3">
-          <BookOpen className="w-8 h-8 text-[#0B5FFF] mx-auto" />
-          <div className="text-sm font-semibold text-[#0F172A]">Ma jirto koorso u dhiganta shaandhayntaada</div>
-          <button
-            onClick={() => {
-              setSelectedLevel('All');
-              setSelectedCategory('All');
-              setFilterTab('All');
-              setDifficultyFilter('All');
-              setQuery('');
-            }}
-            className="px-4 py-2 rounded-xl bg-[#EFF4FD] text-xs font-semibold text-[#0B5FFF]"
-          >
-            Dib u Deji Shaandhaynta
-          </button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredCourses.map((course) => {
-            const lessonIds = course.modules.flatMap((m) => m.lessons.map((l) => l.id));
-            const doneCount = lessonIds.filter((id) => completedLessonIds.includes(id)).length;
-            const pct = Math.round((doneCount / Math.max(1, lessonIds.length)) * 100);
-            const lockedPreview = course.isPremium && user.membership === 'Free';
-            const courseLevel = getCourseLevel(course);
-
-            return (
-              <div
-                key={course.id}
-                className="cyber-card overflow-hidden flex flex-col justify-between hover:border-[#0B5FFF]/50 transition-colors"
-              >
-                <div>
-                  <SafeImage src={course.thumbnail} alt={course.title} className="w-full h-40 object-cover" />
-                  <div className="p-5 space-y-2.5">
-                    <div className="flex items-center justify-between gap-2 text-[11px]">
-                      <span className="text-[#0B5FFF] font-semibold truncate">
-                        {ACADEMY_CATEGORIES_SO[course.category] || course.category}
-                      </span>
-                      <span className="text-[#D97706] font-semibold tabular-nums shrink-0">{course.rating} ★</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-[10px] font-mono text-[#0E9F6E]">
-                      <Layers className="w-3 h-3" />
-                      <span>{courseLevel}</span>
-                    </div>
-                    <h3 className="text-base font-bold text-[#0F172A] leading-snug">{course.title}</h3>
-                    <p className="text-xs text-[#5A6B89] line-clamp-2">{course.description}</p>
-                    <div className="text-[11px] text-[#5A6B89] pt-1 flex items-center justify-between gap-2">
-                      <span>
-                        {DIFFICULTY_SO[course.difficulty]} · {course.duration} · {lessonIds.length} cashar
-                      </span>
-                      {course.videoUrl && (
-                        <span className="text-[#0E9F6E] font-semibold inline-flex items-center gap-1">
-                          <Video className="w-3 h-3" /> 58m Video
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="px-5 pb-5 space-y-3">
-                  <div className="space-y-1">
-                    <div className="flex justify-between text-[11px] text-[#5A6B89] tabular-nums">
-                      <span>Horumarka</span>
-                      <span>{pct}%</span>
-                    </div>
-                    <div className="h-1.5 rounded-full bg-[#F4F7FC] overflow-hidden">
-                      <div className="h-full bg-gradient-to-r from-[#0B5FFF] to-[#0E9F6E]" style={{ width: `${pct}%` }} />
-                    </div>
-                  </div>
-
-                  <div className="flex gap-2">
-                    <button
-                      onClick={() => openCourseDetail(course)}
-                      className="flex-1 py-2.5 rounded-xl bg-[#EFF4FD] hover:bg-[#E2EBFA] text-xs font-semibold text-[#0F172A]"
-                    >
-                      Eeg Manhajka
-                    </button>
-                    <button
-                      onClick={() => openLessonReader(course)}
-                      className="flex-1 py-2.5 rounded-xl cyber-gradient-btn text-white text-xs font-semibold flex items-center justify-center gap-1.5"
-                    >
-                      {lockedPreview && <Lock className="w-3.5 h-3.5" />}
-                      Bilow Slides-ka
-                    </button>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
+      </Modal>
     </div>
   );
 };
+

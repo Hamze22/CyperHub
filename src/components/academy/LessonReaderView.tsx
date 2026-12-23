@@ -27,6 +27,7 @@ import {
 import { AnimatePresence, motion } from 'motion/react';
 import { useApp } from '../../context/AppContext';
 import { Modal, SafeImage } from '../ui/Primitives';
+import { CustomVideoPlayer } from './CustomVideoPlayer';
 import { runSimulatedCommand } from '../../data/terminal';
 import { LessonQuizQuestion } from '../../types';
 
@@ -530,8 +531,18 @@ export const LessonReaderView: React.FC = () => {
           </div>
         </aside>
 
-        {/* Main Animated Slides + Auto-Typing Terminal + End-of-Lesson Exercise Stage */}
+        {/* Main Top Video Player + Animated Slides + Auto-Typing Terminal + End-of-Lesson Exercise Stage */}
         <main className="xl:col-span-9 space-y-4">
+          {selectedLesson.videoId && (
+            <CustomVideoPlayer
+              lesson={selectedLesson}
+              allLessons={allLessons}
+              onSelectLesson={(les) => setSelectedLesson(les)}
+              isCompleted={isCompleted}
+              onToggleComplete={() => markLessonComplete(selectedLesson.id, selectedCourse.id)}
+            />
+          )}
+
           {/* Dynamic Slide Stepper Navigation */}
           <div className="cyber-card p-3.5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">

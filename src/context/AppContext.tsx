@@ -53,6 +53,8 @@ interface AppContextValue {
   setSelectedCourse: (course: AcademyCourse) => void;
   selectedLesson: AcademyLesson;
   setSelectedLesson: (lesson: AcademyLesson) => void;
+  isCourseVideoActive: boolean;
+  setIsCourseVideoActive: (active: boolean) => void;
   openCourseDetail: (course: AcademyCourse) => void;
   openLessonReader: (course: AcademyCourse, lesson?: AcademyLesson) => void;
 
@@ -221,19 +223,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const [courses, setCourses] = useState<AcademyCourse[]>(ACADEMY_COURSES);
   const [enrolledCourseIds, setEnrolledCourseIds] = useState<string[]>([
-    'course-baro-ethical-hacking',
+    'course-intro-cybersecurity',
     'course-ethical-hacking',
-    'course-linux',
-    'course-web-security',
-    'course-fundamentals',
   ]);
   const [completedLessonIds, setCompletedLessonIds] = useState<string[]>([
-    'les-eh-1',
-    'les-lin-1',
-    'les-fun-1',
+    'les-ics-01',
   ]);
   const [selectedCourse, setSelectedCourse] = useState<AcademyCourse>(ACADEMY_COURSES[0]);
   const [selectedLesson, setSelectedLesson] = useState<AcademyLesson>(ACADEMY_COURSES[0].modules[0].lessons[0]);
+  const [isCourseVideoActive, setIsCourseVideoActive] = useState<boolean>(false);
 
   const [posts, setPosts] = useState<CommunityPost[]>(INITIAL_POSTS);
   const [groups, setGroups] = useState<CommunityGroup[]>(COMMUNITY_GROUPS);
@@ -361,6 +359,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const openCourseDetail = (course: AcademyCourse) => {
     setSelectedCourse(course);
     setSelectedLesson(course.modules[0]?.lessons[0]);
+    setIsCourseVideoActive(false);
     navigate('course-detail');
   };
 
@@ -682,6 +681,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setSelectedCourse,
         selectedLesson,
         setSelectedLesson,
+        isCourseVideoActive,
+        setIsCourseVideoActive,
         openCourseDetail,
         openLessonReader,
         posts,
