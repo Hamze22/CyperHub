@@ -43,57 +43,57 @@ export const AIAssistantDrawer: React.FC = () => {
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       <div
-        className="fixed inset-0 bg-[#050B18]/70 backdrop-blur-sm"
+        className="fixed inset-0 bg-[#0F172A]/50 backdrop-blur-sm"
         onClick={() => setAiDrawerOpen(false)}
       />
-      <aside className="relative z-10 w-full max-w-md bg-[#0A1224] border-l border-[rgba(120,150,210,0.22)] flex flex-col h-full shadow-2xl">
-        <div className="px-5 py-4 border-b border-[rgba(120,150,210,0.18)] flex items-center justify-between bg-[#101A30]">
+      <aside className="relative z-10 w-full max-w-md bg-white border-l border-[#E2E8F0] flex flex-col h-full shadow-2xl">
+        <div className="px-5 py-4 border-b border-[#E2E8F0] flex items-center justify-between bg-[#F8FAFC]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#713BFF]/20 text-[#08D9E8] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-[#0B5FFF] text-white flex items-center justify-center shadow-sm">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-[#F5F7FF]">CyberHub AI Tutor</h3>
-              <p className="text-[11px] text-[#A5B1C8]">Instant study & security explanations</p>
+              <h3 className="text-sm font-bold text-[#0F172A]">CyberHub AI Tutor</h3>
+              <p className="text-[11px] text-[#5A6B89]">Instant study & security explanations</p>
             </div>
           </div>
           <button
             onClick={() => setAiDrawerOpen(false)}
             aria-label="Close AI drawer"
-            className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-[#A5B1C8] hover:text-[#F5F7FF] hover:bg-[#14213B]"
+            className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-[#5A6B89] hover:text-[#0F172A] hover:bg-[#EFF4FD]"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="px-4 py-2.5 border-b border-[rgba(120,150,210,0.12)] flex flex-wrap gap-1.5">
+        <div className="px-4 py-2.5 border-b border-[#E2E8F0] bg-[#F8FAFC]/60 flex flex-wrap gap-1.5">
           {quickChips.map((chip) => (
             <button
               key={chip}
               onClick={() => sendPrompt(chip)}
-              className="text-[11px] px-2.5 py-1.5 rounded-lg bg-[#101A30] border border-[rgba(120,150,210,0.2)] text-[#A5B1C8] hover:text-[#F5F7FF] hover:border-[#713BFF]"
+              className="text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-white border border-[#E2E8F0] text-[#0F172A] hover:border-[#0B5FFF] hover:text-[#0B5FFF] transition-colors"
             >
               {chip}
             </button>
           ))}
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 space-y-3">
+        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F4F7FC]">
           {messages.map((m, idx) => (
             <div
               key={idx}
-              className={`rounded-2xl p-3.5 text-xs leading-relaxed whitespace-pre-wrap ${
+              className={`rounded-2xl p-3.5 text-xs leading-relaxed whitespace-pre-wrap shadow-sm ${
                 m.role === 'user'
-                  ? 'bg-[#713BFF] text-white ml-8'
-                  : 'bg-[#101A30] border border-[rgba(120,150,210,0.18)] text-[#F5F7FF] mr-4'
+                  ? 'bg-[#0B5FFF] text-white ml-8'
+                  : 'bg-white border border-[#E2E8F0] text-[#0F172A] mr-4'
               }`}
             >
               {m.text}
             </div>
           ))}
           {loading && (
-            <div className="flex items-center gap-2 text-xs text-[#A5B1C8] px-2">
-              <Loader2 className="w-4 h-4 animate-spin text-[#08D9E8]" />
+            <div className="flex items-center gap-2 text-xs text-[#5A6B89] px-2">
+              <Loader2 className="w-4 h-4 animate-spin text-[#0B5FFF]" />
               Thinking...
             </div>
           )}
@@ -104,20 +104,20 @@ export const AIAssistantDrawer: React.FC = () => {
             e.preventDefault();
             sendPrompt();
           }}
-          className="p-4 border-t border-[rgba(120,150,210,0.18)] bg-[#101A30] flex items-center gap-2"
+          className="p-4 border-t border-[#E2E8F0] bg-white flex items-center gap-2"
         >
           <input
             type="text"
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="Ask CyberHub AI Tutor..."
-            className="flex-1 h-10 px-3.5 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.2)] text-xs text-[#F5F7FF] placeholder-[#A5B1C8]/60 focus:outline-none focus:border-[#713BFF]"
+            className="flex-1 h-11 px-3.5 rounded-xl bg-[#F4F7FC] border border-[#E2E8F0] text-xs text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:border-[#0B5FFF] focus:bg-white"
           />
           <button
             type="submit"
             disabled={loading || !prompt.trim()}
             aria-label="Send prompt"
-            className="h-10 w-10 rounded-xl cyber-gradient-btn text-white flex items-center justify-center disabled:opacity-50"
+            className="h-11 w-11 rounded-xl cyber-gradient-btn text-white flex items-center justify-center disabled:opacity-50"
           >
             <Send className="w-4 h-4" />
           </button>

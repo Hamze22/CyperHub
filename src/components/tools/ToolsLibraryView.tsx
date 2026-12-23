@@ -419,7 +419,7 @@ export const ToolsLibraryView: React.FC = () => {
       <div className="space-y-6">
         <button
           onClick={() => navigate('tools')}
-          className="inline-flex items-center gap-2 text-xs font-medium text-[#A5B1C8] hover:text-[#F5F7FF]"
+          className="inline-flex items-center gap-2 text-xs font-medium text-[#5A6B89] hover:text-[#0F172A]"
         >
           <ArrowLeft className="w-4 h-4" />
           Dib ugu noqo Maktabadda Qalabka (Pentest Tools)
@@ -429,12 +429,12 @@ export const ToolsLibraryView: React.FC = () => {
         <div className="cyber-card p-6 sm:p-8 space-y-5">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <div className="text-xs font-semibold text-[#08D9E8]">
+              <div className="text-xs font-semibold text-[#0B5FFF]">
                 {TOOL_CATEGORY_SO[selectedTool.category] || selectedTool.category} ·{' '}
                 {SKILL_SO[selectedTool.skillLevel] || selectedTool.skillLevel} · {selectedTool.executionMode}
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#F5F7FF] mt-1">{selectedTool.name}</h1>
-              <p className="text-sm text-[#A5B1C8] mt-2 max-w-3xl">{selectedTool.overview}</p>
+              <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1">{selectedTool.name}</h1>
+              <p className="text-sm text-[#5A6B89] mt-2 max-w-3xl">{selectedTool.overview}</p>
             </div>
             <div className="flex flex-wrap gap-2.5 shrink-0">
               {selectedTool.executionMode === 'Simulated Lab Sandbox' && (
@@ -450,7 +450,7 @@ export const ToolsLibraryView: React.FC = () => {
                 href={selectedTool.officialDocsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2.5 rounded-xl bg-[#0A1224] border border-[rgba(120,150,210,0.22)] text-xs font-semibold text-[#F5F7FF] flex items-center gap-1.5"
+                className="px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] flex items-center gap-1.5"
               >
                 Dukumeentiga Rasmiga ah
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -458,21 +458,21 @@ export const ToolsLibraryView: React.FC = () => {
             </div>
           </div>
 
-          <div className="rounded-xl bg-[#14213B] border border-[rgba(120,150,210,0.2)] px-4 py-3 text-xs text-[#A5B1C8] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="rounded-xl bg-[#EFF4FD] border border-[#E2E8F0] px-4 py-3 text-xs text-[#5A6B89] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start gap-2.5">
-              <ShieldAlert className="w-4 h-4 text-[#FF9F43] shrink-0 mt-0.5" />
+              <ShieldAlert className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
               <span>
                 Habka Tababarka Rasmiga ah: Daawo sida {selectedTool.name} dhab ahaan ugu soo muuqdo{' '}
-                <strong className="text-[#F5F7FF]">{isUbuntu ? 'Ubuntu 22.04 LTS' : 'Kali Linux'}</strong> (ASCII banner + output sax ah), kadibna adigu dib ugu rakib Terminal-ka 2aad.
+                <strong className="text-[#0F172A]">{isUbuntu ? 'Ubuntu 22.04 LTS' : 'Kali Linux'}</strong> (ASCII banner + output sax ah), kadibna adigu dib ugu rakib Terminal-ka 2aad.
               </span>
             </div>
 
-            <div className="inline-flex items-center gap-1 rounded-xl bg-[#0A1224] p-1 border border-[rgba(120,150,210,0.22)] shrink-0 self-start sm:self-auto">
+            <div className="inline-flex items-center gap-1 rounded-xl bg-[#F8FAFC] p-1 border border-[#E2E8F0] shrink-0 self-start sm:self-auto">
               <button
                 type="button"
                 onClick={() => setToolOsMode('kali')}
                 className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-colors ${
-                  !isUbuntu ? 'bg-[#713BFF] text-white' : 'text-[#A5B1C8] hover:text-[#F5F7FF]'
+                  !isUbuntu ? 'bg-[#0B5FFF] text-white' : 'text-[#5A6B89] hover:text-[#0F172A]'
                 }`}
               >
                 Kali Linux
@@ -481,7 +481,7 @@ export const ToolsLibraryView: React.FC = () => {
                 type="button"
                 onClick={() => setToolOsMode('ubuntu')}
                 className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-colors ${
-                  isUbuntu ? 'bg-[#E95420] text-white' : 'text-[#A5B1C8] hover:text-[#F5F7FF]'
+                  isUbuntu ? 'bg-[#E95420] text-white' : 'text-[#5A6B89] hover:text-[#0F172A]'
                 }`}
               >
                 Ubuntu 22.04
@@ -496,12 +496,12 @@ export const ToolsLibraryView: React.FC = () => {
           <div className={`xl:col-span-6 rounded-2xl overflow-hidden border border-[rgba(120,150,210,0.3)] ${terminalBg} shadow-2xl flex flex-col`}>
             <div className={`px-3.5 py-2.5 ${terminalHeaderBg} border-b border-[rgba(255,255,255,0.12)] flex flex-wrap items-center justify-between gap-2`}>
               <div className="flex items-center gap-2">
-                <Download className="w-4 h-4 text-[#12D69A]" />
+                <Download className="w-4 h-4 text-[#0E9F6E]" />
                 <div>
-                  <div className="text-xs font-mono font-bold text-[#F5F7FF]">
+                  <div className="text-xs font-mono font-bold text-white">
                     {promptTitle} — Muuqaal Terminal
                   </div>
-                  <div className="text-[11px] text-[#08D9E8]">
+                  <div className="text-[11px] text-[#38BDF8]">
                     {vidStepIdx >= installVideoSteps.length
                       ? 'Muuqaalku wuu dhammaaday'
                       : vidPlaying
@@ -520,7 +520,7 @@ export const ToolsLibraryView: React.FC = () => {
                       setVidPlaying((p) => !p);
                     }
                   }}
-                  className="px-2.5 py-1.5 rounded-lg bg-[#713BFF] text-white text-xs font-semibold flex items-center gap-1"
+                  className="px-2.5 py-1.5 rounded-lg bg-[#0B5FFF] text-white text-xs font-semibold flex items-center gap-1"
                 >
                   {vidPlaying && vidStepIdx < installVideoSteps.length ? (
                     <>
@@ -536,18 +536,18 @@ export const ToolsLibraryView: React.FC = () => {
                 <button
                   onClick={replayInstallVideo}
                   aria-label="Ku celi terminaalka rakibidda"
-                  className="p-1.5 rounded-lg bg-[#101A30] text-[#A5B1C8] hover:text-[#F5F7FF]"
+                  className="p-1.5 rounded-lg bg-white/10 text-white/80 hover:bg-white/20 hover:text-white"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                 </button>
 
-                <div className="flex rounded-lg overflow-hidden border border-[rgba(120,150,210,0.2)] text-[11px]">
+                <div className="flex rounded-lg overflow-hidden border border-white/20 text-[11px]">
                   {([1, 1.5, 2] as const).map((spd) => (
                     <button
                       key={spd}
                       onClick={() => setVidSpeed(spd)}
                       className={`px-2 py-1 font-mono ${
-                        vidSpeed === spd ? 'bg-[#1677FF] text-white' : 'bg-[#101A30] text-[#A5B1C8]'
+                        vidSpeed === spd ? 'bg-[#0B5FFF] text-white' : 'bg-white/10 text-white/80 hover:text-white'
                       }`}
                     >
                       {spd}x
@@ -560,7 +560,7 @@ export const ToolsLibraryView: React.FC = () => {
             <div className={`p-4 ${terminalBg} font-mono text-xs flex-1 min-h-[340px] max-h-[450px] overflow-y-auto space-y-3`}>
               {vidDoneSteps.map((st, idx) => (
                 <div key={idx} className="space-y-1">
-                  <div className="text-[#08D9E8]/80"># {st.caption}</div>
+                  <div className="text-[#38BDF8]"># {st.caption}</div>
                   <div className="flex flex-wrap items-center gap-1.5">
                     {renderOsPrompt()}
                     <span className="text-[#FFFFFF]">{st.command}</span>
@@ -571,7 +571,7 @@ export const ToolsLibraryView: React.FC = () => {
 
               {vidStepIdx < installVideoSteps.length && (
                 <div className="space-y-1">
-                  <div className="text-[#08D9E8]"># {installVideoSteps[vidStepIdx].caption}</div>
+                  <div className="text-[#38BDF8]"># {installVideoSteps[vidStepIdx].caption}</div>
                   <div className="flex flex-wrap items-center gap-1.5">
                     {renderOsPrompt()}
                     <span className="text-[#FFFFFF]">
@@ -607,13 +607,13 @@ export const ToolsLibraryView: React.FC = () => {
             </div>
 
             <div className={`px-4 py-2.5 ${terminalSubStripBg} border-t border-[rgba(255,255,255,0.1)] flex items-center gap-3`}>
-              <div className="flex-1 h-1.5 rounded-full bg-[#050B18] overflow-hidden">
+              <div className="flex-1 h-1.5 rounded-full bg-white/15 overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-[#12D69A] to-[#08D9E8] transition-all duration-150"
+                  className="h-full bg-gradient-to-r from-[#22C55E] to-[#38BDF8] transition-all duration-150"
                   style={{ width: `${vidProgressPct}%` }}
                 />
               </div>
-              <span className="text-[11px] font-mono text-[#A5B1C8] tabular-nums">{vidProgressPct}%</span>
+              <span className="text-[11px] font-mono text-white/80 tabular-nums">{vidProgressPct}%</span>
             </div>
           </div>
 
@@ -623,10 +623,10 @@ export const ToolsLibraryView: React.FC = () => {
               <div className="flex items-center gap-2">
                 <Wrench className="w-4 h-4 text-[#00FF66]" />
                 <div>
-                  <div className="text-xs font-mono font-bold text-[#F5F7FF]">
+                  <div className="text-xs font-mono font-bold text-white">
                     {promptTitle} — Terminaalka Layliga
                   </div>
-                  <div className="text-[11px] text-[#A5B1C8]">
+                  <div className="text-[11px] text-[#94A3B8]">
                     Adigu qor amarrada si aad u dhisto / u soo dejiso una tijaabiso {selectedTool.name}
                   </div>
                 </div>
@@ -636,12 +636,12 @@ export const ToolsLibraryView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setExCmd(nextExpectedHint)}
-                  className="px-2.5 py-1.5 rounded-lg bg-[#14213B] border border-[#08D9E8]/40 text-[11px] font-semibold text-[#08D9E8] hover:bg-[#1A2B4D]"
+                  className="px-2.5 py-1.5 rounded-lg bg-[#0B5FFF]/25 border border-[#38BDF8]/40 text-[11px] font-semibold text-[#38BDF8] hover:bg-[#0B5FFF]/35"
                 >
                   Tusaale Buuxi (Hint)
                 </button>
               ) : (
-                <span className="text-xs font-semibold text-[#12D69A] flex items-center gap-1">
+                <span className="text-xs font-semibold text-[#22C55E] flex items-center gap-1">
                   <Award className="w-4 h-4" /> Waad Dhammaysay!
                 </span>
               )}
@@ -651,21 +651,21 @@ export const ToolsLibraryView: React.FC = () => {
             <div className={`px-4 py-2 ${terminalSubStripBg} border-b border-[rgba(255,255,255,0.08)] flex flex-wrap gap-2 text-[11px]`}>
               <span
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg ${
-                  step1Installed ? 'bg-[#12D69A]/15 text-[#12D69A]' : 'bg-[#101A30] text-[#A5B1C8]'
+                  step1Installed ? 'bg-[#22C55E]/20 text-[#22C55E]' : 'bg-white/10 text-white/75'
                 }`}
               >
                 <CheckCircle2 className="w-3.5 h-3.5" /> 1. {selectedTool.id === 'tool-nmap' ? 'Soo Deji / ./configure' : 'Soo Deji / Rakib'}
               </span>
               <span
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg ${
-                  step2Verified ? 'bg-[#12D69A]/15 text-[#12D69A]' : 'bg-[#101A30] text-[#A5B1C8]'
+                  step2Verified ? 'bg-[#22C55E]/20 text-[#22C55E]' : 'bg-white/10 text-white/75'
                 }`}
               >
                 <CheckCircle2 className="w-3.5 h-3.5" /> 2. {selectedTool.id === 'tool-nmap' ? 'make && make install' : 'Xaqiiji (--version)'}
               </span>
               <span
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg ${
-                  step3Executed ? 'bg-[#12D69A]/15 text-[#12D69A]' : 'bg-[#101A30] text-[#A5B1C8]'
+                  step3Executed ? 'bg-[#22C55E]/20 text-[#22C55E]' : 'bg-white/10 text-white/75'
                 }`}
               >
                 <CheckCircle2 className="w-3.5 h-3.5" /> 3. Tijaabi {selectedTool.name}
@@ -673,8 +673,8 @@ export const ToolsLibraryView: React.FC = () => {
             </div>
 
             <div className={`p-4 ${terminalBg} font-mono text-xs flex-1 min-h-[300px] max-h-[410px] overflow-y-auto space-y-2.5`}>
-              <div className="text-[#A5B1C8]/80">
-                Bilow adigoo ku qoraya: <span className="text-[#08D9E8]">{nextExpectedHint}</span>
+              <div className="text-[#94A3B8]">
+                Bilow adigoo ku qoraya: <span className="text-[#38BDF8]">{nextExpectedHint}</span>
               </div>
 
               {exLogs.map((log, i) => (
@@ -708,7 +708,7 @@ export const ToolsLibraryView: React.FC = () => {
             </div>
 
             {allToolStepsDone && (
-              <div className="px-4 py-2.5 bg-[#12D69A]/15 border-t border-[#12D69A]/40 text-xs font-semibold text-[#12D69A] flex items-center justify-between gap-2">
+              <div className="px-4 py-2.5 bg-[#0E9F6E]/15 border-t border-[#0E9F6E]/40 text-xs font-semibold text-[#0E9F6E] flex items-center justify-between gap-2">
                 <span>Hambalyo! {selectedTool.name} si guul leh ayaad u dhistay oo u tijaabisay.</span>
               </div>
             )}
@@ -718,29 +718,29 @@ export const ToolsLibraryView: React.FC = () => {
         {/* Capabilities, Installation Reference & Usage Guide */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-5 cyber-card p-6 space-y-4">
-            <h2 className="text-base font-bold text-[#F5F7FF]">Awoodaha Muhiimka ah</h2>
-            <ul className="space-y-2 text-xs sm:text-sm text-[#A5B1C8]">
+            <h2 className="text-base font-bold text-[#0F172A]">Awoodaha Muhiimka ah</h2>
+            <ul className="space-y-2 text-xs sm:text-sm text-[#5A6B89]">
               {selectedTool.features.map((f) => (
                 <li key={f}>• {f}</li>
               ))}
             </ul>
 
-            <div className="pt-3 border-t border-[rgba(120,150,210,0.14)] space-y-2">
+            <div className="pt-3 border-t border-[#E2E8F0] space-y-2">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#08D9E8]">Amarka Rakibidda</h3>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#0B5FFF]">Amarka Rakibidda</h3>
                 <button
                   onClick={() => copyCommand(selectedTool.installation)}
-                  className="text-[11px] text-[#A5B1C8] hover:text-[#F5F7FF] flex items-center gap-1"
+                  className="text-[11px] text-[#5A6B89] hover:text-[#0F172A] flex items-center gap-1"
                 >
                   {copiedCmd === selectedTool.installation ? (
-                    <Check className="w-3.5 h-3.5 text-[#12D69A]" />
+                    <Check className="w-3.5 h-3.5 text-[#0E9F6E]" />
                   ) : (
                     <Copy className="w-3.5 h-3.5" />
                   )}
                   {copiedCmd === selectedTool.installation ? 'La Koobiyeeyay' : 'Koobiyee'}
                 </button>
               </div>
-              <pre className="p-3 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.18)] font-mono text-xs text-[#12D69A] overflow-x-auto">
+              <pre className="p-3 rounded-xl bg-[#0A1324] border border-[#E2E8F0] font-mono text-xs text-[#34D399] overflow-x-auto">
                 {selectedTool.installation}
               </pre>
             </div>
@@ -748,37 +748,37 @@ export const ToolsLibraryView: React.FC = () => {
 
           <div className="lg:col-span-7 cyber-card p-6 space-y-5">
             <div className="space-y-2">
-              <h2 className="text-base font-bold text-[#F5F7FF]">Hagaha Isticmaalka</h2>
-              <p className="text-xs sm:text-sm text-[#A5B1C8] leading-relaxed">{selectedTool.usageGuide}</p>
+              <h2 className="text-base font-bold text-[#0F172A]">Hagaha Isticmaalka</h2>
+              <p className="text-xs sm:text-sm text-[#5A6B89] leading-relaxed">{selectedTool.usageGuide}</p>
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-sm font-bold text-[#F5F7FF]">Tusaalooyinka Amarrada</h3>
+              <h3 className="text-sm font-bold text-[#0F172A]">Tusaalooyinka Amarrada</h3>
               {selectedTool.exampleCommands.map((ex) => (
-                <div key={ex.label} className="p-3.5 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.18)] space-y-1.5">
-                  <div className="flex items-center justify-between text-[11px] text-[#A5B1C8]">
+                <div key={ex.label} className="p-3.5 rounded-xl bg-[#0A1324] border border-[#1E293B] space-y-1.5">
+                  <div className="flex items-center justify-between text-[11px] text-[#94A3B8]">
                     <span>{ex.label}</span>
-                    <button onClick={() => copyCommand(ex.command)} className="flex items-center gap-1 hover:text-[#F5F7FF]">
-                      {copiedCmd === ex.command ? <Check className="w-3.5 h-3.5 text-[#12D69A]" /> : <Copy className="w-3.5 h-3.5" />}
+                    <button onClick={() => copyCommand(ex.command)} className="flex items-center gap-1 hover:text-white">
+                      {copiedCmd === ex.command ? <Check className="w-3.5 h-3.5 text-[#22C55E]" /> : <Copy className="w-3.5 h-3.5" />}
                       {copiedCmd === ex.command ? 'La Koobiyeeyay' : 'Koobiyee'}
                     </button>
                   </div>
-                  <div className="font-mono text-xs text-[#08D9E8] overflow-x-auto">{ex.command}</div>
+                  <div className="font-mono text-xs text-[#38BDF8] overflow-x-auto">{ex.command}</div>
                 </div>
               ))}
             </div>
 
             {relatedCourses.length > 0 && (
-              <div className="pt-3 border-t border-[rgba(120,150,210,0.14)] space-y-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#A5B1C8]">Koorsooyinka La Xiriira</h3>
+              <div className="pt-3 border-t border-[#E2E8F0] space-y-2">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5A6B89]">Koorsooyinka La Xiriira</h3>
                 <div className="flex flex-wrap gap-2">
                   {relatedCourses.map((c) => (
                     <button
                       key={c.id}
                       onClick={() => openCourseDetail(c)}
-                      className="px-3 py-2 rounded-xl bg-[#0A1224] border border-[rgba(120,150,210,0.18)] text-xs font-semibold text-[#F5F7FF] hover:border-[#713BFF] flex items-center gap-1.5"
+                      className="px-3 py-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:border-[#0B5FFF] flex items-center gap-1.5"
                     >
-                      <BookOpen className="w-3.5 h-3.5 text-[#08D9E8]" />
+                      <BookOpen className="w-3.5 h-3.5 text-[#0B5FFF]" />
                       {c.title}
                     </button>
                   ))}
@@ -804,20 +804,20 @@ export const ToolsLibraryView: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#F5F7FF]">Maktabadda Qalabka Amniga (Pentest Tools)</h1>
-          <p className="text-xs text-[#A5B1C8] mt-1">
+          <h1 className="text-2xl font-bold text-[#0F172A]">Maktabadda Qalabka Amniga (Pentest Tools)</h1>
+          <p className="text-xs text-[#5A6B89] mt-1">
             {tools.length} qalab oo amniga cyber-ka ah (Wi-Fi, MITM, Mobile Hacking, Web & OSINT) — mid kasta waxaad gudaha ka helaysaa laba terminal: mid muuqaal ahaan ku tusaya sida loo soo dejiyo iyo mid layli ah oo aad adigu ku rakibayso.
           </p>
         </div>
 
         <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-[#A5B1C8] absolute left-3.5 top-3" />
+          <Search className="w-4 h-4 text-[#5A6B89] absolute left-3.5 top-3" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Raadi qalab (Nmap, Bettercap, Wifite2, Frida, ADB)..."
-            className="w-full h-10 pl-10 pr-4 rounded-xl bg-[#101A30] border border-[rgba(120,150,210,0.2)] text-xs text-[#F5F7FF]"
+            className="w-full h-10 pl-10 pr-4 rounded-xl bg-white border border-[#E2E8F0] text-xs text-[#0F172A]"
           />
         </div>
       </div>
@@ -829,8 +829,8 @@ export const ToolsLibraryView: React.FC = () => {
             onClick={() => setModeFilter(mode)}
             className={`px-3.5 py-2 rounded-xl text-xs font-semibold ${
               modeFilter === mode
-                ? 'bg-gradient-to-r from-[#713BFF] to-[#1677FF] text-white'
-                : 'bg-[#101A30] border border-[rgba(120,150,210,0.18)] text-[#A5B1C8] hover:text-[#F5F7FF]'
+                ? 'bg-gradient-to-r from-[#0B5FFF] to-[#1677FF] text-white'
+                : 'bg-white border border-[#E2E8F0] text-[#5A6B89] hover:text-[#0F172A]'
             }`}
           >
             {mode === 'All' ? 'Dhammaan' : mode}
@@ -845,8 +845,8 @@ export const ToolsLibraryView: React.FC = () => {
             onClick={() => setCategory(cat)}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 ${
               category === cat
-                ? 'bg-[#713BFF] text-white'
-                : 'bg-[#101A30] border border-[rgba(120,150,210,0.16)] text-[#A5B1C8] hover:text-[#F5F7FF]'
+                ? 'bg-[#0B5FFF] text-white'
+                : 'bg-white border border-[#E2E8F0] text-[#5A6B89] hover:text-[#0F172A]'
             }`}
           >
             {TOOL_CATEGORY_SO[cat] || cat}
@@ -856,23 +856,23 @@ export const ToolsLibraryView: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredTools.map((tool) => (
-          <div key={tool.id} className="cyber-card p-5 flex flex-col justify-between space-y-4 hover:border-[#713BFF]/60 transition-colors">
+          <div key={tool.id} className="cyber-card p-5 flex flex-col justify-between space-y-4 hover:border-[#0B5FFF]/60 transition-colors">
             <div className="space-y-2">
               <div className="flex items-center justify-between text-[11px]">
-                <span className="text-[#08D9E8] font-semibold">{TOOL_CATEGORY_SO[tool.category] || tool.category}</span>
-                <span className="text-[#A5B1C8]">{SKILL_SO[tool.skillLevel] || tool.skillLevel}</span>
+                <span className="text-[#0B5FFF] font-semibold">{TOOL_CATEGORY_SO[tool.category] || tool.category}</span>
+                <span className="text-[#5A6B89]">{SKILL_SO[tool.skillLevel] || tool.skillLevel}</span>
               </div>
-              <h3 className="text-base font-bold text-[#F5F7FF]">{tool.name}</h3>
-              <p className="text-xs text-[#A5B1C8] leading-relaxed">{tool.description}</p>
-              <div className="text-[11px] font-medium text-[#12D69A] pt-1">
+              <h3 className="text-base font-bold text-[#0F172A]">{tool.name}</h3>
+              <p className="text-xs text-[#5A6B89] leading-relaxed">{tool.description}</p>
+              <div className="text-[11px] font-medium text-[#0E9F6E] pt-1">
                 {tool.executionMode} · 2 Terminal (Video + Layli)
               </div>
             </div>
 
-            <div className="flex gap-2 pt-2 border-t border-[rgba(120,150,210,0.12)]">
+            <div className="flex gap-2 pt-2 border-t border-[#E2E8F0]">
               <button
                 onClick={() => openToolDetail(tool)}
-                className="flex-1 py-2 rounded-xl bg-[#14213B] hover:bg-[#1A2B4D] text-xs font-semibold text-[#F5F7FF]"
+                className="flex-1 py-2 rounded-xl bg-[#EFF4FD] hover:bg-[#E2EBFA] text-xs font-semibold text-[#0F172A]"
               >
                 Fur Terminallada Tool-ka
               </button>

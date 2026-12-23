@@ -93,16 +93,16 @@ const CyberHubShell: React.FC = () => {
 
   if (isAuthPage) {
     return (
-      <div className="min-h-screen bg-[#050B18] text-[#F5F7FF]">
+      <div className="min-h-screen bg-white text-[#0F172A] flex flex-col">
         <PublicHeader />
-        {renderPageContent()}
+        <div className="flex-1">{renderPageContent()}</div>
       </div>
     );
   }
 
   if (isPublicLandingOrInfo || !isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#050B18] text-[#F5F7FF] flex flex-col">
+      <div className="min-h-screen bg-[#F4F7FC] text-[#0F172A] flex flex-col">
         <PublicHeader />
         <main className="flex-1">{renderPageContent()}</main>
         <PublicFooter />
@@ -111,12 +111,12 @@ const CyberHubShell: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#050B18] text-[#F5F7FF]">
+    <div className="min-h-screen bg-[#F4F7FC] text-[#0F172A]">
       <Sidebar mobileOpen={sidebarDrawerOpen} onCloseMobile={() => setSidebarDrawerOpen(false)} />
 
       <div className="lg:pl-64 flex flex-col min-h-screen w-full">
         <TopBar onOpenSidebar={() => setSidebarDrawerOpen(true)} />
-        <main className="flex-1 w-full px-2 sm:px-3 lg:px-4 py-3 sm:py-4 pb-24 md:pb-6">
+        <main className="flex-1 w-full px-3 sm:px-5 lg:px-6 py-4 sm:py-5 pb-24 md:pb-8">
           {renderPageContent()}
         </main>
       </div>

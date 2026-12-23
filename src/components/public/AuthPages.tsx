@@ -1,5 +1,15 @@
 import React, { useState } from 'react';
-import { Eye, EyeOff, CheckCircle2, AlertCircle, Shield, ArrowRight, Loader2 } from 'lucide-react';
+import {
+  Eye,
+  EyeOff,
+  CheckCircle2,
+  AlertCircle,
+  Shield,
+  ArrowRight,
+  Loader2,
+  Mail,
+  Lock,
+} from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { CyberLogo } from '../ui/Primitives';
 import { ExperienceLevel } from '../../types';
@@ -10,10 +20,10 @@ function getPasswordStrength(pw: string): { label: string; score: number; color:
   if (/[A-Z]/.test(pw)) score++;
   if (/[0-9]/.test(pw)) score++;
   if (/[^A-Za-z0-9]/.test(pw)) score++;
-  if (score <= 1) return { label: 'Weak', score: 25, color: 'bg-[#FF9F43]' };
-  if (score === 2) return { label: 'Fair', score: 50, color: 'bg-[#FF9F43]' };
-  if (score === 3) return { label: 'Good', score: 75, color: 'bg-[#1677FF]' };
-  return { label: 'Strong', score: 100, color: 'bg-[#12D69A]' };
+  if (score <= 1) return { label: 'Weak', score: 25, color: 'bg-[#D97706]' };
+  if (score === 2) return { label: 'Fair', score: 50, color: 'bg-[#F59E0B]' };
+  if (score === 3) return { label: 'Good', score: 75, color: 'bg-[#0B5FFF]' };
+  return { label: 'Strong', score: 100, color: 'bg-[#0E9F6E]' };
 }
 
 export const AuthPages: React.FC = () => {
@@ -105,31 +115,46 @@ export const AuthPages: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[calc(100vh-140px)] flex items-center justify-center px-4 py-10">
-      <div className="w-full max-w-lg cyber-card p-6 sm:p-8 space-y-6">
-        <div className="flex items-center justify-between">
-          <CyberLogo />
-          <div className="flex items-center gap-2 text-xs">
-            <button onClick={() => navigate('auth-login')} className={`px-2.5 py-1 rounded-lg ${currentPage === 'auth-login' ? 'bg-[#713BFF] text-white' : 'text-[#A5B1C8]'}`}>Login</button>
-            <button onClick={() => navigate('auth-signup')} className={`px-2.5 py-1 rounded-lg ${currentPage === 'auth-signup' ? 'bg-[#713BFF] text-white' : 'text-[#A5B1C8]'}`}>Sign Up</button>
+    <div className="min-h-[calc(100vh-64px)] bg-[#F4F7FC] flex items-center justify-center px-4 py-8 sm:py-12">
+      <div className="w-full max-w-md bg-white border border-[#E2E8F0] rounded-3xl p-6 sm:p-8 shadow-xl shadow-[#0F172A]/5 space-y-6">
+        {/* Centered Shield Logo matching phone reference */}
+        <div className="flex flex-col items-center text-center gap-3">
+          <CyberLogo size="lg" />
+          <div className="flex items-center gap-1 p-1 rounded-xl bg-[#F4F7FC] border border-[#E2E8F0] text-xs font-semibold">
+            <button
+              onClick={() => navigate('auth-login')}
+              className={`px-4 py-1.5 rounded-lg transition-colors ${
+                currentPage === 'auth-login' ? 'bg-[#0B5FFF] text-white shadow-sm' : 'text-[#5A6B89] hover:text-[#0F172A]'
+              }`}
+            >
+              Sign In
+            </button>
+            <button
+              onClick={() => navigate('auth-signup')}
+              className={`px-4 py-1.5 rounded-lg transition-colors ${
+                currentPage === 'auth-signup' ? 'bg-[#0B5FFF] text-white shadow-sm' : 'text-[#5A6B89] hover:text-[#0F172A]'
+              }`}
+            >
+              Sign Up
+            </button>
           </div>
         </div>
 
         {/* Demo notice */}
-        <div className="rounded-xl bg-[#14213B] border border-[rgba(120,150,210,0.2)] px-3.5 py-2.5 text-xs text-[#A5B1C8]">
+        <div className="rounded-xl bg-[#EFF4FD] border border-[#0B5FFF]/15 px-3.5 py-2.5 text-xs text-[#475569]">
           Frontend Demo Mode: Authentication interactions update local demo state until an identity backend is connected.
         </div>
 
         {errorMsg && (
-          <div className="rounded-xl bg-[#FF9F43]/15 border border-[#FF9F43]/40 px-3.5 py-2.5 text-xs text-[#FF9F43] flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+          <div className="rounded-xl bg-[#FEF3C7] border border-[#F59E0B]/40 px-3.5 py-2.5 text-xs text-[#92400E] flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#D97706]" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         {successMsg && (
-          <div className="rounded-xl bg-[#12D69A]/15 border border-[#12D69A]/40 px-3.5 py-2.5 text-xs text-[#12D69A] flex items-start gap-2">
-            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+          <div className="rounded-xl bg-[#ECFDF5] border border-[#0E9F6E]/30 px-3.5 py-2.5 text-xs text-[#065F46] flex items-start gap-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#0E9F6E]" />
             <span>{successMsg}</span>
           </div>
         )}
@@ -138,39 +163,43 @@ export const AuthPages: React.FC = () => {
         {currentPage === 'auth-login' && (
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <h1 className="text-xl font-bold text-[#F5F7FF]">Welcome back</h1>
-              <p className="text-xs text-[#A5B1C8] mt-1">Sign in to continue your CyberHub learning path.</p>
+              <h1 className="text-2xl font-extrabold text-[#0F172A]">Welcome Back!</h1>
+              <p className="text-xs text-[#5A6B89] mt-1">Sign in to continue your CyberHub learning path.</p>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#A5B1C8] mb-1.5">Email Address</label>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="ahmed.ali@cyberhub.demo"
-                className="w-full h-11 px-3.5 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.22)] text-sm text-[#F5F7FF] focus:outline-none focus:border-[#713BFF]"
-              />
+              <label className="block text-xs font-semibold text-[#0F172A] mb-1.5">Email Address</label>
+              <div className="relative">
+                <Mail className="w-4 h-4 text-[#64748B] absolute left-3.5 top-3.5 pointer-events-none" />
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Email address"
+                  className="w-full h-11 pl-10 pr-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:border-[#0B5FFF] focus:bg-white transition-colors"
+                />
+              </div>
             </div>
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-medium text-[#A5B1C8]">Password</label>
-                <button type="button" onClick={() => navigate('auth-forgot')} className="text-xs text-[#08D9E8] hover:underline">
+                <label className="text-xs font-semibold text-[#0F172A]">Password</label>
+                <button type="button" onClick={() => navigate('auth-forgot')} className="text-xs font-semibold text-[#0B5FFF] hover:underline">
                   Forgot password?
                 </button>
               </div>
               <div className="relative">
+                <Lock className="w-4 h-4 text-[#64748B] absolute left-3.5 top-3.5 pointer-events-none" />
                 <input
                   type={showPw ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter password"
-                  className="w-full h-11 px-3.5 pr-11 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.22)] text-sm text-[#F5F7FF] focus:outline-none focus:border-[#713BFF]"
+                  placeholder="Password"
+                  className="w-full h-11 pl-10 pr-11 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:border-[#0B5FFF] focus:bg-white transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPw((v) => !v)}
                   aria-label="Toggle password visibility"
-                  className="absolute right-3 top-3 text-[#A5B1C8]"
+                  className="absolute right-3 top-3 text-[#64748B] hover:text-[#0F172A]"
                 >
                   {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -180,23 +209,29 @@ export const AuthPages: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-11 rounded-xl cyber-gradient-btn text-white text-sm font-semibold flex items-center justify-center gap-2"
+              className="w-full h-12 rounded-xl cyber-gradient-btn text-white text-sm font-bold flex items-center justify-center gap-2"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Sign In'}
             </button>
 
+            <div className="flex items-center gap-3 text-xs text-[#94A3B8]">
+              <div className="flex-1 h-px bg-[#E2E8F0]" />
+              <span>or</span>
+              <div className="flex-1 h-px bg-[#E2E8F0]" />
+            </div>
+
             <button
               type="button"
               onClick={handleGoogleNotice}
-              className="w-full h-11 rounded-xl bg-[#0A1224] border border-[rgba(120,150,210,0.22)] text-sm font-medium text-[#F5F7FF] hover:bg-[#14213B]"
+              className="w-full h-11 rounded-xl bg-white border border-[#CBD5E1] text-sm font-semibold text-[#0F172A] hover:bg-[#F8FAFC] transition-colors"
             >
               Continue with Google (OAuth UI Only)
             </button>
 
-            <div className="text-center text-xs text-[#A5B1C8]">
-              New to CyberHub?{' '}
-              <button type="button" onClick={() => navigate('auth-signup')} className="text-[#08D9E8] hover:underline font-medium">
-                Create a free account
+            <div className="text-center text-xs text-[#5A6B89]">
+              Don&apos;t have an account?{' '}
+              <button type="button" onClick={() => navigate('auth-signup')} className="text-[#0B5FFF] hover:underline font-bold">
+                Sign Up
               </button>
             </div>
           </form>
@@ -206,97 +241,97 @@ export const AuthPages: React.FC = () => {
         {currentPage === 'auth-signup' && (
           <form onSubmit={handleSignup} className="space-y-3.5">
             <div>
-              <h1 className="text-xl font-bold text-[#F5F7FF]">Create your CyberHub account</h1>
-              <p className="text-xs text-[#A5B1C8] mt-1">Start learning cybersecurity step by step.</p>
+              <h1 className="text-2xl font-extrabold text-[#0F172A]">Create Account</h1>
+              <p className="text-xs text-[#5A6B89] mt-1">Start learning cybersecurity step by step.</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs text-[#A5B1C8] mb-1">Full Name</label>
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">Full Name</label>
                 <input
                   type="text"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Ahmed Ali"
-                  className="w-full h-10 px-3 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.22)] text-sm text-[#F5F7FF]"
+                  className="w-full h-10 px-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#0F172A] focus:outline-none focus:border-[#0B5FFF] focus:bg-white"
                 />
               </div>
               <div>
-                <label className="block text-xs text-[#A5B1C8] mb-1">Username</label>
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">Username</label>
                 <input
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="ahmed_sec"
-                  className="w-full h-10 px-3 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.22)] text-sm text-[#F5F7FF]"
+                  className="w-full h-10 px-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#0F172A] focus:outline-none focus:border-[#0B5FFF] focus:bg-white"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs text-[#A5B1C8] mb-1">Email Address</label>
+              <label className="block text-xs font-semibold text-[#0F172A] mb-1">Email Address</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full h-10 px-3 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.22)] text-sm text-[#F5F7FF]"
+                className="w-full h-10 px-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#0F172A] focus:outline-none focus:border-[#0B5FFF] focus:bg-white"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs text-[#A5B1C8] mb-1">Password</label>
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">Password</label>
                 <div className="relative">
                   <input
                     type={showPw ? 'text' : 'password'}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Min 6 chars"
-                    className="w-full h-10 px-3 pr-9 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.22)] text-sm text-[#F5F7FF]"
+                    className="w-full h-10 px-3 pr-9 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#0F172A] focus:outline-none focus:border-[#0B5FFF] focus:bg-white"
                   />
-                  <button type="button" onClick={() => setShowPw((v) => !v)} className="absolute right-2.5 top-2.5 text-[#A5B1C8]">
+                  <button type="button" onClick={() => setShowPw((v) => !v)} className="absolute right-2.5 top-2.5 text-[#64748B]">
                     {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
               <div>
-                <label className="block text-xs text-[#A5B1C8] mb-1">Confirm Password</label>
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">Confirm Password</label>
                 <input
                   type={showPw ? 'text' : 'password'}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Confirm password"
-                  className="w-full h-10 px-3 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.22)] text-sm text-[#F5F7FF]"
+                  className="w-full h-10 px-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#0F172A] focus:outline-none focus:border-[#0B5FFF] focus:bg-white"
                 />
               </div>
             </div>
 
             {password && (
               <div className="space-y-1">
-                <div className="h-1.5 w-full rounded-full bg-[#050B18] overflow-hidden">
+                <div className="h-1.5 w-full rounded-full bg-[#E2E8F0] overflow-hidden">
                   <div className={`h-full ${strength.color} transition-all`} style={{ width: `${strength.score}%` }} />
                 </div>
-                <div className="text-[11px] text-[#A5B1C8]">Password strength: {strength.label}</div>
+                <div className="text-[11px] text-[#5A6B89]">Password strength: {strength.label}</div>
               </div>
             )}
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs text-[#A5B1C8] mb-1">Country</label>
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">Country</label>
                 <input
                   type="text"
                   value={country}
                   onChange={(e) => setCountry(e.target.value)}
-                  className="w-full h-10 px-3 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.22)] text-xs text-[#F5F7FF]"
+                  className="w-full h-10 px-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-xs text-[#0F172A]"
                 />
               </div>
               <div>
-                <label className="block text-xs text-[#A5B1C8] mb-1">Experience</label>
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">Experience</label>
                 <select
                   value={expLevel}
                   onChange={(e) => setExpLevel(e.target.value as ExperienceLevel)}
-                  className="w-full h-10 px-2.5 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.22)] text-xs text-[#F5F7FF]"
+                  className="w-full h-10 px-2.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-xs text-[#0F172A]"
                 >
                   <option value="Beginner">Beginner</option>
                   <option value="Intermediate">Intermediate</option>
@@ -304,11 +339,11 @@ export const AuthPages: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-[#A5B1C8] mb-1">Interest</label>
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1">Interest</label>
                 <select
                   value={interest}
                   onChange={(e) => setInterest(e.target.value)}
-                  className="w-full h-10 px-2.5 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.22)] text-xs text-[#F5F7FF]"
+                  className="w-full h-10 px-2.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-xs text-[#0F172A]"
                 >
                   <option>Ethical Hacking</option>
                   <option>Web Security</option>
@@ -318,12 +353,12 @@ export const AuthPages: React.FC = () => {
               </div>
             </div>
 
-            <label className="flex items-start gap-2.5 text-xs text-[#A5B1C8] cursor-pointer pt-1">
+            <label className="flex items-start gap-2.5 text-xs text-[#5A6B89] cursor-pointer pt-1">
               <input
                 type="checkbox"
                 checked={termsAccepted}
                 onChange={(e) => setTermsAccepted(e.target.checked)}
-                className="mt-0.5 rounded border-[rgba(120,150,210,0.3)]"
+                className="mt-0.5 rounded border-[#CBD5E1] accent-[#0B5FFF]"
               />
               <span>I agree to CyberHub Terms of Service, Privacy Policy, and ethical training guidelines.</span>
             </label>
@@ -331,7 +366,7 @@ export const AuthPages: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-11 rounded-xl cyber-gradient-btn text-white text-sm font-semibold flex items-center justify-center gap-2"
+              className="w-full h-12 rounded-xl cyber-gradient-btn text-white text-sm font-bold flex items-center justify-center gap-2"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Create Account'}
             </button>
@@ -339,7 +374,7 @@ export const AuthPages: React.FC = () => {
             <button
               type="button"
               onClick={handleGoogleNotice}
-              className="w-full h-10 rounded-xl bg-[#0A1224] border border-[rgba(120,150,210,0.22)] text-xs font-medium text-[#F5F7FF]"
+              className="w-full h-11 rounded-xl bg-white border border-[#CBD5E1] text-xs font-semibold text-[#0F172A] hover:bg-[#F8FAFC]"
             >
               Sign up with Google (OAuth UI Only)
             </button>
@@ -349,20 +384,20 @@ export const AuthPages: React.FC = () => {
         {/* FORGOT PASSWORD */}
         {currentPage === 'auth-forgot' && (
           <form onSubmit={handleForgot} className="space-y-4">
-            <h1 className="text-xl font-bold text-[#F5F7FF]">Forgot Password</h1>
-            <p className="text-xs text-[#A5B1C8]">Enter your account email to preview the password reset workflow.</p>
+            <h1 className="text-xl font-extrabold text-[#0F172A]">Forgot Password</h1>
+            <p className="text-xs text-[#5A6B89]">Enter your account email to preview the password reset workflow.</p>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full h-11 px-3.5 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.22)] text-sm text-[#F5F7FF]"
+              className="w-full h-11 px-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#0F172A]"
             />
-            <button type="submit" className="w-full h-11 rounded-xl cyber-gradient-btn text-white text-sm font-semibold">
+            <button type="submit" className="w-full h-12 rounded-xl cyber-gradient-btn text-white text-sm font-bold">
               Send Reset Link
             </button>
-            <div className="flex justify-between text-xs text-[#08D9E8]">
-              <button type="button" onClick={() => navigate('auth-login')}>Back to Login</button>
+            <div className="flex justify-between text-xs font-semibold text-[#0B5FFF]">
+              <button type="button" onClick={() => navigate('auth-login')}>Back to Sign In</button>
               <button type="button" onClick={() => navigate('auth-reset')}>Preview Reset Form</button>
             </div>
           </form>
@@ -371,25 +406,25 @@ export const AuthPages: React.FC = () => {
         {/* RESET PASSWORD */}
         {currentPage === 'auth-reset' && (
           <form onSubmit={handleReset} className="space-y-4">
-            <h1 className="text-xl font-bold text-[#F5F7FF]">Reset Password</h1>
+            <h1 className="text-xl font-extrabold text-[#0F172A]">Reset Password</h1>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="New password"
-              className="w-full h-11 px-3.5 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.22)] text-sm text-[#F5F7FF]"
+              className="w-full h-11 px-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#0F172A]"
             />
             <input
               type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Confirm new password"
-              className="w-full h-11 px-3.5 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.22)] text-sm text-[#F5F7FF]"
+              className="w-full h-11 px-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#0F172A]"
             />
-            <button type="submit" className="w-full h-11 rounded-xl cyber-gradient-btn text-white text-sm font-semibold">
+            <button type="submit" className="w-full h-12 rounded-xl cyber-gradient-btn text-white text-sm font-bold">
               Update Password
             </button>
-            <button type="button" onClick={() => navigate('auth-login')} className="text-xs text-[#08D9E8]">
+            <button type="button" onClick={() => navigate('auth-login')} className="text-xs font-semibold text-[#0B5FFF]">
               Return to Sign In
             </button>
           </form>
@@ -398,16 +433,16 @@ export const AuthPages: React.FC = () => {
         {/* EMAIL VERIFICATION */}
         {currentPage === 'auth-verify' && (
           <div className="space-y-4 text-center py-2">
-            <div className="w-12 h-12 rounded-2xl bg-[#08D9E8]/15 text-[#08D9E8] flex items-center justify-center mx-auto">
-              <Shield className="w-6 h-6" />
+            <div className="w-14 h-14 rounded-2xl bg-[#EFF4FD] text-[#0B5FFF] flex items-center justify-center mx-auto">
+              <Shield className="w-7 h-7" />
             </div>
-            <h1 className="text-xl font-bold text-[#F5F7FF]">Verify Your Email</h1>
-            <p className="text-xs text-[#A5B1C8] leading-relaxed">
+            <h1 className="text-xl font-extrabold text-[#0F172A]">Verify Your Email</h1>
+            <p className="text-xs text-[#5A6B89] leading-relaxed">
               In this frontend demo, your verification step is ready to confirm locally. Click below to complete onboarding.
             </p>
             <button
               onClick={() => navigate('auth-onboarding')}
-              className="w-full h-11 rounded-xl cyber-gradient-btn text-white text-sm font-semibold"
+              className="w-full h-12 rounded-xl cyber-gradient-btn text-white text-sm font-bold"
             >
               Confirm Demo Verification & Continue
             </button>
@@ -418,18 +453,18 @@ export const AuthPages: React.FC = () => {
         {currentPage === 'auth-onboarding' && (
           <div className="space-y-5">
             <div>
-              <h1 className="text-xl font-bold text-[#F5F7FF]">Personalize Your Learning Path</h1>
-              <p className="text-xs text-[#A5B1C8] mt-1">Select your primary track to tailor AI Academy recommendations.</p>
+              <h1 className="text-xl font-extrabold text-[#0F172A]">Personalize Your Learning Path</h1>
+              <p className="text-xs text-[#5A6B89] mt-1">Select your primary track to tailor AI Academy recommendations.</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {['Ethical Hacking', 'Web Security', 'Linux & Cloud', 'SOC & Forensics'].map((track) => (
                 <button
                   key={track}
                   onClick={() => setInterest(track)}
-                  className={`p-3.5 rounded-xl border text-left text-xs font-semibold transition-all ${
+                  className={`p-3.5 rounded-xl border text-left text-xs font-bold transition-all ${
                     interest === track
-                      ? 'bg-[#713BFF]/20 border-[#713BFF] text-[#F5F7FF]'
-                      : 'bg-[#050B18] border-[rgba(120,150,210,0.2)] text-[#A5B1C8]'
+                      ? 'bg-[#EFF4FD] border-[#0B5FFF] text-[#0B5FFF]'
+                      : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#5A6B89] hover:border-[#CBD5E1]'
                   }`}
                 >
                   {track}
@@ -441,7 +476,7 @@ export const AuthPages: React.FC = () => {
                 updateUserProfile({ learningInterest: interest });
                 loginDemo();
               }}
-              className="w-full h-11 rounded-xl cyber-gradient-btn text-white text-sm font-semibold flex items-center justify-center gap-2"
+              className="w-full h-12 rounded-xl cyber-gradient-btn text-white text-sm font-bold flex items-center justify-center gap-2"
             >
               Enter CyberHub Dashboard
               <ArrowRight className="w-4 h-4" />

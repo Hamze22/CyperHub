@@ -190,15 +190,15 @@ export const AdminView: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-bold text-[#F5F7FF]">Admin Management Console</h1>
-          <p className="text-xs text-[#A5B1C8] mt-1">
+          <h1 className="text-2xl font-bold text-[#0F172A]">Admin Management Console</h1>
+          <p className="text-xs text-[#5A6B89] mt-1">
             Frontend demonstration management interface across all 17 platform modules (Sample Data).
           </p>
         </div>
       </div>
 
       {adminToast && (
-        <div className="p-3 rounded-xl bg-[#12D69A]/15 border border-[#12D69A]/40 text-xs text-[#12D69A] flex items-center gap-2">
+        <div className="p-3 rounded-xl bg-[#0E9F6E]/15 border border-[#0E9F6E]/40 text-xs text-[#0E9F6E] flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4" />
           {adminToast}
         </div>
@@ -215,7 +215,7 @@ export const AdminView: React.FC = () => {
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
                 className={`w-full px-3 py-2 rounded-xl text-left text-xs font-medium flex items-center gap-2.5 transition-colors ${
-                  active ? 'bg-[#713BFF] text-white font-semibold' : 'text-[#A5B1C8] hover:text-[#F5F7FF] hover:bg-[#0A1224]'
+                  active ? 'bg-[#0B5FFF] text-white font-semibold' : 'text-[#5A6B89] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -231,23 +231,23 @@ export const AdminView: React.FC = () => {
             <div className="space-y-5">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <div className="cyber-card p-4">
-                  <div className="text-xl font-bold text-[#F5F7FF] tabular-nums">{communityUsers.length + 1}</div>
-                  <div className="text-xs text-[#A5B1C8]">Sample Users</div>
+                  <div className="text-xl font-bold text-[#0F172A] tabular-nums">{communityUsers.length + 1}</div>
+                  <div className="text-xs text-[#5A6B89]">Sample Users</div>
                 </div>
                 <div className="cyber-card p-4">
-                  <div className="text-xl font-bold text-[#08D9E8] tabular-nums">{courses.length}</div>
-                  <div className="text-xs text-[#A5B1C8]">Academy Courses</div>
+                  <div className="text-xl font-bold text-[#0B5FFF] tabular-nums">{courses.length}</div>
+                  <div className="text-xs text-[#5A6B89]">Academy Courses</div>
                 </div>
                 <div className="cyber-card p-4">
-                  <div className="text-xl font-bold text-[#12D69A] tabular-nums">{labs.length}</div>
-                  <div className="text-xs text-[#A5B1C8]">Cyber Labs</div>
+                  <div className="text-xl font-bold text-[#0E9F6E] tabular-nums">{labs.length}</div>
+                  <div className="text-xs text-[#5A6B89]">Cyber Labs</div>
                 </div>
                 <div className="cyber-card p-4">
-                  <div className="text-xl font-bold text-[#FF9F43] tabular-nums">{posts.length}</div>
-                  <div className="text-xs text-[#A5B1C8]">Community Posts</div>
+                  <div className="text-xl font-bold text-[#D97706] tabular-nums">{posts.length}</div>
+                  <div className="text-xs text-[#5A6B89]">Community Posts</div>
                 </div>
               </div>
-              <div className="cyber-card p-5 text-xs text-[#A5B1C8] leading-relaxed">
+              <div className="cyber-card p-5 text-xs text-[#5A6B89] leading-relaxed">
                 Select any section on the left to manage courses, add quizzes, moderate community posts, review user records, or inspect subscription & referral data in this frontend demo console.
               </div>
             </div>
@@ -256,8 +256,8 @@ export const AdminView: React.FC = () => {
           {activeTab === 'courses' && (
             <div className="space-y-5">
               <form onSubmit={handleAddCourse} className="cyber-card p-5 space-y-3">
-                <h2 className="text-sm font-bold text-[#F5F7FF] flex items-center gap-2">
-                  <Plus className="w-4 h-4 text-[#08D9E8]" />
+                <h2 className="text-sm font-bold text-[#0F172A] flex items-center gap-2">
+                  <Plus className="w-4 h-4 text-[#0B5FFF]" />
                   Add New Academy Course
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -266,19 +266,19 @@ export const AdminView: React.FC = () => {
                     value={courseTitle}
                     onChange={(e) => setCourseTitle(e.target.value)}
                     placeholder="Course title..."
-                    className="h-10 px-3 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.2)] text-xs text-[#F5F7FF]"
+                    className="h-10 px-3 rounded-xl bg-[#F4F7FC] border border-[#E2E8F0] text-xs text-[#0F172A]"
                   />
                   <input
                     type="text"
                     value={courseCategory}
                     onChange={(e) => setCourseCategory(e.target.value)}
                     placeholder="Category..."
-                    className="h-10 px-3 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.2)] text-xs text-[#F5F7FF]"
+                    className="h-10 px-3 rounded-xl bg-[#F4F7FC] border border-[#E2E8F0] text-xs text-[#0F172A]"
                   />
                   <select
                     value={courseDiff}
                     onChange={(e) => setCourseDiff(e.target.value as ExperienceLevel)}
-                    className="h-10 px-3 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.2)] text-xs text-[#F5F7FF]"
+                    className="h-10 px-3 rounded-xl bg-[#F4F7FC] border border-[#E2E8F0] text-xs text-[#0F172A]"
                   >
                     <option value="Beginner">Beginner</option>
                     <option value="Intermediate">Intermediate</option>
@@ -290,14 +290,14 @@ export const AdminView: React.FC = () => {
                 </button>
               </form>
 
-              <div className="cyber-card divide-y divide-[rgba(120,150,210,0.12)]">
+              <div className="cyber-card divide-y divide-[#F1F5F9]">
                 {courses.map((c) => (
                   <div key={c.id} className="p-4 flex items-center justify-between text-xs">
                     <div>
-                      <div className="font-semibold text-[#F5F7FF]">{c.title}</div>
-                      <div className="text-[#A5B1C8]">{c.category} · {c.difficulty} · {c.duration}</div>
+                      <div className="font-semibold text-[#0F172A]">{c.title}</div>
+                      <div className="text-[#5A6B89]">{c.category} · {c.difficulty} · {c.duration}</div>
                     </div>
-                    <span className="text-[#12D69A] font-medium">Published</span>
+                    <span className="text-[#0E9F6E] font-medium">Published</span>
                   </div>
                 ))}
               </div>
@@ -307,8 +307,8 @@ export const AdminView: React.FC = () => {
           {activeTab === 'quizzes' && (
             <div className="space-y-5">
               <form onSubmit={handleAddQuiz} className="cyber-card p-5 space-y-3">
-                <h2 className="text-sm font-bold text-[#F5F7FF] flex items-center gap-2">
-                  <Plus className="w-4 h-4 text-[#08D9E8]" />
+                <h2 className="text-sm font-bold text-[#0F172A] flex items-center gap-2">
+                  <Plus className="w-4 h-4 text-[#0B5FFF]" />
                   Create New Quiz
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -317,12 +317,12 @@ export const AdminView: React.FC = () => {
                     value={quizTitle}
                     onChange={(e) => setQuizTitle(e.target.value)}
                     placeholder="Quiz title..."
-                    className="h-10 px-3 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.2)] text-xs text-[#F5F7FF]"
+                    className="h-10 px-3 rounded-xl bg-[#F4F7FC] border border-[#E2E8F0] text-xs text-[#0F172A]"
                   />
                   <select
                     value={quizCategory}
                     onChange={(e) => setQuizCategory(e.target.value as CyberQuiz['category'])}
-                    className="h-10 px-3 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.2)] text-xs text-[#F5F7FF]"
+                    className="h-10 px-3 rounded-xl bg-[#F4F7FC] border border-[#E2E8F0] text-xs text-[#0F172A]"
                   >
                     <option value="Networking">Networking</option>
                     <option value="Linux">Linux</option>
@@ -335,14 +335,14 @@ export const AdminView: React.FC = () => {
                 </button>
               </form>
 
-              <div className="cyber-card divide-y divide-[rgba(120,150,210,0.12)]">
+              <div className="cyber-card divide-y divide-[#F1F5F9]">
                 {quizzes.map((qz) => (
                   <div key={qz.id} className="p-4 flex items-center justify-between text-xs">
                     <div>
-                      <div className="font-semibold text-[#F5F7FF]">{qz.title}</div>
-                      <div className="text-[#A5B1C8]">{qz.category} · {qz.questions.length} questions</div>
+                      <div className="font-semibold text-[#0F172A]">{qz.title}</div>
+                      <div className="text-[#5A6B89]">{qz.category} · {qz.questions.length} questions</div>
                     </div>
-                    <span className="text-[#08D9E8]">Active</span>
+                    <span className="text-[#0B5FFF]">Active</span>
                   </div>
                 ))}
               </div>
@@ -350,20 +350,20 @@ export const AdminView: React.FC = () => {
           )}
 
           {activeTab === 'moderation' && (
-            <div className="cyber-card divide-y divide-[rgba(120,150,210,0.12)]">
-              <div className="p-4 text-sm font-bold text-[#F5F7FF]">Community Post Moderation ({posts.length})</div>
+            <div className="cyber-card divide-y divide-[#F1F5F9]">
+              <div className="p-4 text-sm font-bold text-[#0F172A]">Community Post Moderation ({posts.length})</div>
               {posts.map((p) => (
                 <div key={p.id} className="p-4 flex items-center justify-between gap-3 text-xs">
                   <div className="min-w-0">
-                    <div className="font-semibold text-[#F5F7FF] truncate">{p.title}</div>
-                    <div className="text-[#A5B1C8]">@{p.authorUsername} · {p.category}</div>
+                    <div className="font-semibold text-[#0F172A] truncate">{p.title}</div>
+                    <div className="text-[#5A6B89]">@{p.authorUsername} · {p.category}</div>
                   </div>
                   <button
                     onClick={() => {
                       deletePostAdmin(p.id);
                       notifyAdmin('Post removed from feed.');
                     }}
-                    className="px-3 py-1.5 rounded-lg bg-[#FF9F43]/15 text-[#FF9F43] font-semibold flex items-center gap-1 shrink-0"
+                    className="px-3 py-1.5 rounded-lg bg-[#D97706]/15 text-[#D97706] font-semibold flex items-center gap-1 shrink-0"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     Remove
@@ -374,15 +374,15 @@ export const AdminView: React.FC = () => {
           )}
 
           {activeTab === 'users' && (
-            <div className="cyber-card divide-y divide-[rgba(120,150,210,0.12)]">
-              <div className="p-4 text-sm font-bold text-[#F5F7FF]">Community Users (Sample Records)</div>
+            <div className="cyber-card divide-y divide-[#F1F5F9]">
+              <div className="p-4 text-sm font-bold text-[#0F172A]">Community Users (Sample Records)</div>
               {communityUsers.map((u) => (
                 <div key={u.id} className="p-4 flex items-center justify-between text-xs">
                   <div>
-                    <div className="font-semibold text-[#F5F7FF]">{u.fullName} (@{u.username})</div>
-                    <div className="text-[#A5B1C8]">{u.country} · {u.experienceLevel}</div>
+                    <div className="font-semibold text-[#0F172A]">{u.fullName} (@{u.username})</div>
+                    <div className="text-[#5A6B89]">{u.country} · {u.experienceLevel}</div>
                   </div>
-                  <span className="text-[#08D9E8] tabular-nums">{u.coursesCompleted} courses</span>
+                  <span className="text-[#0B5FFF] tabular-nums">{u.coursesCompleted} courses</span>
                 </div>
               ))}
             </div>
@@ -390,8 +390,8 @@ export const AdminView: React.FC = () => {
 
           {!['overview', 'courses', 'quizzes', 'moderation', 'users'].includes(activeTab) && (
             <div className="cyber-card p-6 space-y-4">
-              <h2 className="text-base font-bold text-[#F5F7FF] capitalize">{activeTab} Management (Sample Data)</h2>
-              <div className="text-xs text-[#A5B1C8] space-y-2">
+              <h2 className="text-base font-bold text-[#0F172A] capitalize">{activeTab} Management (Sample Data)</h2>
+              <div className="text-xs text-[#5A6B89] space-y-2">
                 {activeTab === 'lessons' && <p>Total active structured text lessons across courses: {courses.reduce((s, c) => s + c.modules.reduce((ms, m) => ms + m.lessons.length, 0), 0)}.</p>}
                 {activeTab === 'ai' && <p>AI Tutor & AI Terminal Assistant route via `/api/ai/agent` with bilingual EN/SO support and offline intelligence fallback.</p>}
                 {activeTab === 'terminals' && <p>Configured simulated environments ({TERMINAL_ENVIRONMENTS.length}): {TERMINAL_ENVIRONMENTS.map((e) => e.shortName).join(', ')}.</p>}

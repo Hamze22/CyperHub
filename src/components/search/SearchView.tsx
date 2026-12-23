@@ -35,31 +35,31 @@ export const SearchView: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#F5F7FF]">Global Search</h1>
-        <p className="text-xs text-[#A5B1C8] mt-1">
+        <h1 className="text-2xl font-bold text-[#0F172A]">Global Search</h1>
+        <p className="text-xs text-[#5A6B89] mt-1">
           Search across CyberHub courses, lessons, tools, labs, quizzes, community posts, and members.
         </p>
       </div>
 
       <div className="cyber-card p-5 space-y-4">
         <div className="relative">
-          <Search className="w-4 h-4 text-[#A5B1C8] absolute left-3.5 top-3.5" />
+          <Search className="w-4 h-4 text-[#5A6B89] absolute left-3.5 top-3.5" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Type keyword (e.g., Nmap, SQL, Linux, OWASP)..."
-            className="w-full h-11 pl-10 pr-4 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.22)] text-sm text-[#F5F7FF]"
+            className="w-full h-11 pl-10 pr-4 rounded-xl bg-[#F4F7FC] border border-[#E2E8F0] text-sm text-[#0F172A]"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-[#A5B1C8]">Recent:</span>
+          <span className="text-[#5A6B89]">Recent:</span>
           {recentSearches.map((item) => (
             <button
               key={item}
               onClick={() => setSearchQuery(item)}
-              className="px-2.5 py-1 rounded-lg bg-[#0A1224] text-[#08D9E8] hover:bg-[#14213B]"
+              className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] text-[#0B5FFF] hover:bg-[#EFF4FD]"
             >
               {item}
             </button>
@@ -73,7 +73,7 @@ export const SearchView: React.FC = () => {
             key={t}
             onClick={() => setTab(t)}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold ${
-              tab === t ? 'bg-[#713BFF] text-white' : 'bg-[#101A30] text-[#A5B1C8]'
+              tab === t ? 'bg-[#0B5FFF] text-white' : 'bg-white text-[#5A6B89]'
             }`}
           >
             {t}
@@ -83,8 +83,8 @@ export const SearchView: React.FC = () => {
 
       {totalMatches === 0 ? (
         <div className="cyber-card p-10 text-center space-y-2">
-          <div className="text-sm font-bold text-[#F5F7FF]">No matching results for &quot;{searchQuery}&quot;</div>
-          <p className="text-xs text-[#A5B1C8]">Try searching &quot;Nmap&quot;, &quot;SQL&quot;, &quot;Linux&quot;, or &quot;Ethical Hacking&quot;.</p>
+          <div className="text-sm font-bold text-[#0F172A]">No matching results for &quot;{searchQuery}&quot;</div>
+          <p className="text-xs text-[#5A6B89]">Try searching &quot;Nmap&quot;, &quot;SQL&quot;, &quot;Linux&quot;, or &quot;Ethical Hacking&quot;.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -93,12 +93,12 @@ export const SearchView: React.FC = () => {
               <button
                 key={c.id}
                 onClick={() => openCourseDetail(c)}
-                className="cyber-card p-4 text-left hover:border-[#713BFF] flex items-start gap-3"
+                className="cyber-card p-4 text-left hover:border-[#0B5FFF] flex items-start gap-3"
               >
-                <BookOpen className="w-5 h-5 text-[#08D9E8] shrink-0 mt-0.5" />
+                <BookOpen className="w-5 h-5 text-[#0B5FFF] shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-xs text-[#08D9E8] font-semibold">Course · {c.category}</div>
-                  <div className="text-sm font-bold text-[#F5F7FF] mt-0.5">{c.title}</div>
+                  <div className="text-xs text-[#0B5FFF] font-semibold">Course · {c.category}</div>
+                  <div className="text-sm font-bold text-[#0F172A] mt-0.5">{c.title}</div>
                 </div>
               </button>
             ))}
@@ -108,12 +108,12 @@ export const SearchView: React.FC = () => {
               <button
                 key={t.id}
                 onClick={() => openToolDetail(t)}
-                className="cyber-card p-4 text-left hover:border-[#713BFF] flex items-start gap-3"
+                className="cyber-card p-4 text-left hover:border-[#0B5FFF] flex items-start gap-3"
               >
-                <Wrench className="w-5 h-5 text-[#FF9F43] shrink-0 mt-0.5" />
+                <Wrench className="w-5 h-5 text-[#D97706] shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-xs text-[#FF9F43] font-semibold">Tool · {t.category}</div>
-                  <div className="text-sm font-bold text-[#F5F7FF] mt-0.5">{t.name}</div>
+                  <div className="text-xs text-[#D97706] font-semibold">Tool · {t.category}</div>
+                  <div className="text-sm font-bold text-[#0F172A] mt-0.5">{t.name}</div>
                 </div>
               </button>
             ))}
@@ -123,12 +123,12 @@ export const SearchView: React.FC = () => {
               <button
                 key={l.id}
                 onClick={() => openLabDetail(l)}
-                className="cyber-card p-4 text-left hover:border-[#713BFF] flex items-start gap-3"
+                className="cyber-card p-4 text-left hover:border-[#0B5FFF] flex items-start gap-3"
               >
-                <FlaskConical className="w-5 h-5 text-[#12D69A] shrink-0 mt-0.5" />
+                <FlaskConical className="w-5 h-5 text-[#0E9F6E] shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-xs text-[#12D69A] font-semibold">Lab · {l.category}</div>
-                  <div className="text-sm font-bold text-[#F5F7FF] mt-0.5">{l.title}</div>
+                  <div className="text-xs text-[#0E9F6E] font-semibold">Lab · {l.category}</div>
+                  <div className="text-sm font-bold text-[#0F172A] mt-0.5">{l.title}</div>
                 </div>
               </button>
             ))}
@@ -138,12 +138,12 @@ export const SearchView: React.FC = () => {
               <button
                 key={qz.id}
                 onClick={() => navigate('quizzes')}
-                className="cyber-card p-4 text-left hover:border-[#713BFF] flex items-start gap-3"
+                className="cyber-card p-4 text-left hover:border-[#0B5FFF] flex items-start gap-3"
               >
-                <HelpCircle className="w-5 h-5 text-[#713BFF] shrink-0 mt-0.5" />
+                <HelpCircle className="w-5 h-5 text-[#0B5FFF] shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-xs text-[#08D9E8] font-semibold">Quiz · {qz.category}</div>
-                  <div className="text-sm font-bold text-[#F5F7FF] mt-0.5">{qz.title}</div>
+                  <div className="text-xs text-[#0B5FFF] font-semibold">Quiz · {qz.category}</div>
+                  <div className="text-sm font-bold text-[#0F172A] mt-0.5">{qz.title}</div>
                 </div>
               </button>
             ))}
@@ -153,12 +153,12 @@ export const SearchView: React.FC = () => {
               <button
                 key={p.id}
                 onClick={() => navigate('community')}
-                className="cyber-card p-4 text-left hover:border-[#713BFF] flex items-start gap-3"
+                className="cyber-card p-4 text-left hover:border-[#0B5FFF] flex items-start gap-3"
               >
                 <Users className="w-5 h-5 text-[#1677FF] shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-xs text-[#A5B1C8] font-semibold">Community Post · {p.authorName}</div>
-                  <div className="text-sm font-bold text-[#F5F7FF] mt-0.5">{p.title}</div>
+                  <div className="text-xs text-[#5A6B89] font-semibold">Community Post · {p.authorName}</div>
+                  <div className="text-sm font-bold text-[#0F172A] mt-0.5">{p.title}</div>
                 </div>
               </button>
             ))}

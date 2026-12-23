@@ -375,8 +375,8 @@ export const LessonReaderView: React.FC = () => {
   const renderLessonVisualCard = (heightClass = 'h-56 sm:h-72') => (
     <div className="space-y-2">
       <div
-        className={`rounded-2xl overflow-hidden border border-[rgba(120,150,210,0.25)] shadow-2xl ${
-          visualIsSvg ? 'bg-[#F8FAFC] p-3' : 'bg-[#050B18]'
+        className={`rounded-2xl overflow-hidden border border-[#E2E8F0] shadow-2xl ${
+          visualIsSvg ? 'bg-[#F8FAFC] p-3' : 'bg-[#F4F7FC]'
         }`}
       >
         <SafeImage
@@ -387,7 +387,7 @@ export const LessonReaderView: React.FC = () => {
         />
       </div>
       {(selectedLesson.imageCaption || selectedLesson.imageSourceUrl) && (
-        <div className="text-[11px] text-[#A5B1C8] text-center px-2 space-y-1">
+        <div className="text-[11px] text-[#5A6B89] text-center px-2 space-y-1">
           {selectedLesson.imageCaption && <div>{selectedLesson.imageCaption}</div>}
           {selectedLesson.imageSourceUrl && (
             <div>
@@ -395,7 +395,7 @@ export const LessonReaderView: React.FC = () => {
                 href={selectedLesson.imageSourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[#08D9E8] hover:underline"
+                className="inline-flex items-center gap-1 text-[#0B5FFF] hover:underline"
               >
                 <span>{selectedLesson.imageAttribution || 'Xigashada Sawirka'}</span>
                 <ExternalLink className="w-3 h-3" />
@@ -413,7 +413,7 @@ export const LessonReaderView: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           onClick={() => navigate('course-detail')}
-          className="inline-flex items-center gap-2 text-xs font-medium text-[#A5B1C8] hover:text-[#F5F7FF]"
+          className="inline-flex items-center gap-2 text-xs font-medium text-[#5A6B89] hover:text-[#0F172A]"
         >
           <ArrowLeft className="w-4 h-4" />
           Dib ugu noqo {selectedCourse.title}
@@ -423,9 +423,9 @@ export const LessonReaderView: React.FC = () => {
           {selectedCourse.pdfUrl && (
             <button
               onClick={() => setPdfModalOpen(true)}
-              className="px-3.5 py-2 rounded-xl bg-[#101A30] border border-[#713BFF]/40 text-xs font-semibold text-[#F5F7FF] hover:bg-[#14213B] flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-xl bg-white border border-[#0B5FFF]/40 text-xs font-semibold text-[#0F172A] hover:bg-[#EFF4FD] flex items-center gap-1.5"
             >
-              <FileText className="w-3.5 h-3.5 text-[#08D9E8]" />
+              <FileText className="w-3.5 h-3.5 text-[#0B5FFF]" />
               Akhri Buugga (PDF)
             </button>
           )}
@@ -433,7 +433,7 @@ export const LessonReaderView: React.FC = () => {
           {selectedCourse.videoUrl && (
             <button
               onClick={() => setVideoModalOpen(true)}
-              className="px-3.5 py-2 rounded-xl bg-[#101A30] border border-[#08D9E8]/40 text-xs font-semibold text-[#08D9E8] hover:bg-[#14213B] flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-xl bg-white border border-[#0B5FFF]/40 text-xs font-semibold text-[#0B5FFF] hover:bg-[#EFF4FD] flex items-center gap-1.5"
             >
               <Video className="w-3.5 h-3.5" />
               Daawo Muuqaalka ({selectedCourse.duration})
@@ -444,8 +444,8 @@ export const LessonReaderView: React.FC = () => {
             onClick={() => setAutoAdvanceSlides((v) => !v)}
             className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors flex items-center gap-1.5 ${
               autoAdvanceSlides
-                ? 'bg-[#08D9E8]/15 border-[#08D9E8] text-[#08D9E8]'
-                : 'bg-[#101A30] border-[rgba(120,150,210,0.2)] text-[#A5B1C8] hover:text-[#F5F7FF]'
+                ? 'bg-[#0B5FFF]/15 border-[#0B5FFF] text-[#0B5FFF]'
+                : 'bg-white border-[#E2E8F0] text-[#5A6B89] hover:text-[#0F172A]'
             }`}
           >
             {autoAdvanceSlides ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
@@ -454,9 +454,9 @@ export const LessonReaderView: React.FC = () => {
 
           <button
             onClick={() => goToSlide(slides.length - 1)}
-            className="px-3.5 py-2 rounded-xl bg-[#14213B] border border-[#713BFF]/40 text-xs font-semibold text-[#F5F7FF] hover:border-[#713BFF] flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl bg-[#EFF4FD] border border-[#0B5FFF]/40 text-xs font-semibold text-[#0F172A] hover:border-[#0B5FFF] flex items-center gap-1.5"
           >
-            <FlaskConical className="w-3.5 h-3.5 text-[#08D9E8]" />
+            <FlaskConical className="w-3.5 h-3.5 text-[#0B5FFF]" />
             Layliga Ugu Dambeeya
           </button>
 
@@ -477,17 +477,17 @@ export const LessonReaderView: React.FC = () => {
         {/* Left: Curriculum Tree */}
         <aside className="xl:col-span-3 cyber-card p-4 space-y-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#08D9E8]">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#0B5FFF]">
               <BookOpen className="w-4 h-4" />
               Manhajka Koorsada
             </div>
-            <span className="text-[11px] text-[#A5B1C8] tabular-nums">
+            <span className="text-[11px] text-[#5A6B89] tabular-nums">
               {currentLessonIdx + 1}/{allLessons.length}
             </span>
           </div>
 
           {selectedCourse.academyLevel && (
-            <div className="px-3 py-2 rounded-xl bg-[#0A1224] border border-[#713BFF]/30 text-[11px] font-semibold text-[#08D9E8]">
+            <div className="px-3 py-2 rounded-xl bg-[#F8FAFC] border border-[#0B5FFF]/30 text-[11px] font-semibold text-[#0B5FFF]">
               {selectedCourse.academyLevel}
             </div>
           )}
@@ -495,7 +495,7 @@ export const LessonReaderView: React.FC = () => {
           <div className="space-y-3">
             {selectedCourse.modules.map((mod) => (
               <div key={mod.id} className="space-y-1.5">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#A5B1C8]">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#5A6B89]">
                   {mod.title}
                 </div>
                 {mod.lessons.map((les) => {
@@ -507,17 +507,17 @@ export const LessonReaderView: React.FC = () => {
                       onClick={() => setSelectedLesson(les)}
                       className={`w-full px-3 py-2.5 rounded-xl text-left text-xs flex items-center gap-2 transition-colors ${
                         active
-                          ? 'bg-gradient-to-r from-[#713BFF] to-[#1677FF] text-white font-semibold'
-                          : 'bg-[#0A1224] text-[#A5B1C8] hover:text-[#F5F7FF]'
+                          ? 'bg-gradient-to-r from-[#0B5FFF] to-[#1677FF] text-white font-semibold'
+                          : 'bg-[#F8FAFC] text-[#5A6B89] hover:text-[#0F172A]'
                       }`}
                     >
                       <CheckCircle2
-                        className={`w-3.5 h-3.5 shrink-0 ${done ? 'text-[#12D69A]' : 'opacity-40'}`}
+                        className={`w-3.5 h-3.5 shrink-0 ${done ? 'text-[#0E9F6E]' : 'opacity-40'}`}
                       />
                       <div className="min-w-0 flex-1">
                         <div className="truncate">{les.title}</div>
                         {les.levelTag && (
-                          <div className={`text-[10px] mt-0.5 ${active ? 'text-white/80' : 'text-[#08D9E8]/80'}`}>
+                          <div className={`text-[10px] mt-0.5 ${active ? 'text-white/80' : 'text-[#0B5FFF]/80'}`}>
                             {les.levelTag}
                           </div>
                         )}
@@ -535,16 +535,16 @@ export const LessonReaderView: React.FC = () => {
           {/* Dynamic Slide Stepper Navigation */}
           <div className="cyber-card p-3.5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#F5F7FF]">
-                <Layers className="w-4 h-4 text-[#08D9E8]" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#0F172A]">
+                <Layers className="w-4 h-4 text-[#0B5FFF]" />
                 <span>{selectedLesson.title}</span>
                 {isCompleted && (
-                  <span className="text-[#12D69A] flex items-center gap-1 text-[11px]">
+                  <span className="text-[#0E9F6E] flex items-center gap-1 text-[11px]">
                     <CheckCircle2 className="w-3.5 h-3.5" /> Waa La Dhammeeyay
                   </span>
                 )}
               </div>
-              <span className="text-xs text-[#A5B1C8] tabular-nums">
+              <span className="text-xs text-[#5A6B89] tabular-nums">
                 Slide {slideIndex + 1} ka mid ah {slides.length}
               </span>
             </div>
@@ -556,10 +556,10 @@ export const LessonReaderView: React.FC = () => {
                   onClick={() => goToSlide(idx)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
                     slideIndex === idx
-                      ? 'bg-[#713BFF] text-white shadow-md shadow-[#713BFF]/25'
+                      ? 'bg-[#0B5FFF] text-white shadow-md shadow-[#0B5FFF]/25'
                       : idx < slideIndex
-                      ? 'bg-[#12D69A]/15 text-[#12D69A] border border-[#12D69A]/30'
-                      : 'bg-[#0A1224] text-[#A5B1C8] hover:text-[#F5F7FF]'
+                      ? 'bg-[#0E9F6E]/15 text-[#0E9F6E] border border-[#0E9F6E]/30'
+                      : 'bg-[#F8FAFC] text-[#5A6B89] hover:text-[#0F172A]'
                   }`}
                 >
                   {idx + 1}. {s.shortLabel}
@@ -567,9 +567,9 @@ export const LessonReaderView: React.FC = () => {
               ))}
             </div>
 
-            <div className="h-1.5 rounded-full bg-[#050B18] overflow-hidden">
+            <div className="h-1.5 rounded-full bg-[#F4F7FC] overflow-hidden">
               <motion.div
-                className="h-full bg-gradient-to-r from-[#713BFF] via-[#1677FF] to-[#08D9E8]"
+                className="h-full bg-gradient-to-r from-[#0B5FFF] via-[#1677FF] to-[#0B5FFF]"
                 animate={{ width: `${((slideIndex + 1) / slides.length) * 100}%` }}
                 transition={{ duration: 0.35 }}
               />
@@ -592,24 +592,24 @@ export const LessonReaderView: React.FC = () => {
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                     <div className="lg:col-span-7 space-y-4">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-semibold text-[#08D9E8] uppercase tracking-wider">
+                        <span className="text-xs font-semibold text-[#0B5FFF] uppercase tracking-wider">
                           Slide {String(slideIndex + 1).padStart(2, '0')} · Hordhaca Casharka · {selectedLesson.duration}
                         </span>
                         {selectedLesson.levelTag && (
-                          <span className="px-2.5 py-0.5 rounded-lg bg-[#713BFF]/20 border border-[#713BFF]/40 text-[11px] font-semibold text-[#F5F7FF]">
+                          <span className="px-2.5 py-0.5 rounded-lg bg-[#0B5FFF]/20 border border-[#0B5FFF]/40 text-[11px] font-semibold text-[#0F172A]">
                             {selectedLesson.levelTag}
                           </span>
                         )}
                       </div>
-                      <h1 className="text-2xl sm:text-3xl font-bold text-[#F5F7FF] leading-tight">
+                      <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A] leading-tight">
                         {selectedLesson.title}
                       </h1>
-                      <p className="text-sm text-[#A5B1C8] leading-relaxed">
+                      <p className="text-sm text-[#5A6B89] leading-relaxed">
                         {selectedLesson.introduction}
                       </p>
 
-                      <div className="p-4 rounded-2xl bg-[#0A1224] border border-[rgba(120,150,210,0.18)] space-y-2.5">
-                        <div className="text-xs font-bold text-[#08D9E8] uppercase tracking-wider">
+                      <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2.5">
+                        <div className="text-xs font-bold text-[#0B5FFF] uppercase tracking-wider">
                           Waxa Aad Baran Doonto (Ujeeddooyinka)
                         </div>
                         {selectedLesson.objectives.map((obj, idx) => (
@@ -618,9 +618,9 @@ export const LessonReaderView: React.FC = () => {
                             initial={{ opacity: 0, y: 8 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.08 + idx * 0.07 }}
-                            className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F5F7FF]"
+                            className="flex items-start gap-2.5 text-xs sm:text-sm text-[#0F172A]"
                           >
-                            <CheckCircle2 className="w-4 h-4 text-[#12D69A] shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-4 h-4 text-[#0E9F6E] shrink-0 mt-0.5" />
                             <span>{obj}</span>
                           </motion.div>
                         ))}
@@ -642,26 +642,26 @@ export const LessonReaderView: React.FC = () => {
                 {currentSlide.id === 'concept-1' && (
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                     <div className="lg:col-span-7 space-y-4">
-                      <div className="text-xs font-semibold text-[#08D9E8] uppercase tracking-wider">
+                      <div className="text-xs font-semibold text-[#0B5FFF] uppercase tracking-wider">
                         Slide {String(slideIndex + 1).padStart(2, '0')} · Fahamka Aasaasiga ah
                       </div>
-                      <h2 className="text-xl sm:text-2xl font-bold text-[#F5F7FF]">
+                      <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A]">
                         Sidee U Shaqaysaa? (Sharaxaad Fudud)
                       </h2>
                       <motion.div
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="p-5 rounded-2xl bg-[#0A1224] border border-[rgba(120,150,210,0.18)] text-sm text-[#F5F7FF] leading-relaxed"
+                        className="p-5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-sm text-[#0F172A] leading-relaxed"
                       >
                         {selectedLesson.explanation[0] || selectedLesson.introduction}
                       </motion.div>
 
-                      <div className="p-4 rounded-2xl bg-[#12D69A]/10 border border-[#12D69A]/30 space-y-1.5">
-                        <div className="text-xs font-bold text-[#12D69A] flex items-center gap-1.5">
+                      <div className="p-4 rounded-2xl bg-[#0E9F6E]/10 border border-[#0E9F6E]/30 space-y-1.5">
+                        <div className="text-xs font-bold text-[#0E9F6E] flex items-center gap-1.5">
                           <Lightbulb className="w-4 h-4" />
                           Xusuus Fudud
                         </div>
-                        <p className="text-xs sm:text-sm text-[#A5B1C8] leading-relaxed">
+                        <p className="text-xs sm:text-sm text-[#5A6B89] leading-relaxed">
                           {selectedLesson.objectives[0] || selectedLesson.practicalExample}
                         </p>
                       </div>
@@ -677,10 +677,10 @@ export const LessonReaderView: React.FC = () => {
                 {currentSlide.id === 'concept-2' && (
                   <div className="space-y-5">
                     <div>
-                      <div className="text-xs font-semibold text-[#08D9E8] uppercase tracking-wider">
+                      <div className="text-xs font-semibold text-[#0B5FFF] uppercase tracking-wider">
                         Slide {String(slideIndex + 1).padStart(2, '0')} · Faahfaahinta Dheeraadka ah
                       </div>
-                      <h2 className="text-xl sm:text-2xl font-bold text-[#F5F7FF] mt-1">
+                      <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A] mt-1">
                         Qodobbo Muhiim ah oo Farsamo
                       </h2>
                     </div>
@@ -692,20 +692,20 @@ export const LessonReaderView: React.FC = () => {
                           initial={{ opacity: 0, y: 12 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: idx * 0.1 }}
-                          className="p-5 rounded-2xl bg-[#0A1224] border border-[#713BFF]/25 space-y-2"
+                          className="p-5 rounded-2xl bg-[#F8FAFC] border border-[#0B5FFF]/25 space-y-2"
                         >
-                          <div className="text-[11px] font-mono font-bold text-[#08D9E8]">
+                          <div className="text-[11px] font-mono font-bold text-[#0B5FFF]">
                             QODOBKA 0{idx + 2}
                           </div>
-                          <p className="text-xs sm:text-sm text-[#A5B1C8] leading-relaxed">{para}</p>
+                          <p className="text-xs sm:text-sm text-[#5A6B89] leading-relaxed">{para}</p>
                         </motion.div>
                       ))}
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#14213B] border border-[rgba(120,150,210,0.2)] flex items-start gap-3">
-                      <Sparkles className="w-5 h-5 text-[#08D9E8] shrink-0 mt-0.5" />
-                      <div className="text-xs sm:text-sm text-[#F5F7FF] leading-relaxed">
-                        <strong className="text-[#08D9E8]">Isku Xirka Shaqada: </strong>
+                    <div className="p-4 rounded-2xl bg-[#EFF4FD] border border-[#E2E8F0] flex items-start gap-3">
+                      <Sparkles className="w-5 h-5 text-[#0B5FFF] shrink-0 mt-0.5" />
+                      <div className="text-xs sm:text-sm text-[#0F172A] leading-relaxed">
+                        <strong className="text-[#0B5FFF]">Isku Xirka Shaqada: </strong>
                         {selectedLesson.practicalExample}
                       </div>
                     </div>
@@ -716,10 +716,10 @@ export const LessonReaderView: React.FC = () => {
                 {currentSlide.id === 'diagram' && (
                   <div className="space-y-6">
                     <div>
-                      <div className="text-xs font-semibold text-[#08D9E8] uppercase tracking-wider">
+                      <div className="text-xs font-semibold text-[#0B5FFF] uppercase tracking-wider">
                         Slide {String(slideIndex + 1).padStart(2, '0')} · Jaantuska Farsamada & Socodka Shaqada
                       </div>
-                      <h2 className="text-xl sm:text-2xl font-bold text-[#F5F7FF] mt-1">
+                      <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A] mt-1">
                         {selectedLesson.diagramTitle}
                       </h2>
                     </div>
@@ -731,23 +731,23 @@ export const LessonReaderView: React.FC = () => {
                           initial={{ opacity: 0, y: 12 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: 0.1 + idx * 0.1 }}
-                          className="p-5 rounded-2xl bg-[#14213B] border border-[#713BFF]/40 space-y-2 relative"
+                          className="p-5 rounded-2xl bg-[#EFF4FD] border border-[#0B5FFF]/40 space-y-2 relative"
                         >
-                          <div className="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-[#08D9E8]/15 text-[11px] font-mono font-bold text-[#08D9E8]">
+                          <div className="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-[#0B5FFF]/15 text-[11px] font-mono font-bold text-[#0B5FFF]">
                             TALLAABO {node.step}
                           </div>
-                          <div className="text-base font-bold text-[#F5F7FF]">{node.label}</div>
-                          <div className="text-xs sm:text-sm text-[#A5B1C8] leading-relaxed">{node.detail}</div>
+                          <div className="text-base font-bold text-[#0F172A]">{node.label}</div>
+                          <div className="text-xs sm:text-sm text-[#5A6B89] leading-relaxed">{node.detail}</div>
                         </motion.div>
                       ))}
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#713BFF]/10 border border-[#713BFF]/35 space-y-1.5">
-                      <div className="text-xs font-bold text-[#F5F7FF] flex items-center gap-1.5">
-                        <Sparkles className="w-4 h-4 text-[#08D9E8]" />
+                    <div className="p-4 rounded-2xl bg-[#0B5FFF]/10 border border-[#0B5FFF]/35 space-y-1.5">
+                      <div className="text-xs font-bold text-[#0F172A] flex items-center gap-1.5">
+                        <Sparkles className="w-4 h-4 text-[#0B5FFF]" />
                         Tusaalaha Dhabta ah (Practical Context)
                       </div>
-                      <p className="text-xs sm:text-sm text-[#A5B1C8] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#5A6B89] leading-relaxed">
                         {selectedLesson.practicalExample}
                       </p>
                     </div>
@@ -758,11 +758,11 @@ export const LessonReaderView: React.FC = () => {
                 {currentSlide.id === 'script' && (
                   <div className="space-y-5">
                     <div>
-                      <div className="text-xs font-semibold text-[#08D9E8] uppercase tracking-wider flex items-center gap-1.5">
+                      <div className="text-xs font-semibold text-[#0B5FFF] uppercase tracking-wider flex items-center gap-1.5">
                         <Mic className="w-3.5 h-3.5" />
                         Slide {String(slideIndex + 1).padStart(2, '0')} · Sharaxaadda Macallinka (Lecture Chapters)
                       </div>
-                      <h2 className="text-xl sm:text-2xl font-bold text-[#F5F7FF] mt-1">
+                      <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A] mt-1">
                         Qaybaha Casharka & Hagista Macallinka
                       </h2>
                     </div>
@@ -774,15 +774,15 @@ export const LessonReaderView: React.FC = () => {
                           initial={{ opacity: 0, x: -12 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: idx * 0.08 }}
-                          className="p-4 rounded-2xl bg-[#0A1224] border border-[rgba(120,150,210,0.18)] space-y-2"
+                          className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="text-sm font-bold text-[#F5F7FF]">{chap.chapter}</span>
-                            <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-lg bg-[#14213B] text-[#08D9E8]">
+                            <span className="text-sm font-bold text-[#0F172A]">{chap.chapter}</span>
+                            <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-lg bg-[#EFF4FD] text-[#0B5FFF]">
                               {chap.duration}
                             </span>
                           </div>
-                          <p className="text-xs sm:text-sm text-[#A5B1C8] leading-relaxed">
+                          <p className="text-xs sm:text-sm text-[#5A6B89] leading-relaxed">
                             “{chap.narration}”
                           </p>
                         </motion.div>
@@ -795,10 +795,10 @@ export const LessonReaderView: React.FC = () => {
                 {currentSlide.id === 'terms' && (
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                     <div className="lg:col-span-7 space-y-4">
-                      <div className="text-xs font-semibold text-[#08D9E8] uppercase tracking-wider">
+                      <div className="text-xs font-semibold text-[#0B5FFF] uppercase tracking-wider">
                         Slide {String(slideIndex + 1).padStart(2, '0')} · Erey-bixinta Muhiimka ah
                       </div>
-                      <h2 className="text-xl sm:text-2xl font-bold text-[#F5F7FF]">
+                      <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A]">
                         Ereyada Farsamada ee Casharkan
                       </h2>
 
@@ -809,10 +809,10 @@ export const LessonReaderView: React.FC = () => {
                             initial={{ opacity: 0, x: -12 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: 0.07 * idx }}
-                            className="p-4 rounded-xl bg-[#0A1224] border border-[rgba(120,150,210,0.16)]"
+                            className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"
                           >
-                            <div className="text-xs sm:text-sm font-bold text-[#08D9E8]">{kt.term}</div>
-                            <div className="text-xs sm:text-sm text-[#A5B1C8] mt-1 leading-relaxed">{kt.definition}</div>
+                            <div className="text-xs sm:text-sm font-bold text-[#0B5FFF]">{kt.term}</div>
+                            <div className="text-xs sm:text-sm text-[#5A6B89] mt-1 leading-relaxed">{kt.definition}</div>
                           </motion.div>
                         ))}
                       </div>
@@ -820,20 +820,20 @@ export const LessonReaderView: React.FC = () => {
                       {selectedLesson.commandBreakdown &&
                         selectedLesson.commandBreakdown.length > 0 &&
                         selectedLesson.commandBreakdown.length < 3 && (
-                          <div className="p-4 rounded-2xl bg-[#0A1224] border border-[#08D9E8]/25 space-y-2.5">
-                            <div className="text-xs font-bold uppercase tracking-wider text-[#12D69A]">
+                          <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#0B5FFF]/25 space-y-2.5">
+                            <div className="text-xs font-bold uppercase tracking-wider text-[#0E9F6E]">
                               Faahfaahinta Amarrada
                             </div>
                             <div className="space-y-2">
                               {selectedLesson.commandBreakdown.map((item) => (
                                 <div
                                   key={item.flag}
-                                  className="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-3 text-xs border-b border-[rgba(120,150,210,0.1)] pb-2 last:border-b-0 last:pb-0"
+                                  className="flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-3 text-xs border-b border-[#E2E8F0] pb-2 last:border-b-0 last:pb-0"
                                 >
-                                  <code className="font-mono font-bold text-[#08D9E8] shrink-0 sm:min-w-[140px]">
+                                  <code className="font-mono font-bold text-[#0B5FFF] shrink-0 sm:min-w-[140px]">
                                     {item.flag}
                                   </code>
-                                  <span className="text-[#A5B1C8] leading-relaxed">{item.meaning}</span>
+                                  <span className="text-[#5A6B89] leading-relaxed">{item.meaning}</span>
                                 </div>
                               ))}
                             </div>
@@ -851,10 +851,10 @@ export const LessonReaderView: React.FC = () => {
                 {currentSlide.id === 'commands' && selectedLesson.commandBreakdown && (
                   <div className="space-y-5">
                     <div>
-                      <div className="text-xs font-semibold text-[#12D69A] uppercase tracking-wider">
+                      <div className="text-xs font-semibold text-[#0E9F6E] uppercase tracking-wider">
                         Slide {String(slideIndex + 1).padStart(2, '0')} · Faahfaahinta Amarrada & Calammada CLI
                       </div>
-                      <h2 className="text-xl sm:text-2xl font-bold text-[#F5F7FF] mt-1">
+                      <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A] mt-1">
                         Mid Walba oo ka mid ah Flags-ka Muxuu Qabtaa?
                       </h2>
                     </div>
@@ -866,12 +866,12 @@ export const LessonReaderView: React.FC = () => {
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: idx * 0.06 }}
-                          className="p-4 rounded-2xl bg-[#0A1224] border border-[#08D9E8]/25 space-y-1.5"
+                          className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#0B5FFF]/25 space-y-1.5"
                         >
-                          <code className="inline-block px-2.5 py-1 rounded-lg bg-[#14213B] font-mono text-xs font-bold text-[#08D9E8]">
+                          <code className="inline-block px-2.5 py-1 rounded-lg bg-[#EFF4FD] font-mono text-xs font-bold text-[#0B5FFF]">
                             {item.flag}
                           </code>
-                          <p className="text-xs sm:text-sm text-[#A5B1C8] leading-relaxed">{item.meaning}</p>
+                          <p className="text-xs sm:text-sm text-[#5A6B89] leading-relaxed">{item.meaning}</p>
                         </motion.div>
                       ))}
                     </div>
@@ -882,19 +882,19 @@ export const LessonReaderView: React.FC = () => {
                 {currentSlide.id === 'lab-steps' && (
                   <div className="space-y-5">
                     <div>
-                      <div className="text-xs font-semibold text-[#08D9E8] uppercase tracking-wider">
+                      <div className="text-xs font-semibold text-[#0B5FFF] uppercase tracking-wider">
                         Slide {String(slideIndex + 1).padStart(2, '0')} · Hagaha Tababarka (Step-by-Step Lab)
                       </div>
-                      <h2 className="text-xl sm:text-2xl font-bold text-[#F5F7FF] mt-1">
+                      <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A] mt-1">
                         Tallaabooyinka Lab-ka & Amniga Jawi-xiran
                       </h2>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#12D69A]/10 border border-[#12D69A]/30 flex items-start gap-3">
-                      <ShieldCheck className="w-5 h-5 text-[#12D69A] shrink-0 mt-0.5" />
-                      <div className="text-xs sm:text-sm text-[#A5B1C8] leading-relaxed">
-                        <strong className="text-[#F5F7FF]">Jawi La Oggol Yahay Keliya: </strong>
-                        Ku fuli dhammaan tijaabooyinkan gudaha VirtualBox/VMware, Kali Linux, Ubuntu, ama Console-ka tababarka ee CyberHub (<code className="text-[#08D9E8]">10.10.10.x</code>).
+                    <div className="p-4 rounded-2xl bg-[#0E9F6E]/10 border border-[#0E9F6E]/30 flex items-start gap-3">
+                      <ShieldCheck className="w-5 h-5 text-[#0E9F6E] shrink-0 mt-0.5" />
+                      <div className="text-xs sm:text-sm text-[#5A6B89] leading-relaxed">
+                        <strong className="text-[#0F172A]">Jawi La Oggol Yahay Keliya: </strong>
+                        Ku fuli dhammaan tijaabooyinkan gudaha VirtualBox/VMware, Kali Linux, Ubuntu, ama Console-ka tababarka ee CyberHub (<code className="text-[#0B5FFF]">10.10.10.x</code>).
                       </div>
                     </div>
 
@@ -905,12 +905,12 @@ export const LessonReaderView: React.FC = () => {
                           initial={{ opacity: 0, x: -10 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: idx * 0.08 }}
-                          className="p-4 rounded-2xl bg-[#0A1224] border border-[rgba(120,150,210,0.18)] flex items-start gap-3"
+                          className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-start gap-3"
                         >
-                          <span className="w-6 h-6 rounded-lg bg-[#713BFF] text-white text-xs font-bold flex items-center justify-center shrink-0">
+                          <span className="w-6 h-6 rounded-lg bg-[#0B5FFF] text-white text-xs font-bold flex items-center justify-center shrink-0">
                             {idx + 1}
                           </span>
-                          <span className="text-xs sm:text-sm text-[#F5F7FF] leading-relaxed">{step}</span>
+                          <span className="text-xs sm:text-sm text-[#0F172A] leading-relaxed">{step}</span>
                         </motion.div>
                       ))}
                     </div>
@@ -922,30 +922,30 @@ export const LessonReaderView: React.FC = () => {
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <div className="text-xs font-semibold text-[#08D9E8] uppercase tracking-wider">
+                        <div className="text-xs font-semibold text-[#0B5FFF] uppercase tracking-wider">
                           Slide {String(slideIndex + 1).padStart(2, '0')} · Terminaal Is Qoraya Sida Muuqaal
                         </div>
-                        <h2 className="text-xl font-bold text-[#F5F7FF] mt-0.5">
+                        <h2 className="text-xl font-bold text-[#0F172A] mt-0.5">
                           Daawo Amarrada Oo Tallaabo-Tallaabo U Socda
                         </h2>
                       </div>
 
                       <button
                         onClick={handleCopyCode}
-                        className="px-3 py-1.5 rounded-xl bg-[#0A1224] border border-[rgba(120,150,210,0.2)] text-xs font-medium text-[#A5B1C8] hover:text-[#F5F7FF] flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-medium text-[#5A6B89] hover:text-[#0F172A] flex items-center gap-1.5"
                       >
-                        {copiedCode ? <Check className="w-3.5 h-3.5 text-[#12D69A]" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedCode ? <Check className="w-3.5 h-3.5 text-[#0E9F6E]" /> : <Copy className="w-3.5 h-3.5" />}
                         {copiedCode ? 'La Koobiyeeyay' : 'Koobiyee Amarrada'}
                       </button>
                     </div>
 
                     {/* Video-style Terminal Frame */}
-                    <div className="rounded-2xl overflow-hidden border border-[rgba(120,150,210,0.26)] bg-[#050B18] shadow-2xl">
-                      <div className="px-4 py-2.5 bg-[#0A1224] border-b border-[rgba(120,150,210,0.16)] flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 text-xs font-mono text-[#F5F7FF]">
-                          <TerminalIcon className="w-4 h-4 text-[#12D69A]" />
+                    <div className="rounded-2xl overflow-hidden border border-[#E2E8F0] bg-[#0A1324] shadow-2xl">
+                      <div className="px-4 py-2.5 bg-[#F8FAFC] border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 text-xs font-mono text-[#0F172A]">
+                          <TerminalIcon className="w-4 h-4 text-[#0E9F6E]" />
                           <span>{selectedLesson.codeExample.filename}</span>
-                          <span className="text-[11px] text-[#08D9E8]">
+                          <span className="text-[11px] text-[#0B5FFF]">
                             · {stepIdx >= videoSteps.length ? 'Dhammaaday' : videoPlaying ? 'Waa Socdaa' : 'Joogsaday'}
                           </span>
                         </div>
@@ -959,7 +959,7 @@ export const LessonReaderView: React.FC = () => {
                                 setVideoPlaying((p) => !p);
                               }
                             }}
-                            className="px-3 py-1.5 rounded-lg bg-[#713BFF] text-white text-xs font-semibold flex items-center gap-1.5"
+                            className="px-3 py-1.5 rounded-lg bg-[#0B5FFF] text-white text-xs font-semibold flex items-center gap-1.5"
                           >
                             {videoPlaying && stepIdx < videoSteps.length ? (
                               <>
@@ -975,18 +975,18 @@ export const LessonReaderView: React.FC = () => {
                           <button
                             onClick={replayVideo}
                             aria-label="Ku celi terminaalka"
-                            className="p-1.5 rounded-lg bg-[#101A30] text-[#A5B1C8] hover:text-[#F5F7FF]"
+                            className="p-1.5 rounded-lg bg-white text-[#5A6B89] hover:text-[#0F172A]"
                           >
                             <RotateCcw className="w-3.5 h-3.5" />
                           </button>
 
-                          <div className="flex rounded-lg overflow-hidden border border-[rgba(120,150,210,0.2)] text-[11px]">
+                          <div className="flex rounded-lg overflow-hidden border border-[#E2E8F0] text-[11px]">
                             {([1, 1.5, 2] as const).map((spd) => (
                               <button
                                 key={spd}
                                 onClick={() => setVideoSpeed(spd)}
                                 className={`px-2 py-1 font-mono ${
-                                  videoSpeed === spd ? 'bg-[#1677FF] text-white' : 'bg-[#101A30] text-[#A5B1C8]'
+                                  videoSpeed === spd ? 'bg-[#1677FF] text-white' : 'bg-white text-[#5A6B89]'
                                 }`}
                               >
                                 {spd}x
@@ -999,28 +999,28 @@ export const LessonReaderView: React.FC = () => {
                       <div className="p-5 font-mono text-xs min-h-[270px] max-h-[340px] overflow-y-auto space-y-3">
                         {completedVideoSteps.map((st, idx) => (
                           <div key={idx} className="space-y-1">
-                            {st.caption && <div className="text-[#A5B1C8]/70"># {st.caption}</div>}
-                            <div className="text-[#12D69A]">
-                              kali@cyberhub:~$ <span className="text-[#F5F7FF]">{st.command}</span>
+                            {st.caption && <div className="text-[#94A3B8]"># {st.caption}</div>}
+                            <div className="text-[#22C55E]">
+                              kali@cyberhub:~$ <span className="text-white">{st.command}</span>
                             </div>
-                            <pre className="whitespace-pre-wrap text-[#A5B1C8] leading-relaxed">{st.output}</pre>
+                            <pre className="whitespace-pre-wrap text-[#CBD5E1] leading-relaxed">{st.output}</pre>
                           </div>
                         ))}
 
                         {stepIdx < videoSteps.length && (
                           <div className="space-y-1">
                             {videoSteps[stepIdx].caption && (
-                              <div className="text-[#08D9E8]/80"># {videoSteps[stepIdx].caption}</div>
+                              <div className="text-[#38BDF8]"># {videoSteps[stepIdx].caption}</div>
                             )}
-                            <div className="text-[#12D69A]">
+                            <div className="text-[#22C55E]">
                               kali@cyberhub:~${' '}
-                              <span className="text-[#F5F7FF]">
+                              <span className="text-white">
                                 {videoSteps[stepIdx].command.slice(0, charIdx)}
                               </span>
-                              <span className="inline-block w-2 h-4 bg-[#08D9E8] align-middle ml-0.5 animate-pulse" />
+                              <span className="inline-block w-2 h-4 bg-[#22C55E] align-middle ml-0.5 animate-pulse" />
                             </div>
                             {showOutputLines > 0 && (
-                              <pre className="whitespace-pre-wrap text-[#A5B1C8] leading-relaxed">
+                              <pre className="whitespace-pre-wrap text-[#CBD5E1] leading-relaxed">
                                 {videoSteps[stepIdx].output
                                   .split('\n')
                                   .slice(0, showOutputLines)
@@ -1031,14 +1031,14 @@ export const LessonReaderView: React.FC = () => {
                         )}
                       </div>
 
-                      <div className="px-4 py-2.5 bg-[#0A1224] border-t border-[rgba(120,150,210,0.16)] flex items-center gap-3">
-                        <div className="flex-1 h-1.5 rounded-full bg-[#050B18] overflow-hidden">
+                      <div className="px-4 py-2.5 bg-[#0F172A] border-t border-white/10 flex items-center gap-3">
+                        <div className="flex-1 h-1.5 rounded-full bg-white/15 overflow-hidden">
                           <div
-                            className="h-full bg-gradient-to-r from-[#12D69A] to-[#08D9E8] transition-all duration-150"
+                            className="h-full bg-gradient-to-r from-[#22C55E] to-[#38BDF8] transition-all duration-150"
                             style={{ width: `${videoProgressPct}%` }}
                           />
                         </div>
-                        <span className="text-[11px] font-mono text-[#A5B1C8] tabular-nums">
+                        <span className="text-[11px] font-mono text-[#94A3B8] tabular-nums">
                           {videoProgressPct}%
                         </span>
                       </div>
@@ -1050,50 +1050,50 @@ export const LessonReaderView: React.FC = () => {
                 {currentSlide.id === 'exercise' && (
                   <div className="space-y-5">
                     <div>
-                      <div className="text-xs font-semibold text-[#12D69A] uppercase tracking-wider">
+                      <div className="text-xs font-semibold text-[#0E9F6E] uppercase tracking-wider">
                         Slide {String(slideIndex + 1).padStart(2, '0')} · Layliga & Imtixaanka Dhammaadka Casharka
                       </div>
-                      <h2 className="text-xl sm:text-2xl font-bold text-[#F5F7FF] mt-0.5">
+                      <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A] mt-0.5">
                         Dhammaystir Labada Qaybood si Aad U Gudubto
                       </h2>
-                      <p className="text-xs sm:text-sm text-[#A5B1C8] mt-1">
+                      <p className="text-xs sm:text-sm text-[#5A6B89] mt-1">
                         {selectedLesson.exercisePrompt}
                       </p>
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                       {/* Part A: Interactive Practice Terminal */}
-                      <div className="lg:col-span-6 rounded-2xl border border-[rgba(120,150,210,0.22)] bg-[#050B18] overflow-hidden flex flex-col">
-                        <div className="px-4 py-2.5 bg-[#0A1224] border-b border-[rgba(120,150,210,0.16)] flex items-center justify-between gap-2">
-                          <div className="text-xs font-semibold text-[#F5F7FF] flex items-center gap-2">
-                            <TerminalIcon className="w-4 h-4 text-[#08D9E8]" />
+                      <div className="lg:col-span-6 rounded-2xl border border-[#E2E8F0] bg-[#F4F7FC] overflow-hidden flex flex-col">
+                        <div className="px-4 py-2.5 bg-[#F8FAFC] border-b border-[#E2E8F0] flex items-center justify-between gap-2">
+                          <div className="text-xs font-semibold text-[#0F172A] flex items-center gap-2">
+                            <TerminalIcon className="w-4 h-4 text-[#0B5FFF]" />
                             Tallaabada 1aad: Console-ka Tababarka
                           </div>
                           {exerciseTerminalPassed ? (
-                            <span className="text-xs font-semibold text-[#12D69A] flex items-center gap-1">
+                            <span className="text-xs font-semibold text-[#0E9F6E] flex items-center gap-1">
                               <CheckCircle2 className="w-3.5 h-3.5" /> Waad Gudubtay
                             </span>
                           ) : (
                             <button
                               type="button"
                               onClick={() => setExerciseCmd(expectedPrimaryCmd)}
-                              className="text-[11px] text-[#08D9E8] hover:underline font-mono"
+                              className="text-[11px] text-[#0B5FFF] hover:underline font-mono"
                             >
                               Tusaale Buuxi (Hint)
                             </button>
                           )}
                         </div>
 
-                        <div className="p-4 font-mono text-xs flex-1 min-h-[220px] max-h-[300px] overflow-y-auto space-y-2">
-                          <div className="text-[#A5B1C8]/80">
-                            Qor oo fuli amarka casharka (tijaabi: <span className="text-[#08D9E8]">{expectedPrimaryCmd}</span>)
+                        <div className="p-4 bg-[#0A1324] font-mono text-xs flex-1 min-h-[220px] max-h-[300px] overflow-y-auto space-y-2">
+                          <div className="text-[#94A3B8]">
+                            Qor oo fuli amarka casharka (tijaabi: <span className="text-[#38BDF8]">{expectedPrimaryCmd}</span>)
                           </div>
                           {exerciseLogs.map((log, i) => (
                             <div key={i} className="space-y-1">
-                              <div className="text-[#12D69A]">
-                                kali@cyberhub:~$ <span className="text-[#F5F7FF]">{log.cmd}</span>
+                              <div className="text-[#22C55E]">
+                                kali@cyberhub:~$ <span className="text-white">{log.cmd}</span>
                               </div>
-                              <pre className="whitespace-pre-wrap text-[#A5B1C8]">{log.out}</pre>
+                              <pre className="whitespace-pre-wrap text-[#CBD5E1]">{log.out}</pre>
                             </div>
                           ))}
                           <form
@@ -1103,13 +1103,13 @@ export const LessonReaderView: React.FC = () => {
                             }}
                             className="flex items-center gap-2 pt-1"
                           >
-                            <span className="text-[#12D69A] shrink-0">kali@cyberhub:~$</span>
+                            <span className="text-[#22C55E] shrink-0">kali@cyberhub:~$</span>
                             <input
                               type="text"
                               value={exerciseCmd}
                               onChange={(e) => setExerciseCmd(e.target.value)}
                               placeholder="Qor amarka kadibna taabo Enter..."
-                              className="w-full bg-transparent text-[#F5F7FF] focus:outline-none"
+                              className="w-full bg-transparent text-white placeholder-[#64748B] focus:outline-none"
                             />
                           </form>
                         </div>
@@ -1125,32 +1125,32 @@ export const LessonReaderView: React.FC = () => {
                           return (
                             <div
                               key={quiz.id}
-                              className="p-4 rounded-2xl bg-[#0A1224] border border-[rgba(120,150,210,0.2)] space-y-3"
+                              className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-3"
                             >
                               <div className="flex items-center justify-between gap-2">
-                                <span className="text-xs font-semibold text-[#08D9E8] flex items-center gap-1.5">
+                                <span className="text-xs font-semibold text-[#0B5FFF] flex items-center gap-1.5">
                                   <HelpCircle className="w-3.5 h-3.5" />
                                   Su’aasha {qIdx + 1} / {allQuizzes.length}
                                 </span>
                                 {right && (
-                                  <span className="text-xs font-semibold text-[#12D69A] flex items-center gap-1">
+                                  <span className="text-xs font-semibold text-[#0E9F6E] flex items-center gap-1">
                                     <CheckCircle2 className="w-3.5 h-3.5" /> Sax
                                   </span>
                                 )}
                               </div>
 
-                              <div className="text-sm font-medium text-[#F5F7FF]">{quiz.question}</div>
+                              <div className="text-sm font-medium text-[#0F172A]">{quiz.question}</div>
 
                               <div className="space-y-2">
                                 {quiz.options.map((opt, idx) => {
                                   const chosen = chosenIdx === idx;
                                   const isRight = idx === quiz.correctIndex;
-                                  let style = 'bg-[#101A30] border-[rgba(120,150,210,0.2)] text-[#A5B1C8]';
+                                  let style = 'bg-white border-[#E2E8F0] text-[#5A6B89]';
                                   if (submitted) {
-                                    if (isRight) style = 'bg-[#12D69A]/15 border-[#12D69A] text-[#12D69A]';
-                                    else if (chosen) style = 'bg-[#FF9F43]/15 border-[#FF9F43] text-[#FF9F43]';
+                                    if (isRight) style = 'bg-[#0E9F6E]/15 border-[#0E9F6E] text-[#0E9F6E]';
+                                    else if (chosen) style = 'bg-[#D97706]/15 border-[#D97706] text-[#D97706]';
                                   } else if (chosen) {
-                                    style = 'bg-[#713BFF]/25 border-[#713BFF] text-[#F5F7FF]';
+                                    style = 'bg-[#0B5FFF]/25 border-[#0B5FFF] text-[#0F172A]';
                                   }
                                   return (
                                     <button
@@ -1180,7 +1180,7 @@ export const LessonReaderView: React.FC = () => {
                               </button>
 
                               {submitted && (
-                                <div className="text-xs text-[#A5B1C8] leading-relaxed bg-[#101A30] p-3 rounded-xl">
+                                <div className="text-xs text-[#5A6B89] leading-relaxed bg-white p-3 rounded-xl">
                                   {quiz.explanation}
                                 </div>
                               )}
@@ -1191,8 +1191,8 @@ export const LessonReaderView: React.FC = () => {
                     </div>
 
                     {combinedReferences.length > 0 && (
-                      <div className="p-4 rounded-2xl bg-[#0A1224] border border-[rgba(120,150,210,0.16)] space-y-2">
-                        <div className="text-xs font-bold text-[#08D9E8] uppercase tracking-wider">
+                      <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
+                        <div className="text-xs font-bold text-[#0B5FFF] uppercase tracking-wider">
                           Xigashooyin & Akhris Dheeraad ah
                         </div>
                         <div className="flex flex-wrap gap-2">
@@ -1202,7 +1202,7 @@ export const LessonReaderView: React.FC = () => {
                               href={ref.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#101A30] border border-[rgba(120,150,210,0.2)] text-xs text-[#A5B1C8] hover:text-[#08D9E8] hover:border-[#08D9E8]/40 transition-colors"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#E2E8F0] text-xs text-[#5A6B89] hover:text-[#0B5FFF] hover:border-[#0B5FFF]/40 transition-colors"
                             >
                               <span>{ref.title}</span>
                               <ExternalLink className="w-3 h-3" />
@@ -1216,16 +1216,16 @@ export const LessonReaderView: React.FC = () => {
                       <motion.div
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="p-4 rounded-2xl bg-[#12D69A]/15 border border-[#12D69A]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                        className="p-4 rounded-2xl bg-[#0E9F6E]/15 border border-[#0E9F6E]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                       >
-                        <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[#12D69A]">
+                        <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[#0E9F6E]">
                           <Award className="w-5 h-5 shrink-0" />
                           <span>Hambalyo! Layligii waad dhammaystirtay, casharkana waa la diiwaangeliyay.</span>
                         </div>
                         {nextLesson && (
                           <button
                             onClick={() => setSelectedLesson(nextLesson)}
-                            className="px-4 py-2 rounded-xl bg-[#12D69A] text-[#050B18] text-xs font-bold flex items-center gap-1.5 self-start sm:self-auto"
+                            className="px-4 py-2 rounded-xl bg-[#0E9F6E] text-white text-xs font-bold flex items-center gap-1.5 self-start sm:self-auto"
                           >
                             U Gudub Casharka Xiga
                             <ArrowRight className="w-4 h-4" />
@@ -1239,11 +1239,11 @@ export const LessonReaderView: React.FC = () => {
             </AnimatePresence>
 
             {/* Bottom Slide Navigation Bar */}
-            <div className="mt-6 pt-4 border-t border-[rgba(120,150,210,0.16)] flex items-center justify-between gap-3">
+            <div className="mt-6 pt-4 border-t border-[#E2E8F0] flex items-center justify-between gap-3">
               <button
                 onClick={() => goToSlide(slideIndex - 1)}
                 disabled={slideIndex === 0}
-                className="px-4 py-2.5 rounded-xl bg-[#0A1224] border border-[rgba(120,150,210,0.2)] text-xs font-semibold text-[#F5F7FF] disabled:opacity-40 flex items-center gap-1.5 min-h-[42px]"
+                className="px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] disabled:opacity-40 flex items-center gap-1.5 min-h-[42px]"
               >
                 <ChevronLeft className="w-4 h-4" />
                 Slide-kii Hore
@@ -1256,7 +1256,7 @@ export const LessonReaderView: React.FC = () => {
                     onClick={() => goToSlide(idx)}
                     aria-label={`U gudub ${s.shortLabel}`}
                     className={`h-2 rounded-full transition-all ${
-                      slideIndex === idx ? 'w-7 bg-[#08D9E8]' : 'w-2 bg-[#A5B1C8]/40'
+                      slideIndex === idx ? 'w-7 bg-[#0B5FFF]' : 'w-2 bg-[#CBD5E1]'
                     }`}
                   />
                 ))}
@@ -1276,7 +1276,7 @@ export const LessonReaderView: React.FC = () => {
                     markLessonComplete(selectedLesson.id, selectedCourse.id);
                     if (nextLesson) setSelectedLesson(nextLesson);
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-[#12D69A] text-[#050B18] text-xs font-bold flex items-center gap-1.5 min-h-[42px]"
+                  className="px-5 py-2.5 rounded-xl bg-[#0E9F6E] text-white text-xs font-bold flex items-center gap-1.5 min-h-[42px]"
                 >
                   {nextLesson ? 'Dhammee & Casharka Xiga' : 'Dhammee Casharka'}
                   <CheckCircle2 className="w-4 h-4" />
@@ -1294,7 +1294,7 @@ export const LessonReaderView: React.FC = () => {
         maxWidth="max-w-4xl"
       >
         <div className="space-y-3">
-          <div className="aspect-video w-full rounded-xl overflow-hidden border border-[rgba(120,150,210,0.2)] bg-[#050B18]">
+          <div className="aspect-video w-full rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#F4F7FC]">
             {selectedCourse.videoUrl && (
               <iframe
                 src={selectedCourse.videoUrl}
@@ -1305,9 +1305,9 @@ export const LessonReaderView: React.FC = () => {
               />
             )}
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#A5B1C8]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5A6B89]">
             <span>
-              Xigasho: <strong className="text-[#F5F7FF]">{selectedCourse.instructor.name}</strong> —{' '}
+              Xigasho: <strong className="text-[#0F172A]">{selectedCourse.instructor.name}</strong> —{' '}
               {selectedCourse.instructor.role}
             </span>
             <span>Muddada: {selectedCourse.duration}</span>
@@ -1322,7 +1322,7 @@ export const LessonReaderView: React.FC = () => {
         maxWidth="max-w-4xl"
       >
         <div className="space-y-3">
-          <div className="h-[70vh] w-full rounded-xl overflow-hidden border border-[rgba(120,150,210,0.2)] bg-[#050B18]">
+          <div className="h-[70vh] w-full rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#F4F7FC]">
             {selectedCourse.pdfUrl && (
               <iframe
                 src={selectedCourse.pdfUrl}

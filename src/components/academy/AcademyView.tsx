@@ -112,7 +112,7 @@ export const AcademyView: React.FC = () => {
       <div className="space-y-6 w-full">
         <button
           onClick={() => navigate('academy')}
-          className="inline-flex items-center gap-2 text-xs font-medium text-[#A5B1C8] hover:text-[#F5F7FF]"
+          className="inline-flex items-center gap-2 text-xs font-medium text-[#5A6B89] hover:text-[#0F172A]"
         >
           <ArrowLeft className="w-4 h-4" />
           Dib ugu noqo Akadeemiyada
@@ -121,18 +121,18 @@ export const AcademyView: React.FC = () => {
         <div className="cyber-card overflow-hidden p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-7 space-y-4">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-              <span className="px-2.5 py-1 rounded-lg bg-[#713BFF]/20 border border-[#713BFF]/40 text-[#08D9E8]">
+              <span className="px-2.5 py-1 rounded-lg bg-[#0B5FFF]/20 border border-[#0B5FFF]/40 text-[#0B5FFF]">
                 {courseLevel}
               </span>
-              <span className="text-[#08D9E8]">
+              <span className="text-[#0B5FFF]">
                 {ACADEMY_CATEGORIES_SO[selectedCourse.category] || selectedCourse.category} ·{' '}
                 {DIFFICULTY_SO[selectedCourse.difficulty]} · {selectedCourse.duration}
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#F5F7FF]">{selectedCourse.title}</h1>
-            <p className="text-sm text-[#A5B1C8] leading-relaxed">{selectedCourse.description}</p>
-            <div className="flex flex-wrap items-center gap-4 text-xs text-[#A5B1C8]">
-              <span className="flex items-center gap-1 text-[#FF9F43] font-semibold">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">{selectedCourse.title}</h1>
+            <p className="text-sm text-[#5A6B89] leading-relaxed">{selectedCourse.description}</p>
+            <div className="flex flex-wrap items-center gap-4 text-xs text-[#5A6B89]">
+              <span className="flex items-center gap-1 text-[#D97706] font-semibold">
                 <Star className="w-4 h-4" /> {selectedCourse.rating}
               </span>
               <span className="flex items-center gap-1 tabular-nums">
@@ -155,7 +155,7 @@ export const AcademyView: React.FC = () => {
               {selectedCourse.videoUrl && (
                 <button
                   onClick={() => setVideoModalOpen(true)}
-                  className="px-5 py-3 rounded-xl bg-[#14213B] border border-[#08D9E8]/40 hover:border-[#08D9E8] text-xs sm:text-sm font-semibold text-[#08D9E8] flex items-center gap-2 transition-colors"
+                  className="px-5 py-3 rounded-xl bg-[#EFF4FD] border border-[#0B5FFF]/40 hover:border-[#0B5FFF] text-xs sm:text-sm font-semibold text-[#0B5FFF] flex items-center gap-2 transition-colors"
                 >
                   <Video className="w-4 h-4" />
                   Daawo Muuqaalka Koorsada ({selectedCourse.duration})
@@ -165,22 +165,22 @@ export const AcademyView: React.FC = () => {
               {selectedCourse.pdfUrl && (
                 <button
                   onClick={() => setPdfModalOpen(true)}
-                  className="px-5 py-3 rounded-xl bg-[#14213B] border border-[#713BFF]/40 hover:border-[#713BFF] text-xs sm:text-sm font-semibold text-[#F5F7FF] flex items-center gap-2 transition-colors"
+                  className="px-5 py-3 rounded-xl bg-[#EFF4FD] border border-[#0B5FFF]/40 hover:border-[#0B5FFF] text-xs sm:text-sm font-semibold text-[#0F172A] flex items-center gap-2 transition-colors"
                 >
-                  <FileText className="w-4 h-4 text-[#08D9E8]" />
+                  <FileText className="w-4 h-4 text-[#0B5FFF]" />
                   Akhri Buugga (PDF)
                 </button>
               )}
 
-              <div className="text-xs text-[#A5B1C8] tabular-nums">
-                Horumarka: <strong className="text-[#12D69A]">{progressPct}%</strong> ({completedCount}/
+              <div className="text-xs text-[#5A6B89] tabular-nums">
+                Horumarka: <strong className="text-[#0E9F6E]">{progressPct}%</strong> ({completedCount}/
                 {allLessonIds.length} cashar)
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-2xl overflow-hidden border border-[rgba(120,150,210,0.2)]">
+            <div className="rounded-2xl overflow-hidden border border-[#E2E8F0]">
               <SafeImage src={selectedCourse.thumbnail} alt={selectedCourse.title} className="w-full h-56 object-cover" />
             </div>
           </div>
@@ -189,11 +189,11 @@ export const AcademyView: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-5 space-y-6">
             <div className="cyber-card p-6 space-y-4">
-              <h2 className="text-base font-bold text-[#F5F7FF]">Ujeeddooyinka Waxbarashada</h2>
-              <ul className="space-y-2.5 text-xs sm:text-sm text-[#A5B1C8]">
+              <h2 className="text-base font-bold text-[#0F172A]">Ujeeddooyinka Waxbarashada</h2>
+              <ul className="space-y-2.5 text-xs sm:text-sm text-[#5A6B89]">
                 {selectedCourse.learningObjectives.map((obj) => (
                   <li key={obj} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#12D69A] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#0E9F6E] shrink-0 mt-0.5" />
                     <span>{obj}</span>
                   </li>
                 ))}
@@ -202,14 +202,14 @@ export const AcademyView: React.FC = () => {
 
             {selectedCourse.prerequisites && selectedCourse.prerequisites.length > 0 && (
               <div className="cyber-card p-6 space-y-3">
-                <h2 className="text-base font-bold text-[#F5F7FF] flex items-center gap-2">
-                  <ListChecks className="w-4 h-4 text-[#08D9E8]" />
+                <h2 className="text-base font-bold text-[#0F172A] flex items-center gap-2">
+                  <ListChecks className="w-4 h-4 text-[#0B5FFF]" />
                   Shuruudaha Hore (Prerequisites)
                 </h2>
-                <ul className="space-y-2 text-xs sm:text-sm text-[#A5B1C8]">
+                <ul className="space-y-2 text-xs sm:text-sm text-[#5A6B89]">
                   {selectedCourse.prerequisites.map((req) => (
                     <li key={req} className="flex items-start gap-2.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#08D9E8] shrink-0 mt-2" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#0B5FFF] shrink-0 mt-2" />
                       <span>{req}</span>
                     </li>
                   ))}
@@ -218,12 +218,12 @@ export const AcademyView: React.FC = () => {
             )}
 
             {selectedCourse.capstoneProject && (
-              <div className="cyber-card p-6 space-y-2.5 border-[#12D69A]/30">
-                <h2 className="text-base font-bold text-[#12D69A] flex items-center gap-2">
+              <div className="cyber-card p-6 space-y-2.5 border-[#0E9F6E]/30">
+                <h2 className="text-base font-bold text-[#0E9F6E] flex items-center gap-2">
                   <Award className="w-4 h-4" />
                   Mashruuca Dhammaystirka (Capstone Project)
                 </h2>
-                <p className="text-xs sm:text-sm text-[#A5B1C8] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#5A6B89] leading-relaxed">
                   {selectedCourse.capstoneProject}
                 </p>
               </div>
@@ -231,7 +231,7 @@ export const AcademyView: React.FC = () => {
 
             {selectedCourse.references && selectedCourse.references.length > 0 && (
               <div className="cyber-card p-6 space-y-3">
-                <h2 className="text-base font-bold text-[#F5F7FF]">Xigashooyinka Rasmiga ah</h2>
+                <h2 className="text-base font-bold text-[#0F172A]">Xigashooyinka Rasmiga ah</h2>
                 <div className="flex flex-col gap-2">
                   {selectedCourse.references.map((ref) => (
                     <a
@@ -239,7 +239,7 @@ export const AcademyView: React.FC = () => {
                       href={ref.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#0A1224] border border-[rgba(120,150,210,0.16)] text-xs text-[#A5B1C8] hover:text-[#08D9E8] hover:border-[#08D9E8]/40 transition-colors"
+                      className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#5A6B89] hover:text-[#0B5FFF] hover:border-[#0B5FFF]/40 transition-colors"
                     >
                       <span className="truncate">{ref.title}</span>
                       <ExternalLink className="w-3.5 h-3.5 shrink-0" />
@@ -251,32 +251,32 @@ export const AcademyView: React.FC = () => {
           </div>
 
           <div className="lg:col-span-7 cyber-card p-6 space-y-4">
-            <h2 className="text-base font-bold text-[#F5F7FF]">Manhajka Koorsada & Casharrada</h2>
+            <h2 className="text-base font-bold text-[#0F172A]">Manhajka Koorsada & Casharrada</h2>
             <div className="space-y-4">
               {selectedCourse.modules.map((mod) => (
-                <div key={mod.id} className="rounded-xl bg-[#0A1224] border border-[rgba(120,150,210,0.16)] overflow-hidden">
-                  <div className="px-4 py-3 border-b border-[rgba(120,150,210,0.12)] text-xs font-semibold text-[#F5F7FF]">
+                <div key={mod.id} className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] overflow-hidden">
+                  <div className="px-4 py-3 border-b border-[#E2E8F0] text-xs font-semibold text-[#0F172A]">
                     {mod.title}
                   </div>
-                  <div className="divide-y divide-[rgba(120,150,210,0.1)]">
+                  <div className="divide-y divide-[#F1F5F9]">
                     {mod.lessons.map((lesson) => {
                       const done = completedLessonIds.includes(lesson.id);
                       return (
                         <button
                           key={lesson.id}
                           onClick={() => openLessonReader(selectedCourse, lesson)}
-                          className="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-[#14213B] transition-colors gap-3"
+                          className="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-[#EFF4FD] transition-colors gap-3"
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <CheckCircle2 className={`w-4 h-4 shrink-0 ${done ? 'text-[#12D69A]' : 'text-[#A5B1C8]/40'}`} />
+                            <CheckCircle2 className={`w-4 h-4 shrink-0 ${done ? 'text-[#0E9F6E]' : 'text-[#5A6B89]'}`} />
                             <div className="min-w-0">
-                              <div className="text-xs sm:text-sm text-[#F5F7FF] truncate">{lesson.title}</div>
-                              <div className="text-[11px] text-[#A5B1C8] truncate mt-0.5">
+                              <div className="text-xs sm:text-sm text-[#0F172A] truncate">{lesson.title}</div>
+                              <div className="text-[11px] text-[#5A6B89] truncate mt-0.5">
                                 {lesson.explanation.length >= 2 ? '8–9 Slides' : '7 Slides'} · Terminaal + Imtixaan
                               </div>
                             </div>
                           </div>
-                          <span className="text-xs text-[#A5B1C8] shrink-0 flex items-center gap-1">
+                          <span className="text-xs text-[#5A6B89] shrink-0 flex items-center gap-1">
                             <Clock className="w-3.5 h-3.5" />
                             {lesson.duration}
                           </span>
@@ -297,7 +297,7 @@ export const AcademyView: React.FC = () => {
           maxWidth="max-w-4xl"
         >
           <div className="space-y-3">
-            <div className="aspect-video w-full rounded-xl overflow-hidden border border-[rgba(120,150,210,0.2)] bg-[#050B18]">
+            <div className="aspect-video w-full rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#F4F7FC]">
               {selectedCourse.videoUrl && (
                 <iframe
                   src={selectedCourse.videoUrl}
@@ -308,9 +308,9 @@ export const AcademyView: React.FC = () => {
                 />
               )}
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#A5B1C8]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5A6B89]">
               <span>
-                Xigasho: <strong className="text-[#F5F7FF]">{selectedCourse.instructor.name}</strong> —{' '}
+                Xigasho: <strong className="text-[#0F172A]">{selectedCourse.instructor.name}</strong> —{' '}
                 {selectedCourse.instructor.role}
               </span>
               <span>Muddada: {selectedCourse.duration}</span>
@@ -325,7 +325,7 @@ export const AcademyView: React.FC = () => {
           maxWidth="max-w-4xl"
         >
           <div className="space-y-3">
-            <div className="h-[70vh] w-full rounded-xl overflow-hidden border border-[rgba(120,150,210,0.2)] bg-[#050B18]">
+            <div className="h-[70vh] w-full rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#F4F7FC]">
               {selectedCourse.pdfUrl && (
                 <iframe
                   src={selectedCourse.pdfUrl}
@@ -366,20 +366,20 @@ export const AcademyView: React.FC = () => {
     <div className="space-y-6 w-full">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#F5F7FF]">Akadeemiyada Amniga Cyber-ka (4 Heer)</h1>
-          <p className="text-xs sm:text-sm text-[#A5B1C8] mt-1">
+          <h1 className="text-2xl font-bold text-[#0F172A]">Akadeemiyada Amniga Cyber-ka (4 Heer)</h1>
+          <p className="text-xs sm:text-sm text-[#5A6B89] mt-1">
             Waxbarasho si fudud loo fahmi karo oo ka kooban 4 heer (Bilow ilaa Khabiir), slides muuqaal ah oo ballaaran, jaantusyo farsamo oo la xaqiijiyay, terminaal is qoraya, iyo imtixaan.
           </p>
         </div>
 
         <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-[#A5B1C8] absolute left-3.5 top-3" />
+          <Search className="w-4 h-4 text-[#5A6B89] absolute left-3.5 top-3" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Raadi koorsooyin..."
-            className="w-full h-10 pl-10 pr-4 rounded-xl bg-[#101A30] border border-[rgba(120,150,210,0.2)] text-xs text-[#F5F7FF]"
+            className="w-full h-10 pl-10 pr-4 rounded-xl bg-white border border-[#E2E8F0] text-xs text-[#0F172A]"
           />
         </div>
       </div>
@@ -398,21 +398,21 @@ export const AcademyView: React.FC = () => {
               onClick={() => setSelectedLevel(lvl.id)}
               className={`p-4 rounded-2xl text-left transition-all border flex flex-col justify-between gap-2 ${
                 active
-                  ? 'bg-gradient-to-br from-[#713BFF]/25 to-[#1677FF]/20 border-[#08D9E8] shadow-lg shadow-[#08D9E8]/10'
-                  : 'bg-[#101A30] border-[rgba(120,150,210,0.16)] hover:border-[#713BFF]/50'
+                  ? 'bg-gradient-to-br from-[#0B5FFF]/25 to-[#1677FF]/20 border-[#0B5FFF] shadow-lg shadow-[#0B5FFF]/10'
+                  : 'bg-white border-[#E2E8F0] hover:border-[#0B5FFF]/50'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] font-mono font-bold text-[#08D9E8] tracking-wider">
+                <span className="text-[10px] font-mono font-bold text-[#0B5FFF] tracking-wider">
                   {lvl.badge}
                 </span>
-                <span className="text-[11px] font-semibold text-[#12D69A] tabular-nums">
+                <span className="text-[11px] font-semibold text-[#0E9F6E] tabular-nums">
                   {count} koorso
                 </span>
               </div>
               <div>
-                <div className="text-xs sm:text-sm font-bold text-[#F5F7FF] leading-snug">{lvl.title}</div>
-                <div className="text-[11px] text-[#A5B1C8] mt-0.5 line-clamp-2">{lvl.subtitle}</div>
+                <div className="text-xs sm:text-sm font-bold text-[#0F172A] leading-snug">{lvl.title}</div>
+                <div className="text-[11px] text-[#5A6B89] mt-0.5 line-clamp-2">{lvl.subtitle}</div>
               </div>
             </button>
           );
@@ -428,8 +428,8 @@ export const AcademyView: React.FC = () => {
               onClick={() => setFilterTab(tab)}
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${
                 filterTab === tab
-                  ? 'bg-gradient-to-r from-[#713BFF] to-[#1677FF] text-white'
-                  : 'bg-[#101A30] border border-[rgba(120,150,210,0.18)] text-[#A5B1C8] hover:text-[#F5F7FF]'
+                  ? 'bg-gradient-to-r from-[#0B5FFF] to-[#1677FF] text-white'
+                  : 'bg-white border border-[#E2E8F0] text-[#5A6B89] hover:text-[#0F172A]'
               }`}
             >
               {FILTER_TAB_SO[tab]}
@@ -444,8 +444,8 @@ export const AcademyView: React.FC = () => {
               onClick={() => setDifficultyFilter(lvl)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium ${
                 difficultyFilter === lvl
-                  ? 'bg-[#14213B] text-[#08D9E8] border border-[#08D9E8]/40'
-                  : 'bg-[#0A1224] text-[#A5B1C8]'
+                  ? 'bg-[#EFF4FD] text-[#0B5FFF] border border-[#0B5FFF]/40'
+                  : 'bg-[#F8FAFC] text-[#5A6B89]'
               }`}
             >
               {DIFFICULTY_SO[lvl]}
@@ -462,8 +462,8 @@ export const AcademyView: React.FC = () => {
             onClick={() => setSelectedCategory(cat)}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
               selectedCategory === cat
-                ? 'bg-[#713BFF] text-white'
-                : 'bg-[#101A30] border border-[rgba(120,150,210,0.16)] text-[#A5B1C8] hover:text-[#F5F7FF]'
+                ? 'bg-[#0B5FFF] text-white'
+                : 'bg-white border border-[#E2E8F0] text-[#5A6B89] hover:text-[#0F172A]'
             }`}
           >
             {ACADEMY_CATEGORIES_SO[cat] || cat}
@@ -474,8 +474,8 @@ export const AcademyView: React.FC = () => {
       {/* Course Grid */}
       {filteredCourses.length === 0 ? (
         <div className="cyber-card p-10 text-center space-y-3">
-          <BookOpen className="w-8 h-8 text-[#08D9E8] mx-auto" />
-          <div className="text-sm font-semibold text-[#F5F7FF]">Ma jirto koorso u dhiganta shaandhayntaada</div>
+          <BookOpen className="w-8 h-8 text-[#0B5FFF] mx-auto" />
+          <div className="text-sm font-semibold text-[#0F172A]">Ma jirto koorso u dhiganta shaandhayntaada</div>
           <button
             onClick={() => {
               setSelectedLevel('All');
@@ -484,7 +484,7 @@ export const AcademyView: React.FC = () => {
               setDifficultyFilter('All');
               setQuery('');
             }}
-            className="px-4 py-2 rounded-xl bg-[#14213B] text-xs font-semibold text-[#08D9E8]"
+            className="px-4 py-2 rounded-xl bg-[#EFF4FD] text-xs font-semibold text-[#0B5FFF]"
           >
             Dib u Deji Shaandhaynta
           </button>
@@ -501,29 +501,29 @@ export const AcademyView: React.FC = () => {
             return (
               <div
                 key={course.id}
-                className="cyber-card overflow-hidden flex flex-col justify-between hover:border-[#713BFF]/50 transition-colors"
+                className="cyber-card overflow-hidden flex flex-col justify-between hover:border-[#0B5FFF]/50 transition-colors"
               >
                 <div>
                   <SafeImage src={course.thumbnail} alt={course.title} className="w-full h-40 object-cover" />
                   <div className="p-5 space-y-2.5">
                     <div className="flex items-center justify-between gap-2 text-[11px]">
-                      <span className="text-[#08D9E8] font-semibold truncate">
+                      <span className="text-[#0B5FFF] font-semibold truncate">
                         {ACADEMY_CATEGORIES_SO[course.category] || course.category}
                       </span>
-                      <span className="text-[#FF9F43] font-semibold tabular-nums shrink-0">{course.rating} ★</span>
+                      <span className="text-[#D97706] font-semibold tabular-nums shrink-0">{course.rating} ★</span>
                     </div>
-                    <div className="flex items-center gap-2 text-[10px] font-mono text-[#12D69A]">
+                    <div className="flex items-center gap-2 text-[10px] font-mono text-[#0E9F6E]">
                       <Layers className="w-3 h-3" />
                       <span>{courseLevel}</span>
                     </div>
-                    <h3 className="text-base font-bold text-[#F5F7FF] leading-snug">{course.title}</h3>
-                    <p className="text-xs text-[#A5B1C8] line-clamp-2">{course.description}</p>
-                    <div className="text-[11px] text-[#A5B1C8] pt-1 flex items-center justify-between gap-2">
+                    <h3 className="text-base font-bold text-[#0F172A] leading-snug">{course.title}</h3>
+                    <p className="text-xs text-[#5A6B89] line-clamp-2">{course.description}</p>
+                    <div className="text-[11px] text-[#5A6B89] pt-1 flex items-center justify-between gap-2">
                       <span>
                         {DIFFICULTY_SO[course.difficulty]} · {course.duration} · {lessonIds.length} cashar
                       </span>
                       {course.videoUrl && (
-                        <span className="text-[#12D69A] font-semibold inline-flex items-center gap-1">
+                        <span className="text-[#0E9F6E] font-semibold inline-flex items-center gap-1">
                           <Video className="w-3 h-3" /> 58m Video
                         </span>
                       )}
@@ -533,19 +533,19 @@ export const AcademyView: React.FC = () => {
 
                 <div className="px-5 pb-5 space-y-3">
                   <div className="space-y-1">
-                    <div className="flex justify-between text-[11px] text-[#A5B1C8] tabular-nums">
+                    <div className="flex justify-between text-[11px] text-[#5A6B89] tabular-nums">
                       <span>Horumarka</span>
                       <span>{pct}%</span>
                     </div>
-                    <div className="h-1.5 rounded-full bg-[#050B18] overflow-hidden">
-                      <div className="h-full bg-gradient-to-r from-[#713BFF] to-[#12D69A]" style={{ width: `${pct}%` }} />
+                    <div className="h-1.5 rounded-full bg-[#F4F7FC] overflow-hidden">
+                      <div className="h-full bg-gradient-to-r from-[#0B5FFF] to-[#0E9F6E]" style={{ width: `${pct}%` }} />
                     </div>
                   </div>
 
                   <div className="flex gap-2">
                     <button
                       onClick={() => openCourseDetail(course)}
-                      className="flex-1 py-2.5 rounded-xl bg-[#14213B] hover:bg-[#1A2B4D] text-xs font-semibold text-[#F5F7FF]"
+                      className="flex-1 py-2.5 rounded-xl bg-[#EFF4FD] hover:bg-[#E2EBFA] text-xs font-semibold text-[#0F172A]"
                     >
                       Eeg Manhajka
                     </button>

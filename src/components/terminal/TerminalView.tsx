@@ -155,16 +155,16 @@ export const TerminalView: React.FC = () => {
       {/* Header & Honest Simulation Notice */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#F5F7FF]">Virtual OS Terminals</h1>
-          <p className="text-xs text-[#A5B1C8] mt-1">
+          <h1 className="text-2xl font-bold text-[#0F172A]">Virtual OS Terminals</h1>
+          <p className="text-xs text-[#5A6B89] mt-1">
             Frontend-simulated Linux & PowerShell training environments. Safe syntax & command practice — no host execution.
           </p>
         </div>
         <button
           onClick={() => setHelpOpen(true)}
-          className="px-3.5 py-2 rounded-xl bg-[#101A30] border border-[rgba(120,150,210,0.2)] text-xs font-semibold text-[#F5F7FF] flex items-center gap-1.5 self-start"
+          className="px-3.5 py-2 rounded-xl bg-white border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] flex items-center gap-1.5 self-start"
         >
-          <HelpCircle className="w-4 h-4 text-[#08D9E8]" />
+          <HelpCircle className="w-4 h-4 text-[#0B5FFF]" />
           Command Cheat Sheet
         </button>
       </div>
@@ -179,16 +179,16 @@ export const TerminalView: React.FC = () => {
               onClick={() => setActiveTerminalEnv(env.id)}
               className={`p-3.5 rounded-2xl border text-left transition-all ${
                 active
-                  ? 'bg-[#14213B] border-[#713BFF] shadow-lg shadow-[#713BFF]/15'
-                  : 'bg-[#101A30] border-[rgba(120,150,210,0.18)] hover:border-[rgba(120,150,210,0.35)]'
+                  ? 'bg-[#EFF4FD] border-[#0B5FFF] shadow-lg shadow-[#0B5FFF]/15'
+                  : 'bg-white border-[#E2E8F0] hover:border-[#E2E8F0]'
               }`}
             >
               <div className="flex items-center justify-between text-[11px]">
-                <span className={`font-semibold ${active ? 'text-[#08D9E8]' : 'text-[#A5B1C8]'}`}>{env.shortName}</span>
-                <span className="text-[#12D69A] font-medium">{active ? 'Active' : env.status}</span>
+                <span className={`font-semibold ${active ? 'text-[#0B5FFF]' : 'text-[#5A6B89]'}`}>{env.shortName}</span>
+                <span className="text-[#0E9F6E] font-medium">{active ? 'Active' : env.status}</span>
               </div>
-              <div className="text-xs font-bold text-[#F5F7FF] mt-1 truncate">{env.name}</div>
-              <div className="text-[10px] text-[#A5B1C8] mt-0.5 truncate">{env.osFamily}</div>
+              <div className="text-xs font-bold text-[#0F172A] mt-1 truncate">{env.name}</div>
+              <div className="text-[10px] text-[#5A6B89] mt-0.5 truncate">{env.osFamily}</div>
             </button>
           );
         })}
@@ -198,32 +198,32 @@ export const TerminalView: React.FC = () => {
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
         <div className="xl:col-span-8 cyber-card overflow-hidden">
           {/* Terminal Toolbar */}
-          <div className="px-4 py-3 bg-[#0A1224] border-b border-[rgba(120,150,210,0.16)] flex flex-wrap items-center justify-between gap-3">
+          <div className="px-4 py-3 bg-[#F8FAFC] border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <TerminalIcon className="w-4 h-4 text-[#12D69A] shrink-0" />
-              <div className="text-xs font-semibold text-[#F5F7FF] truncate">
-                {activeEnv.name} · <span className="text-[#A5B1C8] font-normal">{activeEnv.envType}</span>
+              <TerminalIcon className="w-4 h-4 text-[#0E9F6E] shrink-0" />
+              <div className="text-xs font-semibold text-[#0F172A] truncate">
+                {activeEnv.name} · <span className="text-[#5A6B89] font-normal">{activeEnv.envType}</span>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#A5B1C8]">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#5A6B89]">
               <span className="hidden sm:flex items-center gap-1 tabular-nums">
-                <Cpu className="w-3.5 h-3.5 text-[#08D9E8]" />
+                <Cpu className="w-3.5 h-3.5 text-[#0B5FFF]" />
                 {activeEnv.resources}
               </span>
-              <span className="font-mono text-[#08D9E8] tabular-nums">{formatTime(secondsElapsed)}</span>
-              <button onClick={copyOutput} className="px-2.5 py-1 rounded-lg bg-[#101A30] hover:text-[#F5F7FF] flex items-center gap-1">
-                {copied ? <Check className="w-3.5 h-3.5 text-[#12D69A]" /> : <Copy className="w-3.5 h-3.5" />}
+              <span className="font-mono text-[#0B5FFF] tabular-nums">{formatTime(secondsElapsed)}</span>
+              <button onClick={copyOutput} className="px-2.5 py-1 rounded-lg bg-white hover:text-[#0F172A] flex items-center gap-1">
+                {copied ? <Check className="w-3.5 h-3.5 text-[#0E9F6E]" /> : <Copy className="w-3.5 h-3.5" />}
                 Copy
               </button>
               <button
                 onClick={() => setHistories((prev) => ({ ...prev, [activeEnv.id]: [] }))}
-                className="px-2.5 py-1 rounded-lg bg-[#101A30] hover:text-[#F5F7FF] flex items-center gap-1"
+                className="px-2.5 py-1 rounded-lg bg-white hover:text-[#0F172A] flex items-center gap-1"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 Clear
               </button>
-              <button onClick={resetSession} className="px-2.5 py-1 rounded-lg bg-[#101A30] hover:text-[#F5F7FF] flex items-center gap-1">
+              <button onClick={resetSession} className="px-2.5 py-1 rounded-lg bg-white hover:text-[#0F172A] flex items-center gap-1">
                 <RotateCcw className="w-3.5 h-3.5" />
                 Reset
               </button>
@@ -231,13 +231,13 @@ export const TerminalView: React.FC = () => {
           </div>
 
           {/* Quick sample commands bar */}
-          <div className="px-4 py-2 bg-[#0A1224]/60 border-b border-[rgba(120,150,210,0.1)] flex gap-1.5 overflow-x-auto">
+          <div className="px-4 py-2 bg-[#F8FAFC] border-b border-[#E2E8F0] flex gap-1.5 overflow-x-auto">
             {['help', 'neofetch', 'ls -la', 'nmap -sV 10.10.10.15', 'gobuster dir -u http://10.10.10.15:8080/', 'curl http://10.10.10.15', 'cat /var/log/auth.log'].map(
               (sample) => (
                 <button
                   key={sample}
                   onClick={() => execCommand(sample)}
-                  className="px-2.5 py-1 rounded-lg bg-[#101A30] border border-[rgba(120,150,210,0.16)] font-mono text-[11px] text-[#A5B1C8] hover:text-[#08D9E8] whitespace-nowrap shrink-0"
+                  className="px-2.5 py-1 rounded-lg bg-white border border-[#E2E8F0] font-mono text-[11px] text-[#5A6B89] hover:text-[#0B5FFF] whitespace-nowrap shrink-0"
                 >
                   {sample}
                 </button>
@@ -246,16 +246,16 @@ export const TerminalView: React.FC = () => {
           </div>
 
           {/* Console Viewport */}
-          <div className="p-4 bg-[#050B18] font-mono text-xs h-[420px] overflow-y-auto space-y-2.5">
+          <div className="p-4 bg-[#0A1324] font-mono text-xs h-[420px] overflow-y-auto space-y-2.5">
             {currentLines.map((line, i) => (
               <div key={i} className="space-y-1">
                 {line.cmd && (
-                  <div className="text-[#12D69A]">
-                    {activeEnv.prompt} <span className="text-[#F5F7FF]">{line.cmd}</span>
+                  <div className="text-[#22C55E]">
+                    {activeEnv.prompt} <span className="text-white">{line.cmd}</span>
                   </div>
                 )}
                 {line.out && (
-                  <pre className={`whitespace-pre-wrap break-words leading-relaxed ${line.isError ? 'text-[#FF9F43]' : 'text-[#A5B1C8]'}`}>
+                  <pre className={`whitespace-pre-wrap break-words leading-relaxed ${line.isError ? 'text-[#FBBF24]' : 'text-[#CBD5E1]'}`}>
                     {line.out}
                   </pre>
                 )}
@@ -269,14 +269,14 @@ export const TerminalView: React.FC = () => {
               }}
               className="flex items-center gap-2 pt-1"
             >
-              <span className="text-[#12D69A] shrink-0">{activeEnv.prompt}</span>
+              <span className="text-[#22C55E] shrink-0">{activeEnv.prompt}</span>
               <input
                 type="text"
                 value={inputCmd}
                 onChange={(e) => setInputCmd(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Type a simulated command (e.g. help, nmap -sV 10.10.10.15)..."
-                className="w-full bg-transparent text-[#F5F7FF] focus:outline-none"
+                className="w-full bg-transparent text-white placeholder-[#64748B] focus:outline-none"
                 autoFocus
               />
             </form>
@@ -286,12 +286,12 @@ export const TerminalView: React.FC = () => {
         {/* Right: AI Terminal Assistant */}
         <aside className="xl:col-span-4 cyber-card p-5 space-y-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#713BFF]/20 text-[#08D9E8] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-[#0B5FFF]/20 text-[#0B5FFF] flex items-center justify-center">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-[#F5F7FF]">AI Terminal Assistant</h2>
-              <p className="text-[11px] text-[#A5B1C8]">Context-aware for {activeEnv.shortName}</p>
+              <h2 className="text-sm font-bold text-[#0F172A]">AI Terminal Assistant</h2>
+              <p className="text-[11px] text-[#5A6B89]">Context-aware for {activeEnv.shortName}</p>
             </div>
           </div>
 
@@ -300,7 +300,7 @@ export const TerminalView: React.FC = () => {
               <button
                 key={act.label}
                 onClick={() => runAiAssistant(act.label, act.prompt)}
-                className="px-2.5 py-2 rounded-lg bg-[#0A1224] border border-[rgba(120,150,210,0.18)] text-[11px] font-medium text-[#A5B1C8] hover:text-[#F5F7FF] hover:border-[#713BFF] text-left"
+                className="px-2.5 py-2 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[11px] font-medium text-[#5A6B89] hover:text-[#0F172A] hover:border-[#0B5FFF] text-left"
               >
                 {act.label}
               </button>
@@ -313,15 +313,15 @@ export const TerminalView: React.FC = () => {
                 key={idx}
                 className={`p-3 rounded-xl text-xs leading-relaxed whitespace-pre-wrap ${
                   m.role === 'user'
-                    ? 'bg-[#713BFF] text-white ml-6'
-                    : 'bg-[#0A1224] border border-[rgba(120,150,210,0.16)] text-[#F5F7FF] mr-2'
+                    ? 'bg-[#0B5FFF] text-white ml-6'
+                    : 'bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] mr-2'
                 }`}
               >
                 {m.text}
               </div>
             ))}
             {aiLoading && (
-              <div className="flex items-center gap-2 text-xs text-[#08D9E8]">
+              <div className="flex items-center gap-2 text-xs text-[#0B5FFF]">
                 <Loader2 className="w-4 h-4 animate-spin" />
                 Analyzing terminal context...
               </div>
@@ -343,7 +343,7 @@ export const TerminalView: React.FC = () => {
               value={aiQuery}
               onChange={(e) => setAiQuery(e.target.value)}
               placeholder="Ask about a command or error..."
-              className="flex-1 h-10 px-3 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.2)] text-xs text-[#F5F7FF]"
+              className="flex-1 h-10 px-3 rounded-xl bg-[#F4F7FC] border border-[#E2E8F0] text-xs text-[#0F172A]"
             />
             <button
               type="submit"
@@ -358,9 +358,9 @@ export const TerminalView: React.FC = () => {
       </div>
 
       <Modal open={helpOpen} onClose={() => setHelpOpen(false)} title="Simulated Terminal Commands">
-        <div className="space-y-3 text-xs text-[#A5B1C8]">
+        <div className="space-y-3 text-xs text-[#5A6B89]">
           <p>These simulated commands run safely in the browser against CyberHub training outputs:</p>
-          <div className="font-mono bg-[#050B18] p-3.5 rounded-xl space-y-1 text-[#08D9E8]">
+          <div className="font-mono bg-[#0A1324] p-3.5 rounded-xl space-y-1 text-[#38BDF8]">
             <div>whoami / id / pwd / uname -a / neofetch</div>
             <div>ls -la / cat flag.txt / cat /var/log/auth.log</div>
             <div>ss -tuln / ip addr</div>

@@ -24,14 +24,14 @@ export const SettingsView: React.FC = () => {
   return (
     <div className="w-full space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#F5F7FF]">{t(language, 'settingsTitle')}</h1>
-        <p className="text-xs text-[#A5B1C8] mt-1">
+        <h1 className="text-2xl font-bold text-[#0F172A]">{t(language, 'settingsTitle')}</h1>
+        <p className="text-xs text-[#5A6B89] mt-1">
           Manage your CyberHub language (English / Somali), account info, notifications, and privacy controls.
         </p>
       </div>
 
       {savedToast && (
-        <div className="p-3 rounded-xl bg-[#12D69A]/15 border border-[#12D69A]/40 text-xs text-[#12D69A] flex items-center gap-2">
+        <div className="p-3 rounded-xl bg-[#0E9F6E]/15 border border-[#0E9F6E]/40 text-xs text-[#0E9F6E] flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4" />
           {savedToast}
         </div>
@@ -40,17 +40,17 @@ export const SettingsView: React.FC = () => {
       {/* Language Switcher */}
       <div className="cyber-card p-6 space-y-4">
         <div className="flex items-center gap-2.5">
-          <Globe className="w-5 h-5 text-[#08D9E8]" />
+          <Globe className="w-5 h-5 text-[#0B5FFF]" />
           <div>
-            <h2 className="text-sm font-bold text-[#F5F7FF]">{t(language, 'languageLabel')}</h2>
-            <p className="text-xs text-[#A5B1C8]">Switch navigation and core labels between English and Somali.</p>
+            <h2 className="text-sm font-bold text-[#0F172A]">{t(language, 'languageLabel')}</h2>
+            <p className="text-xs text-[#5A6B89]">Switch navigation and core labels between English and Somali.</p>
           </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <button
             onClick={() => setLanguage('en')}
             className={`p-3.5 rounded-xl border text-left text-xs font-semibold ${
-              language === 'en' ? 'bg-[#713BFF]/20 border-[#713BFF] text-[#F5F7FF]' : 'bg-[#0A1224] border-[rgba(120,150,210,0.18)] text-[#A5B1C8]'
+              language === 'en' ? 'bg-[#0B5FFF]/20 border-[#0B5FFF] text-[#0F172A]' : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#5A6B89]'
             }`}
           >
             English (EN)
@@ -58,7 +58,7 @@ export const SettingsView: React.FC = () => {
           <button
             onClick={() => setLanguage('so')}
             className={`p-3.5 rounded-xl border text-left text-xs font-semibold ${
-              language === 'so' ? 'bg-[#713BFF]/20 border-[#713BFF] text-[#F5F7FF]' : 'bg-[#0A1224] border-[rgba(120,150,210,0.18)] text-[#A5B1C8]'
+              language === 'so' ? 'bg-[#0B5FFF]/20 border-[#0B5FFF] text-[#0F172A]' : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#5A6B89]'
             }`}
           >
             Af-Soomaali (SO)
@@ -68,27 +68,27 @@ export const SettingsView: React.FC = () => {
 
       {/* Account Info */}
       <form onSubmit={handleSave} className="cyber-card p-6 space-y-4">
-        <h2 className="text-sm font-bold text-[#F5F7FF] flex items-center gap-2">
-          <Shield className="w-4 h-4 text-[#12D69A]" />
+        <h2 className="text-sm font-bold text-[#0F172A] flex items-center gap-2">
+          <Shield className="w-4 h-4 text-[#0E9F6E]" />
           Account Settings
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs text-[#A5B1C8] mb-1">Full Name</label>
+            <label className="block text-xs text-[#5A6B89] mb-1">Full Name</label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full h-10 px-3 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.22)] text-xs text-[#F5F7FF]"
+              className="w-full h-10 px-3 rounded-xl bg-[#F4F7FC] border border-[#E2E8F0] text-xs text-[#0F172A]"
             />
           </div>
           <div>
-            <label className="block text-xs text-[#A5B1C8] mb-1">Email Address</label>
+            <label className="block text-xs text-[#5A6B89] mb-1">Email Address</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full h-10 px-3 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.22)] text-xs text-[#F5F7FF]"
+              className="w-full h-10 px-3 rounded-xl bg-[#F4F7FC] border border-[#E2E8F0] text-xs text-[#0F172A]"
             />
           </div>
         </div>
@@ -100,39 +100,39 @@ export const SettingsView: React.FC = () => {
       {/* Notifications & Privacy */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div className="cyber-card p-6 space-y-3">
-          <h2 className="text-sm font-bold text-[#F5F7FF] flex items-center gap-2">
-            <Bell className="w-4 h-4 text-[#08D9E8]" />
+          <h2 className="text-sm font-bold text-[#0F172A] flex items-center gap-2">
+            <Bell className="w-4 h-4 text-[#0B5FFF]" />
             Notification Preferences
           </h2>
-          <label className="flex items-center justify-between text-xs text-[#A5B1C8] cursor-pointer">
+          <label className="flex items-center justify-between text-xs text-[#5A6B89] cursor-pointer">
             <span>Course & Lab updates</span>
             <input type="checkbox" checked={notifEmail} onChange={(e) => setNotifEmail(e.target.checked)} />
           </label>
-          <label className="flex items-center justify-between text-xs text-[#A5B1C8] cursor-pointer">
+          <label className="flex items-center justify-between text-xs text-[#5A6B89] cursor-pointer">
             <span>Community replies & likes</span>
             <input type="checkbox" checked={notifCommunity} onChange={(e) => setNotifCommunity(e.target.checked)} />
           </label>
         </div>
 
         <div className="cyber-card p-6 space-y-3">
-          <h2 className="text-sm font-bold text-[#F5F7FF] flex items-center gap-2">
-            <Lock className="w-4 h-4 text-[#FF9F43]" />
+          <h2 className="text-sm font-bold text-[#0F172A] flex items-center gap-2">
+            <Lock className="w-4 h-4 text-[#D97706]" />
             Privacy & Accent Theme
           </h2>
-          <label className="flex items-center justify-between text-xs text-[#A5B1C8] cursor-pointer">
+          <label className="flex items-center justify-between text-xs text-[#5A6B89] cursor-pointer">
             <span>Show profile in Community Directory</span>
             <input type="checkbox" checked={publicProfile} onChange={(e) => setPublicProfile(e.target.checked)} />
           </label>
           <div className="flex items-center gap-2 pt-1">
             <button
               onClick={() => setAccentTheme('purple-blue')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium ${accentTheme === 'purple-blue' ? 'bg-[#713BFF] text-white' : 'bg-[#0A1224] text-[#A5B1C8]'}`}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium ${accentTheme === 'purple-blue' ? 'bg-[#0B5FFF] text-white' : 'bg-[#F8FAFC] text-[#5A6B89]'}`}
             >
               Purple / Electric Blue
             </button>
             <button
               onClick={() => setAccentTheme('cyan-blue')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium ${accentTheme === 'cyan-blue' ? 'bg-[#08D9E8] text-[#050B18]' : 'bg-[#0A1224] text-[#A5B1C8]'}`}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium ${accentTheme === 'cyan-blue' ? 'bg-[#0B5FFF] text-white' : 'bg-[#F8FAFC] text-[#5A6B89]'}`}
             >
               Cyan Highlight
             </button>
@@ -143,19 +143,19 @@ export const SettingsView: React.FC = () => {
       {/* Subscription & Danger Zone */}
       <div className="cyber-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="text-sm font-bold text-[#F5F7FF]">Membership & Account Actions</div>
-          <div className="text-xs text-[#A5B1C8] mt-0.5">Current plan: {user.membership}</div>
+          <div className="text-sm font-bold text-[#0F172A]">Membership & Account Actions</div>
+          <div className="text-xs text-[#5A6B89] mt-0.5">Current plan: {user.membership}</div>
         </div>
         <div className="flex flex-wrap gap-2.5">
           <button
             onClick={() => navigate('pricing')}
-            className="px-4 py-2 rounded-xl bg-[#14213B] text-xs font-semibold text-[#F5F7FF]"
+            className="px-4 py-2 rounded-xl bg-[#EFF4FD] text-xs font-semibold text-[#0F172A]"
           >
             Manage Subscription
           </button>
           <button
             onClick={() => setDeleteOpen(true)}
-            className="px-4 py-2 rounded-xl bg-[#FF9F43]/15 border border-[#FF9F43]/40 text-xs font-semibold text-[#FF9F43] flex items-center gap-1.5"
+            className="px-4 py-2 rounded-xl bg-[#D97706]/15 border border-[#D97706]/40 text-xs font-semibold text-[#D97706] flex items-center gap-1.5"
           >
             <Trash2 className="w-3.5 h-3.5" />
             Delete Account
@@ -164,10 +164,10 @@ export const SettingsView: React.FC = () => {
       </div>
 
       <Modal open={deleteOpen} onClose={() => setDeleteOpen(false)} title="Confirm Account Reset">
-        <div className="space-y-4 text-xs text-[#A5B1C8]">
+        <div className="space-y-4 text-xs text-[#5A6B89]">
           <p>In this frontend preview, confirming will sign out of the demo session and return to the landing page.</p>
           <div className="flex justify-end gap-2">
-            <button onClick={() => setDeleteOpen(false)} className="px-4 py-2 rounded-xl bg-[#14213B] text-[#F5F7FF]">
+            <button onClick={() => setDeleteOpen(false)} className="px-4 py-2 rounded-xl bg-[#EFF4FD] text-[#0F172A]">
               Cancel
             </button>
             <button
@@ -175,7 +175,7 @@ export const SettingsView: React.FC = () => {
                 setDeleteOpen(false);
                 logoutDemo();
               }}
-              className="px-4 py-2 rounded-xl bg-[#FF9F43] text-[#050B18] font-bold"
+              className="px-4 py-2 rounded-xl bg-[#D97706] text-white font-bold"
             >
               Confirm Demo Sign Out
             </button>

@@ -55,9 +55,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
   };
 
   const renderContent = () => (
-    <div className="flex flex-col h-full bg-[#0A1224] border-r border-[rgba(120,150,210,0.18)] w-64 select-none">
+    <div className="flex flex-col h-full bg-white border-r border-[#E2E8F0] w-64 select-none">
       {/* Brand header */}
-      <div className="px-5 py-4 flex items-center justify-between border-b border-[rgba(120,150,210,0.12)]">
+      <div className="px-5 py-4 flex items-center justify-between border-b border-[#E2E8F0]">
         <button
           onClick={() => handleNav('dashboard')}
           className="text-left focus:outline-none"
@@ -67,7 +67,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
         <button
           onClick={onCloseMobile}
           aria-label="Close navigation drawer"
-          className="lg:hidden min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-[#A5B1C8] hover:text-[#F5F7FF] hover:bg-[#14213B]"
+          className="lg:hidden min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-[#5A6B89] hover:text-[#0F172A] hover:bg-[#EFF4FD]"
         >
           <X className="w-5 h-5" />
         </button>
@@ -83,21 +83,21 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
               <button
                 key={item.id}
                 onClick={() => handleNav(item.id)}
-                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all min-h-[42px] ${
+                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all min-h-[44px] ${
                   active
-                    ? 'bg-gradient-to-r from-[#713BFF] to-[#1677FF] text-white shadow-md shadow-[#713BFF]/20'
-                    : 'text-[#A5B1C8] hover:text-[#F5F7FF] hover:bg-[#101A30]'
+                    ? 'bg-[#0B5FFF] text-white shadow-md shadow-[#0B5FFF]/25'
+                    : 'text-[#5A6B89] hover:text-[#0F172A] hover:bg-[#EFF4FD]'
                 }`}
               >
-                <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[#A5B1C8]'}`} />
+                <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[#5A6B89]'}`} />
                 <span className="truncate">{item.label}</span>
               </button>
             );
           })}
         </nav>
 
-        <div className="pt-3 border-t border-[rgba(120,150,210,0.14)]">
-          <div className="px-3.5 mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#A5B1C8]/60">
+        <div className="pt-3 border-t border-[#E2E8F0]">
+          <div className="px-3.5 mb-2 text-[11px] font-bold uppercase tracking-wider text-[#94A3B8]">
             Account
           </div>
           <nav aria-label="Account navigation" className="space-y-1">
@@ -108,13 +108,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
                 <button
                   key={item.id}
                   onClick={() => handleNav(item.id)}
-                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all min-h-[42px] ${
+                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all min-h-[44px] ${
                     active
-                      ? 'bg-[#14213B] text-[#F5F7FF] border border-[rgba(120,150,210,0.28)]'
-                      : 'text-[#A5B1C8] hover:text-[#F5F7FF] hover:bg-[#101A30]'
+                      ? 'bg-[#EFF4FD] text-[#0B5FFF] border border-[#0B5FFF]/20'
+                      : 'text-[#5A6B89] hover:text-[#0F172A] hover:bg-[#EFF4FD]'
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
+                  <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#0B5FFF]' : 'text-[#5A6B89]'}`} />
                   <span className="truncate">{item.label}</span>
                 </button>
               );
@@ -124,26 +124,26 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
       </div>
 
       {/* Upgrade Card + Copyright */}
-      <div className="p-3.5 border-t border-[rgba(120,150,210,0.14)] space-y-3">
-        <div className="rounded-2xl p-4 bg-gradient-to-b from-[#14213B] to-[#101A30] border border-[rgba(120,150,210,0.22)] text-center">
-          <div className="w-9 h-9 rounded-xl bg-[#FF9F43]/15 text-[#FF9F43] flex items-center justify-center mx-auto mb-2">
+      <div className="p-3.5 border-t border-[#E2E8F0] space-y-3">
+        <div className="rounded-2xl p-4 cyber-hero-blue text-center text-white">
+          <div className="w-9 h-9 rounded-xl bg-white/15 text-[#FBBF24] flex items-center justify-center mx-auto mb-2">
             <Crown className="w-5 h-5" />
           </div>
-          <div className="text-sm font-semibold text-[#F5F7FF]">
+          <div className="text-sm font-bold text-white">
             {user.membership === 'Premium' ? 'Premium Active' : t(language, 'upgradeToPremium')}
           </div>
-          <p className="text-xs text-[#A5B1C8] mt-0.5">
+          <p className="text-xs text-white/80 mt-0.5">
             {user.membership === 'Premium' ? 'Full Academy, Labs & Tools unlocked' : 'Unlock full access!'}
           </p>
-          <div className="text-base font-bold text-[#12D69A] mt-2 tabular-nums">$10 / Year</div>
+          <div className="text-base font-extrabold text-[#38BDF8] mt-2 tabular-nums">$10 / Year</div>
           <button
             onClick={() => handleNav('pricing')}
-            className="mt-3 w-full py-2 px-3 rounded-xl cyber-gradient-btn text-white text-xs font-semibold min-h-[38px]"
+            className="mt-3 w-full py-2 px-3 rounded-xl bg-white text-[#0B5FFF] hover:bg-[#EFF4FD] text-xs font-bold min-h-[38px] transition-colors"
           >
             {user.membership === 'Premium' ? 'Manage Plan' : 'Upgrade'}
           </button>
         </div>
-        <div className="text-[11px] text-[#A5B1C8]/60 text-center">
+        <div className="text-[11px] text-[#94A3B8] text-center">
           © 2026 CyberHub
         </div>
       </div>
@@ -161,10 +161,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-[#050B18]/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#0F172A]/50 backdrop-blur-sm"
             onClick={onCloseMobile}
           />
-          <div className="relative z-10 h-full">{renderContent()}</div>
+          <div className="relative z-10 h-full shadow-2xl">{renderContent()}</div>
         </div>
       )}
     </>

@@ -19,41 +19,41 @@ export const ReferralView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Hero Banner */}
-      <div className="rounded-2xl p-6 sm:p-8 bg-gradient-to-r from-[#713BFF]/30 via-[#1677FF]/25 to-[#101A30] border border-[#713BFF]/40 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div className="rounded-2xl p-6 sm:p-8 cyber-hero-blue text-white shadow-lg shadow-[#0B5FFF]/20 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#08D9E8] uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#38BDF8] uppercase tracking-wider">
             <Gift className="w-4 h-4" />
             Referral Rewards Program
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#F5F7FF]">
+          <h1 className="text-2xl sm:text-3xl font-bold text-white">
             Invite 5 Friends. Get 1 Year of Premium Free.
           </h1>
-          <p className="text-xs sm:text-sm text-[#A5B1C8] leading-relaxed">
+          <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
             Share your unique referral link. When five new users successfully purchase Premium ($10/year), unlock one full year of Premium membership.
           </p>
         </div>
 
         <div className="shrink-0 space-y-2 w-full lg:w-80">
-          <div className="text-xs font-semibold text-[#F5F7FF]">Your Unique Referral Link</div>
+          <div className="text-xs font-semibold text-white/95">Your Unique Referral Link</div>
           <div className="flex gap-2">
             <input
               readOnly
               value={referralLink}
-              className="flex-1 h-10 px-3 rounded-xl bg-[#050B18] border border-[rgba(120,150,210,0.22)] font-mono text-xs text-[#08D9E8]"
+              className="flex-1 h-10 px-3 rounded-xl bg-white border border-white/30 font-mono text-xs text-[#0B5FFF]"
             />
             <button
               onClick={handleCopy}
-              className="px-3.5 h-10 rounded-xl cyber-gradient-btn text-white text-xs font-semibold flex items-center gap-1.5"
+              className="px-3.5 h-10 rounded-xl bg-white text-[#0B5FFF] hover:bg-[#EFF4FD] text-xs font-bold flex items-center gap-1.5 transition-colors"
             >
-              {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+              {copied ? <Check className="w-4 h-4 text-[#0E9F6E]" /> : <Copy className="w-4 h-4" />}
               {copied ? 'Copied' : 'Copy'}
             </button>
           </div>
           <div className="flex gap-2 text-[11px]">
-            <button onClick={handleCopy} className="px-2.5 py-1 rounded-lg bg-[#0A1224] text-[#A5B1C8] hover:text-[#F5F7FF] flex items-center gap-1">
+            <button onClick={handleCopy} className="px-2.5 py-1 rounded-lg bg-white/15 border border-white/25 text-white hover:bg-white/25 flex items-center gap-1 transition-colors">
               <Share2 className="w-3 h-3" /> Share via X
             </button>
-            <button onClick={handleCopy} className="px-2.5 py-1 rounded-lg bg-[#0A1224] text-[#A5B1C8] hover:text-[#F5F7FF] flex items-center gap-1">
+            <button onClick={handleCopy} className="px-2.5 py-1 rounded-lg bg-white/15 border border-white/25 text-white hover:bg-white/25 flex items-center gap-1 transition-colors">
               <Share2 className="w-3 h-3" /> Share via WhatsApp
             </button>
           </div>
@@ -64,10 +64,10 @@ export const ReferralView: React.FC = () => {
       <div className="cyber-card p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-[#F5F7FF]">
+            <h2 className="text-base font-bold text-[#0F172A]">
               {unlocked ? '5/5 — 1 Year Premium Unlocked!' : `Progress: ${paidReferralCount} / 5 Eligible Paid Referrals`}
             </h2>
-            <p className="text-xs text-[#A5B1C8] mt-0.5">
+            <p className="text-xs text-[#5A6B89] mt-0.5">
               Each step completes when an invited friend upgrades to Premium.
             </p>
           </div>
@@ -75,7 +75,7 @@ export const ReferralView: React.FC = () => {
           {!unlocked && (
             <button
               onClick={simulateReferralConversion}
-              className="px-4 py-2 rounded-xl bg-[#14213B] border border-[#08D9E8]/40 text-xs font-semibold text-[#08D9E8] hover:bg-[#1A2B4D] flex items-center gap-1.5 self-start"
+              className="px-4 py-2 rounded-xl bg-[#EFF4FD] border border-[#0B5FFF]/40 text-xs font-semibold text-[#0B5FFF] hover:bg-[#E2EBFA] flex items-center gap-1.5 self-start"
             >
               <Sparkles className="w-3.5 h-3.5" />
               Simulate Friend Upgrade (Demo)
@@ -91,8 +91,8 @@ export const ReferralView: React.FC = () => {
                 key={step}
                 className={`p-3 rounded-xl border text-center transition-all ${
                   filled
-                    ? 'bg-[#12D69A]/15 border-[#12D69A] text-[#12D69A]'
-                    : 'bg-[#0A1224] border-[rgba(120,150,210,0.16)] text-[#A5B1C8]'
+                    ? 'bg-[#0E9F6E]/15 border-[#0E9F6E] text-[#0E9F6E]'
+                    : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#5A6B89]'
                 }`}
               >
                 <div className="text-xs font-bold tabular-nums">{step}/5</div>
@@ -103,7 +103,7 @@ export const ReferralView: React.FC = () => {
         </div>
 
         {unlocked && (
-          <div className="p-3.5 rounded-xl bg-[#12D69A]/15 border border-[#12D69A]/40 text-xs text-[#12D69A] flex items-center gap-2">
+          <div className="p-3.5 rounded-xl bg-[#0E9F6E]/15 border border-[#0E9F6E]/40 text-xs text-[#0E9F6E] flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             Congratulations! 5/5 paid referrals reached in this demo — your account has been elevated to Premium status.
           </div>
@@ -113,35 +113,35 @@ export const ReferralView: React.FC = () => {
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="cyber-card p-4">
-          <div className="text-xl font-bold text-[#F5F7FF] tabular-nums">{invitedCount}</div>
-          <div className="text-xs text-[#A5B1C8]">Total Invited Friends</div>
+          <div className="text-xl font-bold text-[#0F172A] tabular-nums">{invitedCount}</div>
+          <div className="text-xs text-[#5A6B89]">Total Invited Friends</div>
         </div>
         <div className="cyber-card p-4">
-          <div className="text-xl font-bold text-[#12D69A] tabular-nums">{paidReferralCount}</div>
-          <div className="text-xs text-[#A5B1C8]">Successful Paid Referrals</div>
+          <div className="text-xl font-bold text-[#0E9F6E] tabular-nums">{paidReferralCount}</div>
+          <div className="text-xs text-[#5A6B89]">Successful Paid Referrals</div>
         </div>
         <div className="cyber-card p-4">
-          <div className="text-xl font-bold text-[#FF9F43] tabular-nums">{Math.max(0, 5 - paidReferralCount)}</div>
-          <div className="text-xs text-[#A5B1C8]">Remaining to Unlock</div>
+          <div className="text-xl font-bold text-[#D97706] tabular-nums">{Math.max(0, 5 - paidReferralCount)}</div>
+          <div className="text-xs text-[#5A6B89]">Remaining to Unlock</div>
         </div>
         <div className="cyber-card p-4">
-          <div className="text-xl font-bold text-[#08D9E8]">{unlocked ? 'Unlocked' : 'In Progress'}</div>
-          <div className="text-xs text-[#A5B1C8]">1-Year Reward Status</div>
+          <div className="text-xl font-bold text-[#0B5FFF]">{unlocked ? 'Unlocked' : 'In Progress'}</div>
+          <div className="text-xs text-[#5A6B89]">1-Year Reward Status</div>
         </div>
       </div>
 
       {/* Referral History Table */}
       <div className="cyber-card overflow-hidden">
-        <div className="px-5 py-4 border-b border-[rgba(120,150,210,0.16)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h3 className="text-sm font-bold text-[#F5F7FF]">Referral History</h3>
-          <span className="text-[11px] text-[#A5B1C8] flex items-center gap-1">
-            <Info className="w-3.5 h-3.5 text-[#08D9E8]" />
+        <div className="px-5 py-4 border-b border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 className="text-sm font-bold text-[#0F172A]">Referral History</h3>
+          <span className="text-[11px] text-[#5A6B89] flex items-center gap-1">
+            <Info className="w-3.5 h-3.5 text-[#0B5FFF]" />
             Production referral rewards require backend verification.
           </span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#0A1224] text-[#A5B1C8]">
+            <thead className="bg-[#F8FAFC] text-[#5A6B89]">
               <tr>
                 <th className="py-3 px-5 font-semibold">Friend</th>
                 <th className="py-3 px-5 font-semibold">Joined Date</th>
@@ -149,17 +149,17 @@ export const ReferralView: React.FC = () => {
                 <th className="py-3 px-5 font-semibold">Reward Eligible</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[rgba(120,150,210,0.12)]">
+            <tbody className="divide-y divide-[#F1F5F9]">
               {referrals.map((r) => (
                 <tr key={r.id}>
-                  <td className="py-3 px-5 text-[#F5F7FF] font-medium">{r.friendName}</td>
-                  <td className="py-3 px-5 text-[#A5B1C8] tabular-nums">{r.joinedDate}</td>
+                  <td className="py-3 px-5 text-[#0F172A] font-medium">{r.friendName}</td>
+                  <td className="py-3 px-5 text-[#5A6B89] tabular-nums">{r.joinedDate}</td>
                   <td className="py-3 px-5">
-                    <span className={r.status === 'Paid Premium' ? 'text-[#12D69A] font-semibold' : 'text-[#FF9F43]'}>
+                    <span className={r.status === 'Paid Premium' ? 'text-[#0E9F6E] font-semibold' : 'text-[#D97706]'}>
                       {r.status}
                     </span>
                   </td>
-                  <td className="py-3 px-5 text-[#A5B1C8]">{r.rewardEligible ? 'Yes' : 'Waiting for Upgrade'}</td>
+                  <td className="py-3 px-5 text-[#5A6B89]">{r.rewardEligible ? 'Yes' : 'Waiting for Upgrade'}</td>
                 </tr>
               ))}
             </tbody>
