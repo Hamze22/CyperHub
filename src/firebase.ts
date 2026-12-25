@@ -1,6 +1,13 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
-import { getFirestore, doc, getDocFromServer } from 'firebase/firestore';
+import {
+  doc,
+  Firestore,
+  getDocFromServer,
+  getFirestore,
+  initializeFirestore,
+  setLogLevel,
+} from 'firebase/firestore';
 
 export const firebaseConfig = {
   apiKey: 'AIzaSyDodjptj6cghfOFzAS-LpzxaWlz1oWvB68',
@@ -13,8 +20,24 @@ export const firebaseConfig = {
 
 export const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 export const auth = getAuth(app);
-export const db = getFirestore(app);
 export const googleProvider = new GoogleAuthProvider();
+
+function createFirestoreInstance(): Firestore {
+  try {
+    setLogLevel('silent');
+  } catch {
+    // Ignore if logger already configured
+  }
+  try {
+    return initializeFirestore(app, {
+      experimentalAutoDetectLongPolling: true,
+    });
+  } catch {
+    return getFirestore(app);
+  }
+}
+
+export const db = createFirestoreInstance();
 
 export enum OperationType {
   CREATE = 'create',
@@ -47,8 +70,9 @@ export function handleFirestoreError(
   operationType: OperationType,
   path: string | null
 ): never {
+  const errorMessage = error instanceof Error ? error.message : String(error);
   const errInfo: FirestoreErrorInfo = {
-    error: error instanceof Error ? error.message : String(error),
+    error: errorMessage,
     authInfo: {
       userId: auth.currentUser?.uid,
       email: auth.currentUser?.email,
@@ -64,18 +88,40 @@ export function handleFirestoreError(
     operationType,
     path,
   };
-  console.error('Firestore Error: ', JSON.stringify(errInfo));
-  throw new Error(JSON.stringify(errInfo));
+  const serialized = JSON.stringify(errInfo);
+  const isConnectivityIssue =
+    errorMessage.includes('the client is offline') ||
+    errorMessage.includes('unavailable') ||
+    errorMessage.includes('NOT_FOUND') ||
+    errorMessage.includes('does not exist');
+
+  if (isConnectivityIssue) {
+    console.warn('Firestore unavailable, using local storage fallback:', serialized);
+  } else {
+    console.error('Firestore Error:', serialized);
+  }
+  throw new Error(serialized);
 }
 
-async function testConnection() {
-  try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
-    }
+let connectionProbePromise: Promise<boolean> | null = null;
+
+export function testConnection(): Promise<boolean> {
+  if (!connectionProbePromise) {
+    connectionProbePromise = (async () => {
+      try {
+        await getDocFromServer(doc(db, 'test', 'connection'));
+        return true;
+      } catch (error) {
+        const msg = error instanceof Error ? error.message : String(error);
+        // Permission-denied still means Firestore server is reachable and database exists.
+        if (msg.includes('Missing or insufficient permissions') || msg.includes('permission-denied')) {
+          return true;
+        }
+        return false;
+      }
+    })();
   }
+  return connectionProbePromise;
 }
 
 void testConnection();

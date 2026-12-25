@@ -23,6 +23,7 @@ import {
   LeaderboardEntryRemote,
   saveLabProgressToFirestore,
 } from '../../services/firebaseSync';
+import { testConnection } from '../../firebase';
 import { LabDashboard } from './LabDashboard';
 import { MissionPanel } from './MissionPanel';
 import { ErrorBoundary } from '../ui/ErrorBoundary';
@@ -93,6 +94,9 @@ export const CyberLabsView: React.FC = () => {
   useEffect(() => {
     let active = true;
     const hydrateFromFirebase = async () => {
+      const reachable = await testConnection();
+      if (!active || !reachable) return;
+
       try {
         const board = await fetchLeaderboardFromFirestore();
         if (active && board.length > 0) {
@@ -165,12 +169,15 @@ export const CyberLabsView: React.FC = () => {
         const next = updater(prev);
         saveLabProgress(next);
         if (firebaseUser) {
-          void saveLabProgressToFirestore(
-            firebaseUser.uid,
-            next,
-            user.fullName,
-            user.country || 'SO'
-          ).catch(() => {});
+          void testConnection().then((reachable) => {
+            if (!reachable) return;
+            void saveLabProgressToFirestore(
+              firebaseUser.uid,
+              next,
+              user.fullName,
+              user.country || 'SO'
+            ).catch(() => {});
+          });
         }
         return next;
       });

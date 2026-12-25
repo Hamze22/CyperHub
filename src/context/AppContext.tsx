@@ -29,7 +29,7 @@ import {
   updateProfile,
   User as FirebaseUser,
 } from 'firebase/auth';
-import { auth, googleProvider } from '../firebase';
+import { auth, googleProvider, testConnection } from '../firebase';
 import {
   fetchCommunityPostsFromFirestore,
   fetchUserStateFromFirestore,
@@ -369,6 +369,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         avatar: fbUser.photoURL || prev.avatar,
       }));
 
+      const reachable = await testConnection();
+      if (!reachable) return;
+
       try {
         const remote = await fetchUserStateFromFirestore(fbUser.uid);
         if (remote) {
@@ -432,7 +435,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   useEffect(() => {
     if (!firebaseUser) return;
-    const timer = setTimeout(() => {
+    const timer = setTimeout(async () => {
+      const reachable = await testConnection();
+      if (!reachable) return;
       void saveUserStateToFirestore(firebaseUser.uid, user, {
         enrolledCourseIds,
         completedLessonIds,
@@ -517,14 +522,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setUser(nextProfile);
     setFirebaseUser(cred.user);
     try {
-      await saveUserStateToFirestore(cred.user.uid, nextProfile, {
-        enrolledCourseIds,
-        completedLessonIds,
-        completedLabIds,
-        activeLabIds,
-        quizScores,
-        certificates,
-      });
+      if (await testConnection()) {
+        await saveUserStateToFirestore(cred.user.uid, nextProfile, {
+          enrolledCourseIds,
+          completedLessonIds,
+          completedLabIds,
+          activeLabIds,
+          quizScores,
+          certificates,
+        });
+      }
     } catch {
       // Non-blocking fallback
     }
@@ -608,7 +615,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
     setPosts((prev) => [newPost, ...prev]);
     if (firebaseUser) {
-      void saveCommunityPostToFirestore(firebaseUser.uid, newPost).catch(() => {});
+      void testConnection().then((reachable) => {
+        if (!reachable) return;
+        void saveCommunityPostToFirestore(firebaseUser.uid, newPost).catch(() => {});
+      });
     }
   };
 
