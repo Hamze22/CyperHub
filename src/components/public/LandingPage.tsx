@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { SafeImage, CyberLogo } from '../ui/Primitives';
+import { PENTEST_TOOLS } from '../../data/tools';
 
 export const LandingPage: React.FC = () => {
   const { navigate, isAuthenticated } = useApp();
@@ -50,7 +51,7 @@ export const LandingPage: React.FC = () => {
     },
     {
       title: 'Penetration Testing Tools',
-      desc: 'Explore 21 industry tools including Nmap, Wireshark, OWASP ZAP, Burp Suite, SQLMap, Semgrep, and Wazuh.',
+      desc: `Explore ${PENTEST_TOOLS.length} industry tools including Nmap, Wireshark, OWASP ZAP, Burp Suite, SQLMap, Semgrep, and Wazuh.`,
       icon: Wrench,
       color: 'text-[#D97706] bg-[#FEF3C7]',
       page: 'tools' as const,
@@ -262,12 +263,12 @@ export const LandingPage: React.FC = () => {
               <div className="text-3xl font-extrabold text-[#0F172A] mt-2 tabular-nums">
                 $10 <span className="text-sm font-medium text-[#5A6B89]">/ Year</span>
               </div>
-              <p className="text-xs text-[#5A6B89] mt-1">Full AI Academy, labs, tools, exams & certificates</p>
+              <p className="text-xs text-[#5A6B89] mt-1">Full Academy, virtual labs, pentest tools, exams &amp; certificates</p>
               <ul className="mt-6 space-y-3 text-sm text-[#0F172A]">
-                <li className="flex items-center gap-2.5"><Check className="w-4 h-4 text-[#0E9F6E]" /> Full AI Academy & AI learning assistant</li>
+                <li className="flex items-center gap-2.5"><Check className="w-4 h-4 text-[#0E9F6E]" /> Full CyberHub Academy &amp; guided slides</li>
                 <li className="flex items-center gap-2.5"><Check className="w-4 h-4 text-[#0E9F6E]" /> Advanced multi-OS terminal access</li>
-                <li className="flex items-center gap-2.5"><Check className="w-4 h-4 text-[#0E9F6E]" /> Penetration testing tools & interactive labs</li>
-                <li className="flex items-center gap-2.5"><Check className="w-4 h-4 text-[#0E9F6E]" /> Full quizzes, exams, progress & certificates</li>
+                <li className="flex items-center gap-2.5"><Check className="w-4 h-4 text-[#0E9F6E]" /> Penetration testing tools &amp; interactive labs</li>
+                <li className="flex items-center gap-2.5"><Check className="w-4 h-4 text-[#0E9F6E]" /> Full quizzes, exams, progress &amp; certificates</li>
               </ul>
             </div>
             <button

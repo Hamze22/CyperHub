@@ -1,54 +1,84 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import {
-  FlaskConical,
   ArrowLeft,
   CheckCircle2,
   Terminal,
-  Trophy,
   Lightbulb,
   Flag,
-  Clock,
+  RotateCcw,
+  Laptop,
+  Award,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { CTF_LEADERBOARD_SAMPLE } from '../../data/labs';
 import { runSimulatedCommand } from '../../data/terminal';
-import { ExperienceLevel } from '../../types';
+import { LabMission, LabUserProgress, VirtualLabDefinition } from '../../types';
+import {
+  loadLabProgress,
+  loadVirtualLabsCatalog,
+  saveLabProgress,
+} from '../../utils/labStorage';
+import {
+  fetchLabProgressFromFirestore,
+  fetchLeaderboardFromFirestore,
+  LeaderboardEntryRemote,
+  saveLabProgressToFirestore,
+} from '../../services/firebaseSync';
+import { LabDashboard } from './LabDashboard';
+import { MissionPanel } from './MissionPanel';
+import { ErrorBoundary } from '../ui/ErrorBoundary';
 
-const LAB_CATEGORIES = [
-  'All',
-  'Linux Practice',
-  'Networking',
-  'Web Security',
-  'SQL Injection',
-  'XSS',
-  'API Security',
-  'Password Auditing',
-  'Log Analysis',
-  'Digital Forensics',
-  'Cloud Security',
-  'Secure Coding',
-  'Capture The Flag',
-];
+const AndroidSimulator = lazy(() =>
+  import('./simulators/AndroidSimulator').then((m) => ({ default: m.AndroidSimulator }))
+);
+const WindowsSimulator = lazy(() =>
+  import('./simulators/WindowsSimulator').then((m) => ({ default: m.WindowsSimulator }))
+);
+const WifiSimulator = lazy(() =>
+  import('./simulators/WifiSimulator').then((m) => ({ default: m.WifiSimulator }))
+);
+const LinuxTerminal = lazy(() =>
+  import('./simulators/LinuxTerminal').then((m) => ({ default: m.LinuxTerminal }))
+);
+const WebSecurityLab = lazy(() =>
+  import('./simulators/WebSecurityLab').then((m) => ({ default: m.WebSecurityLab }))
+);
+const NetworkSimulator = lazy(() =>
+  import('./simulators/NetworkSimulator').then((m) => ({ default: m.NetworkSimulator }))
+);
+const ForensicsLab = lazy(() =>
+  import('./simulators/ForensicsLab').then((m) => ({ default: m.ForensicsLab }))
+);
+const PhishingLab = lazy(() =>
+  import('./simulators/PhishingLab').then((m) => ({ default: m.PhishingLab }))
+);
+const CloudSecurityLab = lazy(() =>
+  import('./simulators/CloudSecurityLab').then((m) => ({ default: m.CloudSecurityLab }))
+);
 
 export const CyberLabsView: React.FC = () => {
   const {
     currentPage,
-    labs,
+    labs: classicLabs,
     selectedLab,
     openLabDetail,
-    completedLabIds,
-    activeLabIds,
+    completedLabIds: classicCompletedIds,
     startLab,
     submitLabAnswer,
     navigate,
     openTerminalWithEnv,
+    user,
+    firebaseUser,
+    issueCertificate,
   } = useApp();
 
-  const [category, setCategory] = useState('All');
-  const [filterTab, setFilterTab] = useState<'All' | 'Featured' | 'Completed' | 'Active' | 'CTF'>('All');
-  const [diffFilter, setDiffFilter] = useState<'All' | ExperienceLevel>('All');
+  const [virtualLabs, setVirtualLabs] = useState<VirtualLabDefinition[]>(loadVirtualLabsCatalog);
+  const [progress, setProgress] = useState<LabUserProgress>(loadLabProgress);
+  const [remoteLeaderboard, setRemoteLeaderboard] = useState<LeaderboardEntryRemote[]>([]);
+  const [activeVirtualLab, setActiveVirtualLab] = useState<VirtualLabDefinition | null>(null);
+  const [mobilePane, setMobilePane] = useState<'env' | 'missions'>('env');
+  const [autoReadyFlags, setAutoReadyFlags] = useState<Record<string, boolean>>({});
 
-  // Lab Detail local state
+  // Classic Lab Detail local state (preserved for existing CYBER_LABS links)
   const [answerInput, setAnswerInput] = useState('');
   const [feedback, setFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
   const [showHints, setShowHints] = useState(false);
@@ -56,8 +86,107 @@ export const CyberLabsView: React.FC = () => {
   const [labCmdInput, setLabCmdInput] = useState('');
   const [labConsoleLines, setLabConsoleLines] = useState<{ cmd: string; out: string }[]>([]);
 
+  useEffect(() => {
+    setVirtualLabs(loadVirtualLabsCatalog());
+  }, [currentPage]);
+
+  useEffect(() => {
+    let active = true;
+    const hydrateFromFirebase = async () => {
+      try {
+        const board = await fetchLeaderboardFromFirestore();
+        if (active && board.length > 0) {
+          setRemoteLeaderboard(board);
+        }
+      } catch {
+        // Ignore if leaderboard rules/collection unavailable
+      }
+
+      if (!firebaseUser) return;
+      try {
+        const remoteProg = await fetchLabProgressFromFirestore(firebaseUser.uid);
+        if (!active) return;
+        if (remoteProg) {
+          setProgress((prev) => {
+            const mergedCompletedMissions: Record<string, string[]> = {
+              ...prev.completedMissionIds,
+            };
+            for (const [labId, list] of Object.entries(remoteProg.completedMissionIds || {})) {
+              mergedCompletedMissions[labId] = Array.from(
+                new Set([...(mergedCompletedMissions[labId] || []), ...list])
+              );
+            }
+            const merged: LabUserProgress = {
+              ...prev,
+              ...remoteProg,
+              xp: Math.max(prev.xp, remoteProg.xp),
+              streakDays: Math.max(prev.streakDays, remoteProg.streakDays),
+              weeklyCompletedCount: Math.max(
+                prev.weeklyCompletedCount,
+                remoteProg.weeklyCompletedCount
+              ),
+              completedLabIds: Array.from(
+                new Set([...prev.completedLabIds, ...remoteProg.completedLabIds])
+              ),
+              passedAssessments: Array.from(
+                new Set([...prev.passedAssessments, ...remoteProg.passedAssessments])
+              ),
+              earnedBadgeIds: Array.from(
+                new Set([...prev.earnedBadgeIds, ...remoteProg.earnedBadgeIds])
+              ),
+              completedMissionIds: mergedCompletedMissions,
+            };
+            saveLabProgress(merged);
+            return merged;
+          });
+        }
+      } catch {
+        // Fall back to localStorage cleanly
+      }
+    };
+    void hydrateFromFirebase();
+    return () => {
+      active = false;
+    };
+  }, [firebaseUser]);
+
+  useEffect(() => {
+    setAnswerInput('');
+    setFeedback(null);
+    setShowHints(false);
+    setCheckedSteps([]);
+    setLabCmdInput('');
+    setLabConsoleLines([]);
+  }, [selectedLab?.id]);
+
+  const updateProgress = useCallback(
+    (updater: (prev: LabUserProgress) => LabUserProgress) => {
+      setProgress((prev) => {
+        const next = updater(prev);
+        saveLabProgress(next);
+        if (firebaseUser) {
+          void saveLabProgressToFirestore(
+            firebaseUser.uid,
+            next,
+            user.fullName,
+            user.country || 'SO'
+          ).catch(() => {});
+        }
+        return next;
+      });
+    },
+    [firebaseUser, user.fullName, user.country]
+  );
+
+  const handleAutoMissionReady = useCallback((missionId: string, ready: boolean) => {
+    setAutoReadyFlags((prev) =>
+      prev[missionId] === ready ? prev : { ...prev, [missionId]: ready }
+    );
+  }, []);
+
+  // Classic Lab Detail route handler (from DashboardHome or Classic CTF challenges)
   if (currentPage === 'lab-detail' && selectedLab) {
-    const isCompleted = completedLabIds.includes(selectedLab.id);
+    const isCompleted = classicCompletedIds.includes(selectedLab.id);
 
     const handleRunLabCmd = (raw: string) => {
       const cmd = raw.trim();
@@ -118,10 +247,9 @@ export const CyberLabsView: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Instructions, Checklist, Hints & Submit Flag */}
           <div className="lg:col-span-6 space-y-5">
             <div className="cyber-card p-5 space-y-3">
-              <h2 className="text-sm font-bold text-[#0F172A]">Objectives & Instructions</h2>
+              <h2 className="text-sm font-bold text-[#0F172A]">Objectives &amp; Instructions</h2>
               <ol className="list-decimal list-inside space-y-1.5 text-xs text-[#5A6B89]">
                 {selectedLab.instructions.map((inst) => (
                   <li key={inst}>{inst}</li>
@@ -200,7 +328,6 @@ export const CyberLabsView: React.FC = () => {
             </div>
           </div>
 
-          {/* Embedded Quick Sandbox Console */}
           <div className="lg:col-span-6 cyber-card overflow-hidden flex flex-col">
             <div className="px-4 py-3 bg-[#F8FAFC] border-b border-[#E2E8F0] flex items-center justify-between">
               <span className="text-xs font-semibold text-[#0F172A]">Lab Simulated Console</span>
@@ -246,134 +373,325 @@ export const CyberLabsView: React.FC = () => {
     );
   }
 
-  const filteredLabs = labs.filter((l) => {
-    if (category !== 'All' && l.category !== category) return false;
-    if (filterTab === 'Featured' && !l.isFeatured) return false;
-    if (filterTab === 'Completed' && !completedLabIds.includes(l.id)) return false;
-    if (filterTab === 'Active' && !activeLabIds.includes(l.id)) return false;
-    if (filterTab === 'CTF' && !l.isCTF && l.category !== 'Capture The Flag') return false;
-    if (diffFilter !== 'All' && l.difficulty !== diffFilter) return false;
-    return true;
-  });
+  // Interactive Virtual Hacking Lab Workspace
+  if (activeVirtualLab) {
+    const labCompletedMissions = progress.completedMissionIds[activeVirtualLab.id] || [];
+    const assessmentPassed = progress.passedAssessments.includes(activeVirtualLab.id);
+    const isLabCompleted = progress.completedLabIds.includes(activeVirtualLab.id);
+    const resetSignal = progress.simulatorResetCounters[activeVirtualLab.id] || 0;
 
-  return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-[#0F172A]">Interactive Cyber Labs & CTF</h1>
-        <p className="text-xs text-[#5A6B89] mt-1">
-          Hands-on simulated challenges across 12 security categories with step-by-step checklists and flag validation.
-        </p>
-      </div>
+    const handleSubmitMission = (mission: LabMission, rawAnswer: string) => {
+      const normalized = rawAnswer.trim().toLowerCase();
+      const validAnswers = [
+        mission.expectedAnswer.trim().toLowerCase(),
+        ...(mission.acceptedAliases || []).map((a) => a.trim().toLowerCase()),
+      ];
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-1.5">
-          {(['All', 'Featured', 'Active', 'Completed', 'CTF'] as const).map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setFilterTab(tab)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-semibold ${
-                filterTab === tab
-                  ? 'bg-gradient-to-r from-[#0B5FFF] to-[#1677FF] text-white'
-                  : 'bg-white border border-[#E2E8F0] text-[#5A6B89] hover:text-[#0F172A]'
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
+      if (!validAnswers.includes(normalized)) {
+        return {
+          ok: false,
+          msg: 'Value did not match expected artifact. Inspect the simulator or view the hint.',
+        };
+      }
 
-        <div className="flex flex-wrap gap-1.5">
-          {(['All', 'Beginner', 'Intermediate', 'Advanced'] as const).map((lvl) => (
-            <button
-              key={lvl}
-              onClick={() => setDiffFilter(lvl)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium ${
-                diffFilter === lvl ? 'bg-[#EFF4FD] text-[#0B5FFF] border border-[#0B5FFF]/40' : 'bg-[#F8FAFC] text-[#5A6B89]'
-              }`}
-            >
-              {lvl}
-            </button>
-          ))}
-        </div>
-      </div>
+      if (!labCompletedMissions.includes(mission.id)) {
+        const today = new Date().toISOString().slice(0, 10);
+        updateProgress((prev) => {
+          const existing = prev.completedMissionIds[activeVirtualLab.id] || [];
+          if (existing.includes(mission.id)) return prev;
+          const dailyBonus = prev.dailyChallengeCompletedDate !== today ? 50 : 0;
+          const nextXp = prev.xp + mission.xp + dailyBonus;
+          const badges = new Set(prev.earnedBadgeIds);
+          if (nextXp >= 1000) badges.add('badge-xp-1000');
 
-      <div className="flex gap-2 overflow-x-auto pb-2">
-        {LAB_CATEGORIES.map((cat) => (
+          return {
+            ...prev,
+            xp: nextXp,
+            lastActiveDate: today,
+            dailyChallengeCompletedDate: today,
+            earnedBadgeIds: Array.from(badges),
+            completedMissionIds: {
+              ...prev.completedMissionIds,
+              [activeVirtualLab.id]: [...existing, mission.id],
+            },
+          };
+        });
+      }
+
+      return { ok: true, msg: `Mission verified (+${mission.xp} XP)!` };
+    };
+
+    const handleCompleteAssessment = () => {
+      updateProgress((prev) => {
+        const alreadyDone = prev.completedLabIds.includes(activeVirtualLab.id);
+        const nextBadges = new Set(prev.earnedBadgeIds);
+        if (activeVirtualLab.badgeId) nextBadges.add(activeVirtualLab.badgeId);
+        const bonusCompletionXp = alreadyDone ? 0 : 100;
+        const nextXp = prev.xp + bonusCompletionXp;
+        if (nextXp >= 1000) nextBadges.add('badge-xp-1000');
+
+        return {
+          ...prev,
+          xp: nextXp,
+          completedLabIds: alreadyDone
+            ? prev.completedLabIds
+            : [...prev.completedLabIds, activeVirtualLab.id],
+          passedAssessments: prev.passedAssessments.includes(activeVirtualLab.id)
+            ? prev.passedAssessments
+            : [...prev.passedAssessments, activeVirtualLab.id],
+          earnedBadgeIds: Array.from(nextBadges),
+          weeklyCompletedCount: alreadyDone
+            ? prev.weeklyCompletedCount
+            : prev.weeklyCompletedCount + 1,
+        };
+      });
+
+      issueCertificate(`Virtual Lab: ${activeVirtualLab.title}`, 100);
+    };
+
+    const handleResetSession = () => {
+      setAutoReadyFlags({});
+      updateProgress((prev) => ({
+        ...prev,
+        simulatorResetCounters: {
+          ...prev.simulatorResetCounters,
+          [activeVirtualLab.id]: (prev.simulatorResetCounters[activeVirtualLab.id] || 0) + 1,
+        },
+      }));
+    };
+
+    const renderSimulator = () => {
+      switch (activeVirtualLab.simulator) {
+        case 'android':
+          return (
+            <AndroidSimulator
+              resetSignal={resetSignal}
+              onAutoMissionReady={handleAutoMissionReady}
+            />
+          );
+        case 'windows':
+          return (
+            <WindowsSimulator
+              resetSignal={resetSignal}
+              onAutoMissionReady={handleAutoMissionReady}
+            />
+          );
+        case 'wifi':
+          return (
+            <WifiSimulator
+              resetSignal={resetSignal}
+              onAutoMissionReady={handleAutoMissionReady}
+            />
+          );
+        case 'linux':
+          return (
+            <LinuxTerminal
+              resetSignal={resetSignal}
+              onAutoMissionReady={handleAutoMissionReady}
+            />
+          );
+        case 'web':
+          return (
+            <WebSecurityLab
+              resetSignal={resetSignal}
+              onAutoMissionReady={handleAutoMissionReady}
+            />
+          );
+        case 'network':
+          return (
+            <NetworkSimulator
+              resetSignal={resetSignal}
+              onAutoMissionReady={handleAutoMissionReady}
+            />
+          );
+        case 'forensics':
+          return (
+            <ForensicsLab
+              resetSignal={resetSignal}
+              onAutoMissionReady={handleAutoMissionReady}
+            />
+          );
+        case 'phishing':
+          return (
+            <PhishingLab
+              resetSignal={resetSignal}
+              onAutoMissionReady={handleAutoMissionReady}
+            />
+          );
+        case 'cloud':
+          return (
+            <CloudSecurityLab
+              resetSignal={resetSignal}
+              onAutoMissionReady={handleAutoMissionReady}
+            />
+          );
+      }
+    };
+
+    return (
+      <div className="space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <button
-            key={cat}
-            onClick={() => setCategory(cat)}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 ${
-              category === cat
-                ? 'bg-[#0B5FFF] text-white'
-                : 'bg-white border border-[#E2E8F0] text-[#5A6B89] hover:text-[#0F172A]'
+            type="button"
+            onClick={() => {
+              setActiveVirtualLab(null);
+              setAutoReadyFlags({});
+            }}
+            className="inline-flex items-center gap-2 text-xs font-semibold text-[#5A6B89] hover:text-[#0F172A]"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Virtual Labs
+          </button>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleResetSession}
+              className="px-3.5 py-2 rounded-xl bg-white border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] hover:bg-[#F8FAFC] inline-flex items-center gap-1.5"
+            >
+              <RotateCcw className="w-3.5 h-3.5 text-[#0B5FFF]" />
+              Reset Environment
+            </button>
+            {isLabCompleted && (
+              <button
+                type="button"
+                onClick={() => navigate('certificates')}
+                className="px-3.5 py-2 rounded-xl bg-[#ECFDF5] border border-[#0E9F6E]/30 text-xs font-bold text-[#0E9F6E] inline-flex items-center gap-1.5"
+              >
+                <Award className="w-3.5 h-3.5" />
+                Certificate Unlocked
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Lab Workspace Header */}
+        <div className="cyber-card p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#0B5FFF] tabular-nums">
+              <span>{activeVirtualLab.category}</span>
+              <span aria-hidden="true">·</span>
+              <span>{activeVirtualLab.difficulty}</span>
+              <span aria-hidden="true">·</span>
+              <span>{activeVirtualLab.duration}</span>
+              <span aria-hidden="true">·</span>
+              <span>{activeVirtualLab.xpReward} XP</span>
+            </div>
+            <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A]">
+              {activeVirtualLab.title}
+            </h1>
+            <p className="text-xs sm:text-sm text-[#5A6B89] max-w-3xl">
+              {activeVirtualLab.subtitle}
+            </p>
+          </div>
+          <div className="text-xs font-bold tabular-nums shrink-0">
+            <span className="text-[#5A6B89]">Missions Verified: </span>
+            <span className="text-[#0B5FFF]">
+              {labCompletedMissions.length}/{activeVirtualLab.missions.length}
+            </span>
+          </div>
+        </div>
+
+        {activeVirtualLab.heavyDesktopRecommended && (
+          <div className="lg:hidden p-3.5 rounded-2xl bg-[#EFF4FD] border border-[#0B5FFF]/25 text-xs text-[#0F172A] flex items-start gap-2.5">
+            <Laptop className="w-4 h-4 text-[#0B5FFF] shrink-0 mt-0.5" />
+            <span>
+              Tip: This simulator contains dense interactive windows. A laptop or desktop screen provides a roomier side-by-side workspace, though you can still complete every mission here using the toggle below.
+            </span>
+          </div>
+        )}
+
+        {/* Mobile Environment / Missions Switcher */}
+        <div className="lg:hidden grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => setMobilePane('env')}
+            className={`py-2.5 rounded-xl text-xs font-bold ${
+              mobilePane === 'env'
+                ? 'cyber-gradient-btn text-white'
+                : 'bg-white border border-[#E2E8F0] text-[#5A6B89]'
             }`}
           >
-            {cat}
+            Virtual Environment
           </button>
-        ))}
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
-          {filteredLabs.map((lab) => {
-            const completed = completedLabIds.includes(lab.id);
-            return (
-              <div key={lab.id} className="cyber-card p-5 flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-[#0B5FFF] font-semibold">{lab.category}</span>
-                    <span className="text-[#D97706] font-semibold tabular-nums">{lab.points} pts</span>
-                  </div>
-                  <h3 className="text-base font-bold text-[#0F172A]">{lab.title}</h3>
-                  <p className="text-xs text-[#5A6B89] line-clamp-2">{lab.description}</p>
-                  <div className="text-[11px] text-[#5A6B89] flex items-center gap-3 pt-1">
-                    <span>{lab.difficulty}</span>
-                    <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {lab.duration}</span>
-                    {completed && <span className="text-[#0E9F6E] font-semibold">Completed</span>}
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => {
-                    startLab(lab.id);
-                    openLabDetail(lab);
-                  }}
-                  className="w-full py-2.5 rounded-xl cyber-gradient-btn text-white text-xs font-semibold flex items-center justify-center gap-1.5"
-                >
-                  <FlaskConical className="w-3.5 h-3.5" />
-                  {completed ? 'Review Lab' : 'Start Lab'}
-                </button>
-              </div>
-            );
-          })}
+          <button
+            type="button"
+            onClick={() => setMobilePane('missions')}
+            className={`py-2.5 rounded-xl text-xs font-bold ${
+              mobilePane === 'missions'
+                ? 'cyber-gradient-btn text-white'
+                : 'bg-white border border-[#E2E8F0] text-[#5A6B89]'
+            }`}
+          >
+            Missions ({labCompletedMissions.length}/{activeVirtualLab.missions.length})
+          </button>
         </div>
 
-        {/* CTF Leaderboard Sample */}
-        <aside className="lg:col-span-4 cyber-card p-5 space-y-4 self-start">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-[#0F172A] flex items-center gap-2">
-              <Trophy className="w-4 h-4 text-[#D97706]" />
-              CTF Leaderboard (Sample)
-            </h2>
-          </div>
-          <div className="space-y-2.5">
-            {CTF_LEADERBOARD_SAMPLE.map((row) => (
-              <div key={row.rank} className="p-3 rounded-xl bg-[#F8FAFC] flex items-center justify-between text-xs">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-6 h-6 rounded-lg bg-[#EFF4FD] text-[#0B5FFF] font-bold flex items-center justify-center tabular-nums">
-                    {row.rank}
-                  </span>
-                  <div className="min-w-0">
-                    <div className="font-semibold text-[#0F172A] truncate">{row.name}</div>
-                    <div className="text-[11px] text-[#5A6B89] tabular-nums">{row.solved} flags · {row.country}</div>
+        {/* Side-by-Side Workspace on Desktop, Switchable on Mobile */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div
+            className={`lg:col-span-7 xl:col-span-8 ${
+              mobilePane === 'env' ? 'block' : 'hidden lg:block'
+            }`}
+          >
+            <ErrorBoundary
+              fallbackTitle="Cilad ayaa ku timid furitaanka Lab-ka"
+              onReset={() => setActiveVirtualLab(null)}
+            >
+              <Suspense
+                fallback={
+                  <div className="cyber-card p-10 bg-[#06184C] text-white text-center text-xs">
+                    Loading isolated virtual lab module...
                   </div>
-                </div>
-                <div className="font-mono font-bold text-[#0E9F6E] tabular-nums">{row.points}</div>
-              </div>
-            ))}
+                }
+              >
+                {renderSimulator()}
+              </Suspense>
+            </ErrorBoundary>
           </div>
-        </aside>
+
+          <div
+            className={`lg:col-span-5 xl:col-span-4 ${
+              mobilePane === 'missions' ? 'block' : 'hidden lg:block'
+            }`}
+          >
+            <MissionPanel
+              key={`${activeVirtualLab.id}-${resetSignal}`}
+              lab={activeVirtualLab}
+              completedMissions={labCompletedMissions}
+              assessmentPassed={assessmentPassed}
+              isLabCompleted={isLabCompleted}
+              autoCompletedFlags={autoReadyFlags}
+              onSubmitMission={handleSubmitMission}
+              onCompleteAssessment={handleCompleteAssessment}
+              onClaimCertificate={() => navigate('certificates')}
+            />
+          </div>
+        </div>
       </div>
-    </div>
+    );
+  }
+
+  return (
+    <LabDashboard
+      virtualLabs={virtualLabs}
+      classicLabs={classicLabs}
+      classicCompletedIds={classicCompletedIds}
+      progress={progress}
+      studentName={user.fullName}
+      isFirebaseSynced={Boolean(firebaseUser)}
+      remoteLeaderboard={remoteLeaderboard}
+      currentUid={firebaseUser?.uid}
+      onOpenTools={() => navigate('tools')}
+      onLaunchVirtualLab={(lab) => {
+        setActiveVirtualLab(lab);
+        setMobilePane('env');
+        setAutoReadyFlags({});
+      }}
+      onLaunchClassicLab={(lab) => {
+        startLab(lab.id);
+        openLabDetail(lab);
+      }}
+    />
   );
 };

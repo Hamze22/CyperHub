@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X, Globe, ArrowRight } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { CyberLogo } from '../ui/Primitives';
@@ -25,7 +26,8 @@ export const PublicHeader: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0]">
+    <>
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0]">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <button onClick={() => navigate('landing')} className="focus:outline-none">
           <CyberLogo />
@@ -91,55 +93,100 @@ export const PublicHeader: React.FC = () => {
         </button>
       </div>
 
-      {/* Mobile menu */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-[#E2E8F0] px-4 py-4 space-y-2 shadow-lg">
-          {navLinks.map((item) => (
-            <button
-              key={item.label}
-              onClick={() => handleLink(item)}
-              className="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#0F172A] hover:bg-[#EFF4FD] hover:text-[#0B5FFF]"
+      </header>
+
+      {/* Mobile slide-over drawer from the left side of the screen */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            key="public-left-drawer"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 lg:hidden"
+          >
+            <div
+              className="fixed inset-0 bg-[#0F172A]/50 backdrop-blur-sm"
+              onClick={() => setMobileMenuOpen(false)}
+            />
+            <motion.aside
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ type: 'spring', stiffness: 360, damping: 34 }}
+              className="fixed inset-y-0 left-0 z-10 w-64 bg-white border-r border-[#E2E8F0] shadow-2xl flex flex-col"
             >
-              {item.label}
-            </button>
-          ))}
-          <div className="pt-3 border-t border-[#E2E8F0] flex flex-col gap-2">
-            {isAuthenticated ? (
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  navigate('dashboard');
-                }}
-                className="w-full py-3 rounded-xl cyber-gradient-btn text-white text-sm font-bold"
-              >
-                Open Dashboard
-              </button>
-            ) : (
-              <>
+              <div className="px-5 py-4 flex items-center justify-between border-b border-[#E2E8F0]">
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    navigate('auth-login');
+                    navigate('landing');
                   }}
-                  className="w-full py-3 rounded-xl bg-white border border-[#CBD5E1] text-sm font-semibold text-[#0F172A]"
+                  className="text-left focus:outline-none"
                 >
-                  Login
+                  <CyberLogo />
                 </button>
                 <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    navigate('auth-signup');
-                  }}
-                  className="w-full py-3 rounded-xl cyber-gradient-btn text-white text-sm font-bold"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Close public navigation"
+                  className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-[#5A6B89] hover:text-[#0F172A] hover:bg-[#EFF4FD]"
                 >
-                  Get Started
+                  <X className="w-5 h-5" />
                 </button>
-              </>
-            )}
-          </div>
-        </div>
-      )}
-    </header>
+              </div>
+
+              <div className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+                {navLinks.map((item) => (
+                  <button
+                    key={item.label}
+                    onClick={() => handleLink(item)}
+                    className="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#0F172A] hover:bg-[#EFF4FD] hover:text-[#0B5FFF] min-h-[44px]"
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-4 border-t border-[#E2E8F0] flex flex-col gap-2">
+                {isAuthenticated ? (
+                  <button
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      navigate('dashboard');
+                    }}
+                    className="w-full py-3 rounded-xl cyber-gradient-btn text-white text-sm font-bold"
+                  >
+                    Open Dashboard
+                  </button>
+                ) : (
+                  <>
+                    <button
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        navigate('auth-login');
+                      }}
+                      className="w-full py-3 rounded-xl bg-white border border-[#CBD5E1] text-sm font-semibold text-[#0F172A]"
+                    >
+                      Login
+                    </button>
+                    <button
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        navigate('auth-signup');
+                      }}
+                      className="w-full py-3 rounded-xl cyber-gradient-btn text-white text-sm font-bold"
+                    >
+                      Get Started
+                    </button>
+                  </>
+                )}
+              </div>
+            </motion.aside>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 

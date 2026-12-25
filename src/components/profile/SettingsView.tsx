@@ -5,7 +5,7 @@ import { t } from '../../data/i18n';
 import { Modal } from '../ui/Primitives';
 
 export const SettingsView: React.FC = () => {
-  const { language, setLanguage, user, updateUserProfile, accentTheme, setAccentTheme, navigate, logoutDemo } = useApp();
+  const { language, setLanguage, user, updateUserProfile, accentTheme, setAccentTheme, navigate, logoutDemo, firebaseUser } = useApp();
   const [name, setName] = useState(user.fullName);
   const [email, setEmail] = useState(user.email);
   const [notifEmail, setNotifEmail] = useState(true);
@@ -17,7 +17,7 @@ export const SettingsView: React.FC = () => {
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     updateUserProfile({ fullName: name.trim() || user.fullName, email: email.trim() || user.email });
-    setSavedToast('Preferences saved locally.');
+    setSavedToast(firebaseUser ? 'Preferences synced with Firebase.' : 'Preferences saved locally.');
     setTimeout(() => setSavedToast(''), 2500);
   };
 
@@ -26,7 +26,7 @@ export const SettingsView: React.FC = () => {
       <div>
         <h1 className="text-2xl font-bold text-[#0F172A]">{t(language, 'settingsTitle')}</h1>
         <p className="text-xs text-[#5A6B89] mt-1">
-          Manage your CyberHub language (English / Somali), account info, notifications, and privacy controls.
+          Manage your CyberHub language (English / Somali), Firebase account sync, notifications, and privacy controls.
         </p>
       </div>
 
@@ -68,10 +68,25 @@ export const SettingsView: React.FC = () => {
 
       {/* Account Info */}
       <form onSubmit={handleSave} className="cyber-card p-6 space-y-4">
-        <h2 className="text-sm font-bold text-[#0F172A] flex items-center gap-2">
-          <Shield className="w-4 h-4 text-[#0E9F6E]" />
-          Account Settings
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-bold text-[#0F172A] flex items-center gap-2">
+            <Shield className="w-4 h-4 text-[#0E9F6E]" />
+            Account Settings
+          </h2>
+          {!firebaseUser ? (
+            <button
+              type="button"
+              onClick={() => navigate('auth-login')}
+              className="px-3.5 py-1.5 rounded-xl bg-[#EFF4FD] border border-[#0B5FFF]/30 text-xs font-bold text-[#0B5FFF]"
+            >
+              Sign In with Firebase
+            </button>
+          ) : (
+            <span className="text-xs font-semibold text-[#0E9F6E]">
+              Firebase Connected ({firebaseUser.email || firebaseUser.uid.slice(0, 8)})
+            </span>
+          )}
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs text-[#5A6B89] mb-1">Full Name</label>
@@ -158,7 +173,7 @@ export const SettingsView: React.FC = () => {
             className="px-4 py-2 rounded-xl bg-[#D97706]/15 border border-[#D97706]/40 text-xs font-semibold text-[#D97706] flex items-center gap-1.5"
           >
             <Trash2 className="w-3.5 h-3.5" />
-            Delete Account
+            Sign Out
           </button>
         </div>
       </div>

@@ -18,6 +18,24 @@ import {
   TerminalEnvironment,
   PaymentRecord,
 } from '../types';
+import {
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  sendPasswordResetEmail,
+  sendEmailVerification,
+  updateProfile,
+  User as FirebaseUser,
+} from 'firebase/auth';
+import { auth, googleProvider } from '../firebase';
+import {
+  fetchCommunityPostsFromFirestore,
+  fetchUserStateFromFirestore,
+  saveCommunityPostToFirestore,
+  saveUserStateToFirestore,
+} from '../services/firebaseSync';
 import { ACADEMY_COURSES } from '../data/courses';
 import { INITIAL_POSTS, COMMUNITY_GROUPS, COMMUNITY_USERS, INITIAL_DMS } from '../data/community';
 import { PENTEST_TOOLS } from '../data/tools';
@@ -29,8 +47,23 @@ interface AppContextValue {
   currentPage: AppPage;
   navigate: (page: AppPage) => void;
   isAuthenticated: boolean;
+  firebaseUser: FirebaseUser | null;
+  authReady: boolean;
   loginDemo: (email?: string, name?: string) => void;
   logoutDemo: () => void;
+  signInWithEmail: (email: string, password: string) => Promise<void>;
+  signUpWithEmail: (params: {
+    email: string;
+    password: string;
+    fullName: string;
+    username: string;
+    country: string;
+    experienceLevel: UserProfile['experienceLevel'];
+    learningInterest: string;
+  }) => Promise<void>;
+  signInWithGoogle: () => Promise<void>;
+  sendPasswordReset: (email: string) => Promise<void>;
+  resendVerificationEmail: () => Promise<void>;
 
   // Localization
   language: Language;
@@ -147,18 +180,18 @@ const INITIAL_NOTIFICATIONS: NotificationEntry[] = [
   {
     id: 'n-1',
     type: 'like',
-    title: 'Abdirahman Crypto liked your post',
-    body: 'Your Linux log triage breakdown received a like in Community.',
-    timestamp: '12m ago',
+    title: 'Cabdiraxmaan Maxamed ayaa jeclaaday qoraalkaaga',
+    body: 'Qoraalkaagii ku saabsanaa baaritaanka log-yada Linux waxaa laga helay bulshada dhexdeeda.',
+    timestamp: '12 daqiiqo kahor',
     read: false,
     targetPage: 'community',
   },
   {
     id: 'n-2',
     type: 'comment',
-    title: 'Fartun Ahmed commented on your post',
-    body: '"Count me in for the weekend CTF Web Security challenges!"',
-    timestamp: '45m ago',
+    title: 'Fartuun Axmed ayaa faallo ka bixisay qoraalkaaga',
+    body: '"Aniga igu dar tartanka CTF ee dhammaadka toddobaadka!"',
+    timestamp: '45 daqiiqo kahor',
     read: false,
     targetPage: 'community',
   },
@@ -203,16 +236,31 @@ const AppContext = createContext<AppContextValue | undefined>(undefined);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [currentPage, setCurrentPage] = useState<AppPage>('dashboard');
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(true);
+  const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
+  const [authReady, setAuthReady] = useState<boolean>(false);
   const [language, setLanguage] = useState<Language>(() => {
-    const saved = localStorage.getItem('cyberhub_lang');
-    return saved === 'en' ? 'en' : 'so';
+    try {
+      const saved = localStorage.getItem('cyberhub_lang');
+      return saved === 'en' ? 'en' : 'so';
+    } catch {
+      return 'so';
+    }
   });
   const [accentTheme, setAccentTheme] = useState<'purple-blue' | 'cyan-blue'>('purple-blue');
 
   const [user, setUser] = useState<UserProfile>(() => {
     try {
       const saved = localStorage.getItem('cyberhub_user');
-      return saved ? JSON.parse(saved) : DEFAULT_USER;
+      if (!saved) return DEFAULT_USER;
+      const parsed = JSON.parse(saved);
+      if (!parsed || typeof parsed !== 'object') return DEFAULT_USER;
+      return {
+        ...DEFAULT_USER,
+        ...parsed,
+        fullName: typeof parsed.fullName === 'string' && parsed.fullName.trim() ? parsed.fullName : DEFAULT_USER.fullName,
+        username: typeof parsed.username === 'string' && parsed.username.trim() ? parsed.username : DEFAULT_USER.username,
+        skills: Array.isArray(parsed.skills) ? parsed.skills : DEFAULT_USER.skills,
+      };
     } catch {
       return DEFAULT_USER;
     }
@@ -290,12 +338,123 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [recentSearches, setRecentSearches] = useState<string[]>(['Nmap', 'SQL Injection', 'Linux Permissions', 'Kali']);
 
   useEffect(() => {
-    localStorage.setItem('cyberhub_lang', language);
+    try {
+      localStorage.setItem('cyberhub_lang', language);
+    } catch {
+      // Ignore storage quota or private-mode security errors
+    }
   }, [language]);
 
   useEffect(() => {
-    localStorage.setItem('cyberhub_user', JSON.stringify(user));
+    try {
+      localStorage.setItem('cyberhub_user', JSON.stringify(user));
+    } catch {
+      // Ignore storage quota or private-mode security errors
+    }
   }, [user]);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
+      setFirebaseUser(fbUser);
+      setAuthReady(true);
+
+      if (!fbUser) return;
+
+      setIsAuthenticated(true);
+      setUser((prev) => ({
+        ...prev,
+        id: fbUser.uid,
+        email: fbUser.email || prev.email,
+        fullName: fbUser.displayName || prev.fullName,
+        avatar: fbUser.photoURL || prev.avatar,
+      }));
+
+      try {
+        const remote = await fetchUserStateFromFirestore(fbUser.uid);
+        if (remote) {
+          if (remote.profile) {
+            setUser((prev) => ({ ...prev, ...remote.profile, id: fbUser.uid }));
+          }
+          if (remote.enrolledCourseIds?.length) {
+            setEnrolledCourseIds((prev) =>
+              Array.from(new Set([...prev, ...remote.enrolledCourseIds!]))
+            );
+          }
+          if (remote.completedLessonIds?.length) {
+            setCompletedLessonIds((prev) =>
+              Array.from(new Set([...prev, ...remote.completedLessonIds!]))
+            );
+          }
+          if (remote.completedLabIds?.length) {
+            setCompletedLabIds((prev) =>
+              Array.from(new Set([...prev, ...remote.completedLabIds!]))
+            );
+          }
+          if (remote.activeLabIds?.length) {
+            setActiveLabIds((prev) =>
+              Array.from(new Set([...prev, ...remote.activeLabIds!]))
+            );
+          }
+          if (remote.quizScores) {
+            setQuizScores((prev) => ({ ...prev, ...remote.quizScores }));
+          }
+          if (remote.certificates?.length) {
+            setCertificates((prev) => {
+              const existingIds = new Set(prev.map((c) => c.id));
+              const merged = [...prev];
+              remote.certificates!.forEach((c) => {
+                if (!existingIds.has(c.id)) merged.push(c);
+              });
+              return merged;
+            });
+          }
+        }
+      } catch {
+        // Keep local state seamlessly if Firestore rules block or document does not exist yet
+      }
+
+      try {
+        const remotePosts = await fetchCommunityPostsFromFirestore();
+        if (remotePosts.length > 0) {
+          setPosts((prev) => {
+            const existingIds = new Set(prev.map((p) => p.id));
+            const fresh = remotePosts.filter((p) => !existingIds.has(p.id));
+            return fresh.length > 0 ? [...fresh, ...prev] : prev;
+          });
+        }
+      } catch {
+        // Ignore if remote community collection is empty or inaccessible
+      }
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (!firebaseUser) return;
+    const timer = setTimeout(() => {
+      void saveUserStateToFirestore(firebaseUser.uid, user, {
+        enrolledCourseIds,
+        completedLessonIds,
+        completedLabIds,
+        activeLabIds,
+        quizScores,
+        certificates,
+      }).catch(() => {
+        // Fallback silently to localStorage if remote write fails
+      });
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [
+    firebaseUser,
+    user,
+    enrolledCourseIds,
+    completedLessonIds,
+    completedLabIds,
+    activeLabIds,
+    quizScores,
+    certificates,
+  ]);
 
   const navigate = (page: AppPage) => {
     setCurrentPage(page);
@@ -315,8 +474,78 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const logoutDemo = () => {
+    if (auth.currentUser) {
+      void signOut(auth).catch(() => {});
+    }
     setIsAuthenticated(false);
     navigate('landing');
+  };
+
+  const signInWithEmail = async (email: string, password: string) => {
+    const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
+    setFirebaseUser(cred.user);
+    setIsAuthenticated(true);
+    navigate('dashboard');
+  };
+
+  const signUpWithEmail = async (params: {
+    email: string;
+    password: string;
+    fullName: string;
+    username: string;
+    country: string;
+    experienceLevel: UserProfile['experienceLevel'];
+    learningInterest: string;
+  }) => {
+    const cred = await createUserWithEmailAndPassword(auth, params.email.trim(), params.password);
+    await updateProfile(cred.user, { displayName: params.fullName.trim() });
+    try {
+      await sendEmailVerification(cred.user);
+    } catch {
+      // Verification email optional if rate-limited
+    }
+    const nextProfile: UserProfile = {
+      ...user,
+      id: cred.user.uid,
+      fullName: params.fullName.trim(),
+      username: params.username.trim().replace(/^@/, ''),
+      email: params.email.trim(),
+      country: params.country,
+      experienceLevel: params.experienceLevel,
+      learningInterest: params.learningInterest,
+    };
+    setUser(nextProfile);
+    setFirebaseUser(cred.user);
+    try {
+      await saveUserStateToFirestore(cred.user.uid, nextProfile, {
+        enrolledCourseIds,
+        completedLessonIds,
+        completedLabIds,
+        activeLabIds,
+        quizScores,
+        certificates,
+      });
+    } catch {
+      // Non-blocking fallback
+    }
+    navigate('auth-verify');
+  };
+
+  const signInWithGoogle = async () => {
+    const cred = await signInWithPopup(auth, googleProvider);
+    setFirebaseUser(cred.user);
+    setIsAuthenticated(true);
+    navigate('dashboard');
+  };
+
+  const sendPasswordReset = async (email: string) => {
+    await sendPasswordResetEmail(auth, email.trim());
+  };
+
+  const resendVerificationEmail = async () => {
+    if (auth.currentUser) {
+      await sendEmailVerification(auth.currentUser);
+    }
   };
 
   const updateUserProfile = (patch: Partial<UserProfile>) => {
@@ -370,7 +599,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const newPost: CommunityPost = {
       ...post,
       id: `post-${Date.now()}`,
-      createdAt: 'Just now',
+      createdAt: 'Hadda',
       likes: 1,
       likedByMe: true,
       bookmarkedByMe: false,
@@ -378,6 +607,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       shares: 0,
     };
     setPosts((prev) => [newPost, ...prev]);
+    if (firebaseUser) {
+      void saveCommunityPostToFirestore(firebaseUser.uid, newPost).catch(() => {});
+    }
   };
 
   const toggleLikePost = (postId: string) => {
@@ -665,8 +897,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         currentPage,
         navigate,
         isAuthenticated,
+        firebaseUser,
+        authReady,
         loginDemo,
         logoutDemo,
+        signInWithEmail,
+        signUpWithEmail,
+        signInWithGoogle,
+        sendPasswordReset,
+        resendVerificationEmail,
         language,
         setLanguage,
         user,

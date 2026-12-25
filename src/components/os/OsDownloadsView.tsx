@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
   HardDriveDownload,
   ExternalLink,
@@ -10,9 +10,12 @@ import {
   HardDrive,
   Laptop,
   BookOpen,
+  PlayCircle,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { OS_DOWNLOADS, OsCategory } from '../../data/osDownloads';
+import { AcademyLesson } from '../../types';
+import { CustomVideoPlayer, LessonCoverPoster } from '../academy/CustomVideoPlayer';
 import { Modal } from '../ui/Primitives';
 
 const CATEGORIES: ('All' | OsCategory)[] = [
@@ -36,6 +39,58 @@ export const OsDownloadsView: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<'All' | OsCategory>('All');
   const [query, setQuery] = useState('');
   const [vmGuideOpen, setVmGuideOpen] = useState(false);
+  const [activeVideoLesson, setActiveVideoLesson] = useState<AcademyLesson | null>(null);
+  const videoTheaterRef = useRef<HTMLDivElement>(null);
+
+  const osVideoLessons = useMemo<AcademyLesson[]>(() => {
+    const entries = OS_DOWNLOADS.filter((o) => Boolean(o.videoTutorial));
+    // Order Kali Linux first and Ubuntu second so both are easily accessible
+    const ordered = [
+      ...entries.filter((e) => e.id === 'os-kali'),
+      ...entries.filter((e) => e.id === 'os-ubuntu'),
+      ...entries.filter((e) => e.id !== 'os-kali' && e.id !== 'os-ubuntu'),
+    ];
+    return ordered.map((entry, idx) => {
+      const vt = entry.videoTutorial!;
+      return {
+        id: `os-video-${entry.id}`,
+        episodeNumber: idx + 1,
+        videoId: vt.youtubeId,
+        subtitle: vt.subtitle,
+        coverAccent: vt.coverAccent,
+        title: vt.title,
+        duration: vt.duration,
+        introduction: vt.subtitle,
+        objectives: [],
+        explanation: [],
+        keyTerms: [],
+        diagramTitle: entry.name,
+        diagramNodes: [],
+        practicalExample: '',
+        codeExample: { language: 'bash', filename: 'verify.sh', code: 'sha256sum -c SHA256SUMS' },
+        exercisePrompt: '',
+        knowledgeCheck: {
+          id: `quiz-os-${entry.id}`,
+          question: '',
+          options: ['', ''],
+          correctIndex: 0,
+          explanation: '',
+        },
+        imageUrl: vt.imageUrl,
+        levelTag: 'Bilow (From Scratch)',
+      };
+    });
+  }, []);
+
+  const openOsVideo = (osId: string) => {
+    const match = osVideoLessons.find((l) => l.id === `os-video-${osId}`) || osVideoLessons[0];
+    if (match) {
+      setActiveVideoLesson(match);
+      setTimeout(() => {
+        videoTheaterRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+  };
 
   const filtered = OS_DOWNLOADS.filter((item) => {
     if (selectedCategory !== 'All' && item.category !== selectedCategory) return false;
@@ -113,6 +168,78 @@ export const OsDownloadsView: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {/* Branded CyberHub Video Tutorials for Kali Linux & Ubuntu (Zero YouTube branding) */}
+      <section ref={videoTheaterRef} className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-base sm:text-lg font-extrabold text-[#0F172A]">
+              Muuqaallada Sida Loo Soo Dejiyo Loona Install Gareeyo (Kali Linux &amp; Ubuntu)
+            </h2>
+            <p className="text-xs text-[#5A6B89]">
+              Daawo sharaxaad muuqaal ah oo ku saabsan sida loo soo dejiyo loona rakibo Kali Linux iyo Ubuntu.
+            </p>
+          </div>
+        </div>
+
+        {activeVideoLesson && (
+          <CustomVideoPlayer
+            lesson={activeVideoLesson}
+            allLessons={osVideoLessons}
+            onSelectLesson={(lesson) => setActiveVideoLesson(lesson)}
+            isCompleted={false}
+            onToggleComplete={() => {}}
+            onClosePlayer={() => setActiveVideoLesson(null)}
+            headerLabel={`Hagaha OS ${String(activeVideoLesson.episodeNumber || 1).padStart(2, '0')} ka mid ah ${osVideoLessons.length}`}
+            closeLabel="Xidh Muuqaalka"
+            hideCompleteButton
+          />
+        )}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {osVideoLessons.map((lesson, idx) => {
+            const isActive = activeVideoLesson?.id === lesson.id;
+            return (
+              <div
+                key={lesson.id}
+                className={`cyber-card p-4 flex flex-col justify-between gap-3 transition-colors ${
+                  isActive ? 'border-[#0B5FFF] ring-2 ring-[#0B5FFF]/15' : 'hover:border-[#0B5FFF]/40'
+                }`}
+              >
+                <div className="space-y-3">
+                  <LessonCoverPoster
+                    lesson={lesson}
+                    index={idx}
+                    size="sm"
+                    onClick={() => setActiveVideoLesson(lesson)}
+                  />
+                  <div className="space-y-1">
+                    <div className="text-[11px] font-bold text-[#0B5FFF] uppercase tracking-wider">
+                      {lesson.duration}
+                    </div>
+                    <h3 className="text-sm sm:text-base font-extrabold text-[#0F172A] leading-snug">
+                      {lesson.title}
+                    </h3>
+                    <p className="text-xs text-[#5A6B89] line-clamp-2">{lesson.subtitle}</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveVideoLesson(lesson)}
+                  className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 min-h-[40px] ${
+                    isActive
+                      ? 'bg-[#EFF4FD] border border-[#0B5FFF]/30 text-[#0B5FFF]'
+                      : 'cyber-gradient-btn text-white'
+                  }`}
+                >
+                  <PlayCircle className="w-4 h-4" />
+                  {isActive ? 'Hadda Ayuu Shidan Yahay' : 'Daawo Muuqaalka'}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Category Filter Strip + Search */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -260,6 +387,17 @@ export const OsDownloadsView: React.FC = () => {
                     VM Image (OVA)
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
+                )}
+
+                {item.videoTutorial && (
+                  <button
+                    type="button"
+                    onClick={() => openOsVideo(item.id)}
+                    className="px-3.5 py-2.5 rounded-xl bg-[#EFF4FD] border border-[#0B5FFF]/30 text-[#0B5FFF] hover:bg-[#E2EBFA] text-xs font-bold flex items-center justify-center gap-1.5 min-h-[44px]"
+                  >
+                    <PlayCircle className="w-4 h-4" />
+                    Daawo Muuqaalka
+                  </button>
                 )}
 
                 {item.terminalSimEnv && (

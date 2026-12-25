@@ -1,0 +1,114 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Publicly scoped CyberHub learner profile and course/quiz state (PII isolated in private subcollection).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "username": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "country": { "type": "string", "maxLength": 80 },
+        "bio": { "type": "string", "maxLength": 500 },
+        "experienceLevel": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "learningInterest": { "type": "string", "maxLength": 120 },
+        "skills": { "type": "array" },
+        "membership": { "type": "string", "enum": ["Free", "Premium"] },
+        "enrolledCourseIds": { "type": "array" },
+        "completedLessonIds": { "type": "array" },
+        "completedLabIds": { "type": "array" },
+        "activeLabIds": { "type": "array" },
+        "quizScores": { "type": "object" },
+        "certificates": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "username"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document storing the user's email address.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "LabProgress": {
+      "title": "LabProgress",
+      "description": "Per-user virtual hacking lab XP, streak, missions, badges, and assessments.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "xp": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "lastActiveDate": { "type": "string", "maxLength": 32 },
+        "completedLabIds": { "type": "array" },
+        "completedMissionIds": { "type": "object" },
+        "passedAssessments": { "type": "array" },
+        "earnedBadgeIds": { "type": "array" },
+        "dailyChallengeCompletedDate": { "type": "string", "maxLength": 32 },
+        "weeklyCompletedCount": { "type": "number" },
+        "simulatorResetCounters": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "xp"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public leaderboard summary row per authenticated learner.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "country": { "type": "string", "maxLength": 24 },
+        "xp": { "type": "number" },
+        "solved": { "type": "number" },
+        "rankLabel": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "xp", "solved"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Community feed post authored by an authenticated CyberHub learner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "authorUsername": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "maxLength": 200 },
+        "content": { "type": "string", "maxLength": 4000 },
+        "category": { "type": "string", "maxLength": 60 },
+        "type": { "type": "string", "enum": ["Discussion", "Question", "Achievement", "Announcement", "Challenge"] },
+        "likes": { "type": "number" },
+        "shares": { "type": "number" }
+      },
+      "required": ["id", "authorId", "title", "content"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Learner account profile and course/certificate state."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner-only PII document storing learner email."
+    },
+    "/labProgress/{userId}": {
+      "schema": { "$ref": "#/entities/LabProgress" },
+      "description": "Owner-only virtual hacking lab XP, mission completions, and badges."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Publicly readable XP leaderboard entry owned by the learner."
+    },
+    "/communityPosts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Community discussions, challenges, and Q&A posts."
+    }
+  }
+}

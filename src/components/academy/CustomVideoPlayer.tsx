@@ -250,6 +250,9 @@ interface CustomVideoPlayerProps {
   onToggleComplete: () => void;
   onOpenSlides?: () => void;
   onClosePlayer?: () => void;
+  headerLabel?: string;
+  closeLabel?: string;
+  hideCompleteButton?: boolean;
 }
 
 export const CustomVideoPlayer: React.FC<CustomVideoPlayerProps> = ({
@@ -260,6 +263,9 @@ export const CustomVideoPlayer: React.FC<CustomVideoPlayerProps> = ({
   onToggleComplete,
   onOpenSlides,
   onClosePlayer,
+  headerLabel,
+  closeLabel,
+  hideCompleteButton = false,
 }) => {
   const stageRef = useRef<HTMLDivElement>(null);
   const playerHostRef = useRef<HTMLDivElement>(null);
@@ -509,7 +515,7 @@ export const CustomVideoPlayer: React.FC<CustomVideoPlayerProps> = ({
         <div className="space-y-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#0B5FFF] uppercase tracking-wider">
             <span>
-              Casharka {String(epNum).padStart(2, '0')} ka mid ah {allLessons.length}
+              {headerLabel || `Casharka ${String(epNum).padStart(2, '0')} ka mid ah ${allLessons.length}`}
             </span>
             <span className="text-[#94A3B8]">·</span>
             <span className="text-[#5A6B89] normal-case font-semibold">{lesson.duration}</span>
@@ -565,7 +571,7 @@ export const CustomVideoPlayer: React.FC<CustomVideoPlayerProps> = ({
               className="px-3 py-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#5A6B89] hover:text-[#0F172A] flex items-center gap-1.5 min-h-[40px]"
             >
               <X className="w-4 h-4" />
-              Liiska
+              {closeLabel || 'Liiska'}
             </button>
           )}
         </div>
@@ -812,18 +818,20 @@ export const CustomVideoPlayer: React.FC<CustomVideoPlayerProps> = ({
           </button>
         </div>
 
-        <button
-          type="button"
-          onClick={onToggleComplete}
-          className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 min-h-[44px] transition-colors ${
-            isCompleted
-              ? 'bg-[#ECFDF5] border border-[#0E9F6E]/40 text-[#0E9F6E]'
-              : 'bg-[#EFF4FD] border border-[#0B5FFF]/30 text-[#0B5FFF] hover:bg-[#E2EBFA]'
-          }`}
-        >
-          <CheckCircle2 className="w-4 h-4" />
-          {isCompleted ? 'Casharkan Waad Dhammaysay ✓' : 'Calaamadee in La Dhammeeyay'}
-        </button>
+        {!hideCompleteButton && (
+          <button
+            type="button"
+            onClick={onToggleComplete}
+            className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 min-h-[44px] transition-colors ${
+              isCompleted
+                ? 'bg-[#ECFDF5] border border-[#0E9F6E]/40 text-[#0E9F6E]'
+                : 'bg-[#EFF4FD] border border-[#0B5FFF]/30 text-[#0B5FFF] hover:bg-[#E2EBFA]'
+            }`}
+          >
+            <CheckCircle2 className="w-4 h-4" />
+            {isCompleted ? 'Casharkan Waad Dhammaysay ✓' : 'Calaamadee in La Dhammeeyay'}
+          </button>
+        )}
       </div>
     </section>
   );

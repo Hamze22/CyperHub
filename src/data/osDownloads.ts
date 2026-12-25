@@ -20,6 +20,14 @@ export interface OsDownloadEntry {
   accentText: string;
   recommendedForBeginners?: boolean;
   terminalSimEnv?: 'ubuntu' | 'kali' | 'debian';
+  videoTutorial?: {
+    youtubeId: string;
+    title: string;
+    subtitle: string;
+    duration: string;
+    imageUrl: string;
+    coverAccent: 'royal' | 'amber' | 'sky' | 'emerald';
+  };
 }
 
 export const OS_DOWNLOADS: OsDownloadEntry[] = [
@@ -48,6 +56,14 @@ export const OS_DOWNLOADS: OsDownloadEntry[] = [
     accentText: 'text-[#EA580C]',
     recommendedForBeginners: true,
     terminalSimEnv: 'ubuntu',
+    videoTutorial: {
+      youtubeId: 'rBF-FmcRkU4',
+      title: 'Sida Loo Soo Dejiyo Loona Rakibo Linux Ubuntu',
+      subtitle: 'Hagaha dhammaystiran ee soo dejinta Ubuntu Desktop iyo ku shubidda kombiyuutarka.',
+      duration: 'Muuqaalka Ubuntu',
+      imageUrl: '/src/assets/images/course_linux_security_1794945375555.jpg',
+      coverAccent: 'amber',
+    },
   },
   {
     id: 'os-kali',
@@ -75,6 +91,14 @@ export const OS_DOWNLOADS: OsDownloadEntry[] = [
     accentText: 'text-[#0B5FFF]',
     recommendedForBeginners: true,
     terminalSimEnv: 'kali',
+    videoTutorial: {
+      youtubeId: 'Gkkd6tBeBB8',
+      title: 'Sida Loo Soo Dejiyo Loona Install Gareeyo Kali Linux',
+      subtitle: 'Baro tallaabo-tallaabo sida loo soo dejiyo loona install gareeyo Kali Linux.',
+      duration: 'Muuqaalka Kali Linux',
+      imageUrl: '/src/assets/images/thumb_linux_vm_termux_1798050306068.jpg',
+      coverAccent: 'royal',
+    },
   },
   {
     id: 'os-parrot',

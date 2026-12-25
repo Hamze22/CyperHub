@@ -163,10 +163,10 @@ export const CommunityView: React.FC = () => {
 
         <div className="flex flex-wrap gap-1.5">
           {[
-            { id: 'feed', label: 'Feed' },
-            { id: 'groups', label: 'Groups' },
-            { id: 'members', label: 'Members' },
-            { id: 'messages', label: 'Direct Messages' },
+            { id: 'feed', label: 'Qoraallada' },
+            { id: 'groups', label: 'Kooxaha' },
+            { id: 'members', label: 'Xubnaha' },
+            { id: 'messages', label: 'Fariimaha' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -225,10 +225,10 @@ export const CommunityView: React.FC = () => {
                     onChange={(e) => setPostType(e.target.value as CommunityPost['type'])}
                     className="h-9 px-2.5 rounded-xl bg-[#F0F2F5] text-xs font-semibold text-[#0F172A] focus:outline-none"
                   >
-                    <option value="Discussion">Discussion</option>
-                    <option value="Question">Question</option>
-                    <option value="Achievement">Achievement</option>
-                    <option value="Challenge">Challenge</option>
+                    <option value="Discussion">Dood &amp; Talo</option>
+                    <option value="Question">Su&apos;aal</option>
+                    <option value="Achievement">Guul</option>
+                    <option value="Challenge">Tartan</option>
                   </select>
                   <select
                     value={category}
@@ -251,7 +251,7 @@ export const CommunityView: React.FC = () => {
                     }`}
                   >
                     <Code2 className="w-3.5 h-3.5" />
-                    Code
+                    Koodh
                   </button>
                 </div>
 
@@ -261,28 +261,36 @@ export const CommunityView: React.FC = () => {
                   className="px-5 h-9 rounded-xl cyber-gradient-btn disabled:opacity-50 text-white text-xs font-bold flex items-center gap-1.5"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  Post
+                  Soo dhig
                 </button>
               </div>
             </form>
 
             {/* Filter tabs */}
             <div className="flex flex-wrap gap-1.5">
-              {(['Latest', 'Popular', 'Following', 'Q&A', 'Discussions', 'Announcements', 'Challenges'] as const).map(
-                (tab) => (
-                  <button
-                    key={tab}
-                    onClick={() => setFeedFilter(tab)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
-                      feedFilter === tab
-                        ? 'bg-[#0B5FFF] text-white'
-                        : 'bg-white border border-[#E2E8F0] text-[#5A6B89] hover:text-[#0F172A]'
-                    }`}
-                  >
-                    {tab}
-                  </button>
-                )
-              )}
+              {(
+                [
+                  { id: 'Latest', label: 'Ugu Dambeeyay' },
+                  { id: 'Popular', label: 'Ugu Caansan' },
+                  { id: 'Following', label: 'Kuwaad Raacday' },
+                  { id: 'Q&A', label: "Su'aalo" },
+                  { id: 'Discussions', label: 'Doodo' },
+                  { id: 'Announcements', label: 'Ogeysiisyo' },
+                  { id: 'Challenges', label: 'Tartamo' },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setFeedFilter(tab.id)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
+                    feedFilter === tab.id
+                      ? 'bg-[#0B5FFF] text-white'
+                      : 'bg-white border border-[#E2E8F0] text-[#5A6B89] hover:text-[#0F172A]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
 
             {/* Text-Only Facebook-Style Posts */}
@@ -384,13 +392,13 @@ export const CommunityView: React.FC = () => {
                           onClick={() => setExpandedPostId(isExpanded ? null : post.id)}
                           className="hover:underline"
                         >
-                          {post.comments.length} comment
+                          {post.comments.length} faallo
                         </button>
-                        <span>{post.shares} share</span>
+                        <span>{post.shares} wadaag</span>
                       </div>
                     </div>
 
-                    {/* Facebook-Style Equal 3-Button Action Bar: Like · Comment · Share */}
+                    {/* Facebook-Style Equal 3-Button Action Bar: Like · Faallo · Wadaag */}
                     <div className="grid grid-cols-3 border-t border-b border-[#E2E8F0] py-1 gap-1">
                       <button
                         type="button"
@@ -402,7 +410,7 @@ export const CommunityView: React.FC = () => {
                         }`}
                       >
                         <ThumbsUp className={`w-4 h-4 ${post.likedByMe ? 'fill-[#0B5FFF]' : ''}`} />
-                        <span>Like</span>
+                        <span>Jeclow</span>
                       </button>
 
                       <button
@@ -411,7 +419,7 @@ export const CommunityView: React.FC = () => {
                         className="flex items-center justify-center gap-2 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#5A6B89] hover:bg-[#F0F2F5] hover:text-[#0F172A] transition-colors"
                       >
                         <MessageCircle className="w-4 h-4" />
-                        <span>Comment</span>
+                        <span>Faallo</span>
                       </button>
 
                       <button
@@ -420,7 +428,7 @@ export const CommunityView: React.FC = () => {
                         className="flex items-center justify-center gap-2 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#5A6B89] hover:bg-[#F0F2F5] hover:text-[#0F172A] transition-colors"
                       >
                         <Share2 className="w-4 h-4" />
-                        <span>Share</span>
+                        <span>Wadaag</span>
                       </button>
                     </div>
 
@@ -496,9 +504,9 @@ export const CommunityView: React.FC = () => {
           <div className="lg:col-span-4 space-y-5">
             <div className="cyber-card p-5 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-[#0F172A]">Active Study Groups</h3>
+                <h3 className="text-sm font-semibold text-[#0F172A]">Kooxaha Waxbarashada</h3>
                 <button onClick={() => setSection('groups')} className="text-xs text-[#0B5FFF] hover:underline">
-                  All Groups
+                  Dhammaan
                 </button>
               </div>
               <div className="space-y-2.5">
@@ -506,7 +514,7 @@ export const CommunityView: React.FC = () => {
                   <div key={g.id} className="p-3 rounded-xl bg-[#F8FAFC] flex items-center justify-between gap-2">
                     <div className="min-w-0">
                       <div className="text-xs font-semibold text-[#0F172A] truncate">{g.name}</div>
-                      <div className="text-[11px] text-[#5A6B89] tabular-nums">{g.membersCount} members · {g.topic}</div>
+                      <div className="text-[11px] text-[#5A6B89] tabular-nums">{g.membersCount} xubnood · {g.topic}</div>
                     </div>
                     <button
                       onClick={() => toggleJoinGroup(g.id)}
@@ -514,7 +522,7 @@ export const CommunityView: React.FC = () => {
                         g.joined ? 'bg-[#0E9F6E]/15 text-[#0E9F6E]' : 'bg-[#0B5FFF] text-white'
                       }`}
                     >
-                      {g.joined ? 'Joined' : 'Join'}
+                      {g.joined ? 'Ku biirtay' : 'Ku biir'}
                     </button>
                   </div>
                 ))}
@@ -523,9 +531,9 @@ export const CommunityView: React.FC = () => {
 
             <div className="cyber-card p-5 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-[#0F172A]">Community Contributors</h3>
+                <h3 className="text-sm font-semibold text-[#0F172A]">Xubnaha Firfircoon</h3>
                 <button onClick={() => setSection('members')} className="text-xs text-[#0B5FFF] hover:underline">
-                  Directory
+                  Liiska
                 </button>
               </div>
               <div className="space-y-2.5">
@@ -551,7 +559,7 @@ export const CommunityView: React.FC = () => {
                         m.isFollowing ? 'bg-[#EFF4FD] text-[#0B5FFF]' : 'bg-[#0B5FFF] text-white'
                       }`}
                     >
-                      {m.isFollowing ? 'Following' : 'Follow'}
+                      {m.isFollowing ? 'Waad raacday' : 'Raac'}
                     </button>
                   </div>
                 ))}
@@ -569,7 +577,7 @@ export const CommunityView: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-[#0B5FFF]">{g.topic}</span>
-                  <span className="text-xs text-[#5A6B89] tabular-nums">{g.membersCount} members</span>
+                  <span className="text-xs text-[#5A6B89] tabular-nums">{g.membersCount} xubnood</span>
                 </div>
                 <h3 className="text-base font-bold text-[#0F172A] mt-1">{g.name}</h3>
                 <p className="text-xs text-[#5A6B89] mt-1.5 leading-relaxed">{g.description}</p>
@@ -582,7 +590,7 @@ export const CommunityView: React.FC = () => {
                     : 'cyber-gradient-btn text-white'
                 }`}
               >
-                {g.joined ? 'Joined Group' : 'Join Study Group'}
+                {g.joined ? 'Waad ku biirtay Kooxda' : 'Ku biir Kooxda'}
               </button>
             </div>
           ))}
@@ -598,7 +606,7 @@ export const CommunityView: React.FC = () => {
               type="text"
               value={memberSearch}
               onChange={(e) => setMemberSearch(e.target.value)}
-              placeholder="Search members by name, @username, or skill..."
+              placeholder="Ka raadi xubnaha magac, @username, ama xirfad..."
               className="w-full h-10 pl-10 pr-4 rounded-xl bg-white border border-[#E2E8F0] text-xs text-[#0F172A]"
             />
           </div>
@@ -625,7 +633,7 @@ export const CommunityView: React.FC = () => {
                 <p className="text-xs text-[#5A6B89] line-clamp-2">{m.bio}</p>
                 <div className="text-[11px] text-[#0B5FFF]">{m.skills.join(' · ')}</div>
                 <div className="flex items-center justify-between pt-2 border-t border-[#E2E8F0] text-xs">
-                  <span className="text-[#5A6B89] tabular-nums">{m.followersCount} followers</span>
+                  <span className="text-[#5A6B89] tabular-nums">{m.followersCount} raacayaal</span>
                   <button
                     onClick={() => toggleFollowUser(m.id)}
                     className={`px-3 py-1.5 rounded-lg font-semibold flex items-center gap-1 ${
@@ -633,7 +641,7 @@ export const CommunityView: React.FC = () => {
                     }`}
                   >
                     {m.isFollowing ? <UserCheck className="w-3.5 h-3.5" /> : <UserPlus className="w-3.5 h-3.5" />}
-                    {m.isFollowing ? 'Following' : 'Follow'}
+                    {m.isFollowing ? 'Waad raacday' : 'Raac'}
                   </button>
                 </div>
               </div>
@@ -646,7 +654,7 @@ export const CommunityView: React.FC = () => {
       {section === 'messages' && (
         <div className="cyber-card overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[440px]">
           <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-[#E2E8F0] bg-[#F8FAFC] p-3 space-y-1.5">
-            <div className="px-2 py-1 text-xs font-semibold text-[#5A6B89] uppercase">Conversations</div>
+            <div className="px-2 py-1 text-xs font-semibold text-[#5A6B89] uppercase">Sheekooyinka</div>
             {dms.map((dm) => (
               <button
                 key={dm.id}
@@ -701,17 +709,17 @@ export const CommunityView: React.FC = () => {
                     type="text"
                     value={dmInput}
                     onChange={(e) => setDmInput(e.target.value)}
-                    placeholder={`Message ${activeDm.userName}...`}
+                    placeholder={`Fariin u dir ${activeDm.userName}...`}
                     className="flex-1 h-10 px-3.5 rounded-xl bg-[#F4F7FC] border border-[#E2E8F0] text-xs text-[#0F172A]"
                   />
                   <button type="submit" className="px-4 h-10 rounded-xl cyber-gradient-btn text-white text-xs font-semibold">
-                    Send
+                    Dir
                   </button>
                 </form>
               </>
             ) : (
               <div className="text-xs text-[#5A6B89] flex items-center gap-2">
-                <Users className="w-4 h-4" /> Select a conversation
+                <Users className="w-4 h-4" /> Dooro sheeko aad furto
               </div>
             )}
           </div>
@@ -722,7 +730,7 @@ export const CommunityView: React.FC = () => {
       <Modal
         open={!!selectedMember}
         onClose={() => setSelectedMember(null)}
-        title={selectedMember?.fullName || 'Member Profile'}
+        title={selectedMember?.fullName || 'Xogta Xubinta'}
       >
         {selectedMember && (
           <div className="space-y-4">
@@ -746,15 +754,15 @@ export const CommunityView: React.FC = () => {
             <div className="grid grid-cols-3 gap-3 text-center">
               <div className="p-3 rounded-xl bg-[#F8FAFC]">
                 <div className="text-base font-bold text-[#0F172A] tabular-nums">{selectedMember.coursesCompleted}</div>
-                <div className="text-[11px] text-[#5A6B89]">Courses</div>
+                <div className="text-[11px] text-[#5A6B89]">Koorsooyin</div>
               </div>
               <div className="p-3 rounded-xl bg-[#F8FAFC]">
                 <div className="text-base font-bold text-[#0F172A] tabular-nums">{selectedMember.certificatesCount}</div>
-                <div className="text-[11px] text-[#5A6B89]">Certificates</div>
+                <div className="text-[11px] text-[#5A6B89]">Shahaadooyin</div>
               </div>
               <div className="p-3 rounded-xl bg-[#F8FAFC]">
                 <div className="text-base font-bold text-[#0F172A] tabular-nums">{selectedMember.followersCount}</div>
-                <div className="text-[11px] text-[#5A6B89]">Followers</div>
+                <div className="text-[11px] text-[#5A6B89]">Raacayaal</div>
               </div>
             </div>
             <div className="flex gap-2">
@@ -771,7 +779,7 @@ export const CommunityView: React.FC = () => {
                 }}
                 className="flex-1 py-2.5 rounded-xl cyber-gradient-btn text-white text-xs font-semibold"
               >
-                {selectedMember.isFollowing ? 'Unfollow' : 'Follow Member'}
+                {selectedMember.isFollowing ? 'Ka noqo raacidda' : 'Raac Xubinta'}
               </button>
               <button
                 onClick={() => {
@@ -781,7 +789,7 @@ export const CommunityView: React.FC = () => {
                 className="px-4 py-2.5 rounded-xl bg-[#EFF4FD] text-xs font-semibold text-[#0F172A] flex items-center gap-1.5"
               >
                 <Mail className="w-3.5 h-3.5" />
-                Message
+                Fariin
               </button>
             </div>
           </div>
@@ -792,29 +800,29 @@ export const CommunityView: React.FC = () => {
       <Modal
         open={!!reportModalPost}
         onClose={() => setReportModalPost(null)}
-        title="Report Community Post"
+        title="Ka warbixi Qoraalkan"
       >
         <div className="space-y-4">
           <p className="text-xs text-[#5A6B89]">
-            Help keep CyberHub respectful and ethical. Select a reason for reporting this post:
+            Naga caawi in bulshada CyberHub ay ahaato mid ixtiraam iyo anshax leh. Dooro sababta aad uga warbixinayso:
           </p>
           <select
             value={reportReason}
             onChange={(e) => setReportReason(e.target.value)}
             className="w-full h-10 px-3 rounded-xl bg-[#F4F7FC] border border-[#E2E8F0] text-xs text-[#0F172A]"
           >
-            <option>Off-topic or spam</option>
-            <option>Sharing malicious exploit against real targets</option>
-            <option>Harassment or abusive language</option>
+            <option>Mawduuca ka baxsan ama xayeysiis (Spam)</option>
+            <option>Wadaagidda weerar khatar ah oo ka dhan ah bartilmaameed dhab ah</option>
+            <option>Hadallo xadgudub ama aflagaaddo ah</option>
           </select>
           <button
             onClick={() => {
               setReportModalPost(null);
-              showToast('Report logged for moderation review.');
+              showToast('Warbixintaada waa la gudbiyay, waana la eegayaa.');
             }}
             className="w-full py-2.5 rounded-xl bg-[#D97706] text-white text-xs font-bold"
           >
-            Submit Report
+            Gudbi Warbixinta
           </button>
         </div>
       </Modal>

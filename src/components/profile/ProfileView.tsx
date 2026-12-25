@@ -13,6 +13,7 @@ export const ProfileView: React.FC = () => {
     certificates,
     posts,
     navigate,
+    firebaseUser,
   } = useApp();
 
   const [editOpen, setEditOpen] = useState(false);
@@ -62,6 +63,14 @@ export const ProfileView: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap gap-2.5 shrink-0">
+          {!firebaseUser && (
+            <button
+              onClick={() => navigate('auth-login')}
+              className="px-4 py-2.5 rounded-xl bg-[#ECFDF5] border border-[#0E9F6E]/30 text-xs font-semibold text-[#0E9F6E]"
+            >
+              Sign In (Firebase)
+            </button>
+          )}
           <button
             onClick={() => setEditOpen(true)}
             className="px-4 py-2.5 rounded-xl bg-[#EFF4FD] border border-[#E2E8F0] text-xs font-semibold text-[#0F172A] flex items-center gap-1.5"

@@ -126,6 +126,20 @@ export function runSimulatedCommand(rawCmd: string, envId: TerminalEnvironment['
     return runSimulatedCommand(args.join(' '), envId);
   }
 
+  if (lower === 'bash' || lower === 'sh') {
+    const script = args.find((a) => !a.startsWith('-')) || 'script.sh';
+    if (trimmed.includes('wazuh-install.sh')) {
+      return {
+        output: `18/11/2026 09:20:15 INFO: Verifying Wazuh prerequisites on ${envId === 'ubuntu' ? 'Ubuntu 22.04 LTS' : 'Linux'}...
+18/11/2026 09:20:18 INFO: Installing wazuh-indexer, wazuh-server, and wazuh-dashboard...
+18/11/2026 09:20:22 INFO: Wazuh SIEM / XDR services enabled & active (systemd) [OK]`,
+      };
+    }
+    return {
+      output: `[OK] Executed simulated shell script '${script}' cleanly in ${envId} sandbox.`,
+    };
+  }
+
   if (lower === 'clear' || lower === 'cls') {
     return { output: '', clear: true };
   }
@@ -909,6 +923,24 @@ Module options (exploit/multi/handler):
    LPORT 4444             yes       The listen port
 
 msf6 exploit(multi/handler) > [*] Sandbox listener staged inside isolated training subnet (10.10.10.0/24).`,
+    };
+  }
+
+  if (lower === 'msf6') {
+    if (trimmed.includes('ssh_version')) {
+      return {
+        output: `Matching Modules
+================
+   #  Name                                     Disclosure Date  Rank    Description
+   -  ----                                     ---------------  ----    -----------
+   0  auxiliary/scanner/ssh/ssh_version                         normal  SSH Version Scanner
+
+msf6 > use auxiliary/scanner/ssh/ssh_version
+[*] Simulated sandbox module ready for 10.10.10.0/24.`,
+      };
+    }
+    return {
+      output: `msf6 > Executing Metasploit Framework interactive console command in isolated lab sandbox [OK]`,
     };
   }
 

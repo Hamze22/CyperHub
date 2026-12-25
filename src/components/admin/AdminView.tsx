@@ -23,6 +23,7 @@ import {
 import { useApp } from '../../context/AppContext';
 import { TERMINAL_ENVIRONMENTS } from '../../data/terminal';
 import { AcademyCourse, CyberQuiz, ExperienceLevel } from '../../types';
+import { AdminLabManager } from './AdminLabManager';
 
 type AdminTab =
   | 'overview'
@@ -385,14 +386,33 @@ export const AdminView: React.FC = () => {
             </div>
           )}
 
-          {!['overview', 'courses', 'quizzes', 'moderation', 'users'].includes(activeTab) && (
+          {activeTab === 'labs' && <AdminLabManager onNotify={notifyAdmin} />}
+
+          {activeTab === 'tools' && (
+            <div className="cyber-card divide-y divide-[#F1F5F9]">
+              <div className="p-4 flex items-center justify-between">
+                <div className="text-sm font-bold text-[#0F172A]">
+                  Pen Test Tools Catalog ({tools.length} tools across {new Set(tools.map((t) => t.category)).size} categories)
+                </div>
+              </div>
+              {tools.map((t) => (
+                <div key={t.id} className="p-4 flex items-center justify-between gap-3 text-xs">
+                  <div className="min-w-0">
+                    <div className="font-semibold text-[#0F172A] truncate">{t.name}</div>
+                    <div className="text-[#5A6B89]">{t.category} · {t.skillLevel} · {t.executionMode}</div>
+                  </div>
+                  <span className="text-[#0E9F6E] font-medium shrink-0">Active</span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {!['overview', 'courses', 'quizzes', 'moderation', 'users', 'labs', 'tools'].includes(activeTab) && (
             <div className="cyber-card p-6 space-y-4">
               <h2 className="text-base font-bold text-[#0F172A] capitalize">{activeTab} Management (Sample Data)</h2>
               <div className="text-xs text-[#5A6B89] space-y-2">
                 {activeTab === 'lessons' && <p>Total active structured text lessons across courses: {courses.reduce((s, c) => s + c.modules.reduce((ms, m) => ms + m.lessons.length, 0), 0)}.</p>}
                 {activeTab === 'terminals' && <p>Configured simulated environments ({TERMINAL_ENVIRONMENTS.length}): {TERMINAL_ENVIRONMENTS.map((e) => e.shortName).join(', ')}.</p>}
-                {activeTab === 'labs' && <p>{labs.length} interactive Cyber Labs & CTF challenges configured with answer validation.</p>}
-                {activeTab === 'tools' && <p>{tools.length} penetration testing tools documented across 10 security categories.</p>}
                 {activeTab === 'certificates' && <p>{certificates.length} platform completion certificates issued in current demo session.</p>}
                 {activeTab === 'subscriptions' && <p>Active membership tier: {user.membership} · Standard Premium price: $10 / Year.</p>}
                 {activeTab === 'referrals' && <p>{referrals.length} tracked referral entries (backend verification required before live payouts).</p>}

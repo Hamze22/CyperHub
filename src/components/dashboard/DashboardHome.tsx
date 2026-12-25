@@ -23,6 +23,8 @@ import { SafeImage } from '../ui/Primitives';
 import { LessonCoverPoster } from '../academy/CustomVideoPlayer';
 import { t } from '../../data/i18n';
 import { TERMINAL_ENVIRONMENTS, runSimulatedCommand } from '../../data/terminal';
+import { PENTEST_TOOLS } from '../../data/tools';
+import { loadLabProgress } from '../../utils/labStorage';
 import { TerminalEnvironment } from '../../types';
 
 export const DashboardHome: React.FC = () => {
@@ -51,19 +53,21 @@ export const DashboardHome: React.FC = () => {
     { cmd: 'whoami', out: 'user (simulated sandbox)' },
   ]);
 
+  const virtualLabProgress = loadLabProgress();
   const firstName = user.fullName.split(' ')[0] || user.username;
   const totalLessons = courses.reduce(
     (sum, c) => sum + c.modules.reduce((mSum, m) => mSum + m.lessons.length, 0),
     0
   );
   const completedLessonsCount = completedLessonIds.length;
+  const totalDoneLabs = completedLabIds.length + virtualLabProgress.completedLabIds.length;
   const quizCompletedCount = Object.keys(quizScores).length;
   const overallProgress = Math.min(
     100,
     Math.round(
       ((completedLessonsCount / Math.max(1, totalLessons)) * 45 +
-        (completedLabIds.length / 8) * 35 +
-        (quizCompletedCount / 6) * 20)
+        (totalDoneLabs / 21) * 35 +
+        (quizCompletedCount / 8) * 20)
     )
   );
 
@@ -78,7 +82,7 @@ export const DashboardHome: React.FC = () => {
     },
     {
       title: 'Try Cyber Labs',
-      subtitle: 'Hands-on Practice',
+      subtitle: 'Virtual & CTF Labs',
       icon: FlaskConical,
       style: 'bg-[#ECFDF5] text-[#065F46] border border-[#0E9F6E]/15 hover:border-[#0E9F6E]/40',
       iconBg: 'bg-[#0E9F6E] text-white',
@@ -93,8 +97,8 @@ export const DashboardHome: React.FC = () => {
       onClick: () => navigate('quizzes'),
     },
     {
-      title: 'Browse Tools',
-      subtitle: 'Pentest Toolkit',
+      title: 'Pen Test Tools',
+      subtitle: `${PENTEST_TOOLS.length} Security Tools`,
       icon: Wrench,
       style: 'bg-[#E0F2FE] text-[#075985] border border-[#0284C7]/15 hover:border-[#0284C7]/40',
       iconBg: 'bg-[#0284C7] text-white',
@@ -192,7 +196,7 @@ export const DashboardHome: React.FC = () => {
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-[#34D399]" />
-                {completedLabIds.length} / 12 Labs
+                {totalDoneLabs} / 21 Labs
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-[#34D399]" />
@@ -231,9 +235,9 @@ export const DashboardHome: React.FC = () => {
               <Terminal className="w-6 h-6" />
             </div>
             <div className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tabular-nums">
-              {completedLabIds.length > 0 ? completedLabIds.length : 8}
+              {totalDoneLabs}
             </div>
-            <div className="text-xs font-medium text-[#5A6B89]">Labs</div>
+            <div className="text-xs font-medium text-[#5A6B89]">Labs Done</div>
           </button>
 
           <button

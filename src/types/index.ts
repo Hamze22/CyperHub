@@ -272,8 +272,12 @@ export interface CyberLab {
     | 'Digital Forensics'
     | 'Cloud Security'
     | 'Secure Coding'
-    | 'Capture The Flag';
-  difficulty: ExperienceLevel;
+    | 'Capture The Flag'
+    | 'Android Mobile'
+    | 'Windows Security'
+    | 'WiFi & Wireless'
+    | 'Social Engineering';
+  difficulty: ExperienceLevel | 'Expert';
   duration: string;
   points: number;
   isFeatured?: boolean;
@@ -288,6 +292,84 @@ export interface CyberLab {
   checklist: string[];
   expectedAnswer: string;
   sampleCommand: string;
+}
+
+export type VirtualLabSimulatorType =
+  | 'android'
+  | 'windows'
+  | 'wifi'
+  | 'linux'
+  | 'web'
+  | 'network'
+  | 'forensics'
+  | 'phishing'
+  | 'cloud';
+
+export type SkillRankLevel = 'Beginner' | 'Intermediate' | 'Advanced' | 'Expert';
+
+export interface LabMission {
+  id: string;
+  title: string;
+  instruction: string;
+  hint: string;
+  expectedAnswer: string;
+  acceptedAliases?: string[];
+  placeholder?: string;
+  xp: number;
+  explanation: string;
+  autoCheckHint?: string;
+}
+
+export interface LabAssessmentQuestion {
+  id: string;
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+export interface VirtualLabDefinition {
+  id: string;
+  simulator: VirtualLabSimulatorType;
+  category: string;
+  title: string;
+  subtitle: string;
+  difficulty: SkillRankLevel;
+  duration: string;
+  xpReward: number;
+  badgeId: string;
+  badgeTitle: string;
+  isFeatured?: boolean;
+  published: boolean;
+  heavyDesktopRecommended?: boolean;
+  introduction: string;
+  objectives: string[];
+  sampleFiles?: { name: string; size: string; note: string }[];
+  missions: LabMission[];
+  assessment: LabAssessmentQuestion[];
+  completionSummary: string;
+}
+
+export interface AchievementBadge {
+  id: string;
+  title: string;
+  description: string;
+  category: string;
+  xpRequired?: number;
+  labId?: string;
+}
+
+export interface LabUserProgress {
+  xp: number;
+  streakDays: number;
+  lastActiveDate: string;
+  completedLabIds: string[];
+  completedMissionIds: Record<string, string[]>;
+  passedAssessments: string[];
+  earnedBadgeIds: string[];
+  dailyChallengeCompletedDate: string | null;
+  weeklyCompletedCount: number;
+  simulatorResetCounters: Record<string, number>;
 }
 
 export interface QuizQuestionItem {

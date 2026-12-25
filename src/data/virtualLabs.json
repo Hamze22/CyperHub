@@ -1,0 +1,693 @@
+[
+  {
+    "id": "vlab-android",
+    "simulator": "android",
+    "category": "Android Mobile Hacking",
+    "title": "Android Mobile Security & Spyware Investigation",
+    "subtitle": "Investigate a simulated Android smartphone for rogue APK permissions, sensor abuse, and SMS phishing.",
+    "difficulty": "Beginner",
+    "duration": "35 min",
+    "xpReward": 320,
+    "badgeId": "badge-mobile-guardian",
+    "badgeTitle": "Mobile Guardian",
+    "isFeatured": true,
+    "published": true,
+    "heavyDesktopRecommended": false,
+    "introduction": "You are investigating a virtual Android device belonging to a test engineer who noticed battery drain and unexpected background sensor activity. Inspect installed APKs, analyze Camera and Microphone access timelines, audit permissions, check Files Manager for sideloaded payloads, and harden the phone safely inside this isolated simulation.",
+    "objectives": [
+      "Identify suspicious sideloaded APK packages and inspect their metadata",
+      "Detect unnecessary background Camera and Microphone permission abuse",
+      "Inspect simulated SMS phishing lures targeting mobile banking users",
+      "Apply Android security hardening controls to raise the device security score"
+    ],
+    "sampleFiles": [
+      { "name": "bank_update_v2.apk", "size": "4.8 MB", "note": "Unsigned sideloaded APK in Downloads" },
+      { "name": "sensor_audit.log", "size": "14 KB", "note": "Simulated camera & mic wake events" },
+      { "name": "sms_inbox.json", "size": "3 KB", "note": "Simulated phishing SMS records" }
+    ],
+    "missions": [
+      {
+        "id": "and-m1",
+        "title": "Identify the Spyware Package",
+        "instruction": "Open Installed Apps or App Permissions on the virtual phone and find the package name of the suspicious flashlight app requesting Camera, Microphone, and SMS access.",
+        "hint": "Look at the Apps Manager or Security Dashboard for the app flagged with high risk.",
+        "expectedAnswer": "com.flashlight.pro.spy",
+        "acceptedAliases": ["flashlight pro", "com.flashlight.pro.spy"],
+        "placeholder": "e.g. com.example.app",
+        "xp": 80,
+        "explanation": "Sideloaded utility apps like FlashLight Pro frequently disguise spyware by requesting sensitive permissions (CAMERA, RECORD_AUDIO, READ_SMS) unrelated to their core function."
+      },
+      {
+        "id": "and-m2",
+        "title": "Audit Background Microphone & Camera Access",
+        "instruction": "Open the Microphone / Camera Monitor app on the phone and identify the dangerous permission triggered at 02:14 AM while the screen was off.",
+        "hint": "Check the simulated sensor event log inside the Camera or Microphone app.",
+        "expectedAnswer": "RECORD_AUDIO",
+        "acceptedAliases": ["record_audio", "camera", "microphone"],
+        "placeholder": "e.g. ACCESS_LOCATION",
+        "xp": 80,
+        "explanation": "Background RECORD_AUDIO and CAMERA access while the screen is locked is a major indicator of stalkerware/spyware. Revoking runtime sensor permissions blocks silent capture."
+      },
+      {
+        "id": "and-m3",
+        "title": "Spot the Sideloaded APK & Mobile Phishing Domain",
+        "instruction": "Open Messages (SMS) or Files Manager on the virtual phone and enter the suspicious phishing domain sent in the fake BankSom SMS.",
+        "hint": "Open the Messages app on the virtual Android home screen and inspect the alert link.",
+        "expectedAnswer": "banksom-verify.tk",
+        "acceptedAliases": ["http://banksom-verify.tk/login", "banksom-verify.tk"],
+        "placeholder": "e.g. fake-domain.tk",
+        "xp": 80,
+        "explanation": "Smishing (SMS phishing) relies on urgent account-suspension messages paired with lookalike free TLDs (.tk, .xyz) to trick mobile users into entering banking credentials."
+      },
+      {
+        "id": "and-m4",
+        "title": "Harden the Virtual Android Device",
+        "instruction": "Revoke dangerous permissions on the suspicious app, disable Unknown Sources, and enable Play Protect inside Settings -> Security, then type HARDENED (or click Verify Hardening).",
+        "hint": "Open Settings -> Security & Permissions on the phone until the Security Score reaches 100%.",
+        "expectedAnswer": "HARDENED",
+        "acceptedAliases": ["hardened", "100%"],
+        "placeholder": "Type HARDENED after securing phone",
+        "xp": 80,
+        "autoCheckHint": "Device Security Score reaches 100%",
+        "explanation": "Disabling unknown app installs, enabling Play Protect, setting a screen PIN, and enforcing least-privilege permissions protects Android devices from rogue APKs."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "and-q1",
+        "question": "Which permission combination is most suspicious for a simple flashlight application?",
+        "options": [
+          "CAMERA_FLASHLIGHT only",
+          "RECORD_AUDIO, READ_SMS, and ACCESS_FINE_LOCATION",
+          "WAKE_LOCK only"
+        ],
+        "correctIndex": 1,
+        "explanation": "A flashlight never needs audio recording, SMS reading, or GPS tracking."
+      },
+      {
+        "id": "and-q2",
+        "question": "What is the safest immediate remediation for an untrusted sideloaded APK?",
+        "options": [
+          "Grant all permissions and reboot",
+          "Revoke permissions, uninstall the APK, and disable Install Unknown Apps",
+          "Only lower screen brightness"
+        ],
+        "correctIndex": 1,
+        "explanation": "Removing the untrusted package and blocking sideloading prevents persistence."
+      }
+    ],
+    "completionSummary": "You successfully audited installed APKs, uncovered background Camera/Microphone abuse, detected a mobile smishing domain, and hardened the virtual Android device."
+  },
+  {
+    "id": "vlab-windows",
+    "simulator": "windows",
+    "category": "Windows Hacking & Defense",
+    "title": "Windows Desktop Incident Response & Hardening",
+    "subtitle": "Investigate a simulated Windows workstation across Task Manager, PowerShell, Event Viewer, Firewall, and Defender.",
+    "difficulty": "Intermediate",
+    "duration": "45 min",
+    "xpReward": 400,
+    "badgeId": "badge-windows-defender",
+    "badgeTitle": "Windows Triage Analyst",
+    "isFeatured": true,
+    "published": true,
+    "heavyDesktopRecommended": true,
+    "introduction": "An alert fired on a simulated Windows 11 endpoint. Use the Start Menu, Task Manager, Event Viewer, PowerShell/CMD, Windows Firewall, Startup Manager, and Defender Security Center inside the safe desktop simulator to isolate a suspicious unsigned process and close an insecure firewall opening.",
+    "objectives": [
+      "Identify unsigned processes making suspicious outbound network connections",
+      "Inspect Windows Security Event Logs (Event ID 4625 & 7045) for brute-force & persistence",
+      "Run PowerShell security inspection commands safely in a browser sandbox",
+      "Harden Windows Firewall rules, User Accounts, and Startup entries"
+    ],
+    "sampleFiles": [
+      { "name": "C:\\Users\\Public\\svchost_helper.vbs", "size": "2.1 KB", "note": "Suspicious startup script metadata" },
+      { "name": "Security.evtx (Sim)", "size": "48 KB", "note": "Simulated Windows Event Log records" }
+    ],
+    "missions": [
+      {
+        "id": "win-m1",
+        "title": "Spot the Suspicious Process in Task Manager",
+        "instruction": "Open Task Manager or run `Get-Process` in PowerShell to find the name of the unsigned process communicating on port 4444.",
+        "hint": "Look for a process with 'Unsigned' publisher status and high outbound network activity.",
+        "expectedAnswer": "updater_svc.exe",
+        "acceptedAliases": ["updater_svc.exe", "4412"],
+        "placeholder": "e.g. process.exe",
+        "xp": 100,
+        "explanation": "Attackers often mimic legitimate names like updater_svc.exe without a valid Authenticode signature. Always verify file path and digital signature."
+      },
+      {
+        "id": "win-m2",
+        "title": "Analyze Windows Event Viewer Brute-Force Logs",
+        "instruction": "Open Event Viewer (or run `Get-WinEvent -LogName Security` in PowerShell) and find the Event ID indicating repeated failed logon attempts.",
+        "hint": "Check Event Viewer -> Security Logs for the brute-force source 192.168.50.88.",
+        "expectedAnswer": "4625",
+        "acceptedAliases": ["4625", "event id 4625"],
+        "placeholder": "e.g. 4624",
+        "xp": 100,
+        "explanation": "Windows Event ID 4625 logs failed account logon attempts, making it essential for spotting RDP/SMB password spraying and brute-force attacks."
+      },
+      {
+        "id": "win-m3",
+        "title": "Detect Suspicious Startup Persistence",
+        "instruction": "Open Startup / Registry Audit or run `reg query` in CMD/PowerShell to find the filename of the malicious VBS startup script in C:\\Users\\Public\\.",
+        "hint": "Check the Startup tab inside Task Manager or Settings.",
+        "expectedAnswer": "svchost_helper.vbs",
+        "acceptedAliases": ["svchost_helper.vbs", "c:\\users\\public\\svchost_helper.vbs"],
+        "placeholder": "e.g. script.vbs",
+        "xp": 100,
+        "explanation": "Run keys under HKCU/HKLM and scripts placed in C:\\Users\\Public are classic Windows persistence locations."
+      },
+      {
+        "id": "win-m4",
+        "title": "Harden Firewall & Terminate Malicious Process",
+        "instruction": "Terminate `updater_svc.exe` in Task Manager, disable the insecure port 4444 rule in Windows Firewall, and disable the startup entry, then submit `SECURED`.",
+        "hint": "Complete the 3 remediation actions in Task Manager, Startup, and Windows Firewall until Security Center shows Protected.",
+        "expectedAnswer": "SECURED",
+        "acceptedAliases": ["secured", "protected"],
+        "placeholder": "Type SECURED once remediated",
+        "xp": 100,
+        "autoCheckHint": "Process terminated, firewall rule blocked, startup disabled",
+        "explanation": "Incident response requires containment (terminating the process), eradication (removing startup persistence), and hardening (closing unauthorized firewall ports)."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "win-q1",
+        "question": "Which PowerShell cmdlet inspects active TCP sockets and owning process IDs?",
+        "options": ["Get-Date", "Get-NetTCPConnection", "Clear-Host"],
+        "correctIndex": 1,
+        "explanation": "Get-NetTCPConnection displays local/remote addresses, ports, connection states, and OwningProcess PIDs."
+      },
+      {
+        "id": "win-q2",
+        "question": "Why should standard employees NOT log in with Domain Admin or local Administrator accounts for daily browsing?",
+        "options": [
+          "To obey the Principle of Least Privilege and limit malware blast radius",
+          "Because standard accounts have faster WiFi",
+          "Because Task Manager stops working"
+        ],
+        "correctIndex": 0,
+        "explanation": "Least privilege prevents malicious payloads executed by a user from immediately modifying system-wide services."
+      }
+    ],
+    "completionSummary": "You analyzed Windows Task Manager, PowerShell, Event Viewer, Startup persistence, and Windows Firewall to contain and remediate a simulated endpoint intrusion."
+  },
+  {
+    "id": "vlab-wifi",
+    "simulator": "wifi",
+    "category": "WiFi & Wireless Security",
+    "title": "WiFi Discovery, Rogue AP & Router Hardening Lab",
+    "subtitle": "Discover fictional wireless networks, spot Evil Twin rogue APs, inspect simulated packets, and harden a virtual router.",
+    "difficulty": "Beginner",
+    "duration": "35 min",
+    "xpReward": 320,
+    "badgeId": "badge-wireless-auditor",
+    "badgeTitle": "Wireless Security Auditor",
+    "isFeatured": true,
+    "published": true,
+    "heavyDesktopRecommended": false,
+    "introduction": "Explore a completely fictional wireless airspace inside your browser. Scan virtual SSIDs, identify weak WEP/TKIP and Open networks, spot a Rogue 'Evil Twin' Access Point, inspect simulated 802.11 handshake frames, test passphrase strength, and lock down the Virtual Router Admin console using WPA3-SAE.",
+    "objectives": [
+      "Identify insecure wireless encryption protocols (Open, WEP, WPA2-TKIP)",
+      "Spot a Rogue Evil Twin Access Point impersonating a guest SSID",
+      "Compare WPA2-PSK vs WPA3-SAE protection against offline dictionary attacks",
+      "Configure secure Virtual Router administration and client isolation settings"
+    ],
+    "sampleFiles": [
+      { "name": "virtual_airspace.json", "size": "6 KB", "note": "Fictional SSIDs, BSSIDs, and RSSI signal profiles" },
+      { "name": "sim_eapol_capture.pcapng", "size": "12 KB", "note": "Simulated 802.11 Beacon & EAPOL metadata" }
+    ],
+    "missions": [
+      {
+        "id": "wifi-m1",
+        "title": "Spot the Legacy Weak Encryption SSID",
+        "instruction": "Scan the virtual WiFi networks and enter the SSID still using broken WEP encryption.",
+        "hint": "Click 'Scan Virtual Airwaves' and inspect the Encryption column.",
+        "expectedAnswer": "HomeNet_2019",
+        "acceptedAliases": ["homenet_2019"],
+        "placeholder": "Enter SSID name",
+        "xp": 80,
+        "explanation": "WEP uses weak 24-bit IVs in RC4 and can be broken in minutes. It must always be replaced by WPA2-AES or WPA3-SAE."
+      },
+      {
+        "id": "wifi-m2",
+        "title": "Detect the Rogue Evil Twin BSSID",
+        "instruction": "Compare the two networks broadcasting `CyberCafe_Guest` in the scanner and packet view, and enter the BSSID of the unauthorized Rogue Access Point.",
+        "hint": "Look for the duplicate SSID broadcasting from an unfamiliar vendor OUI on Channel 11.",
+        "expectedAnswer": "DE:AD:BE:EF:13:37",
+        "acceptedAliases": ["de:ad:be:ef:13:37"],
+        "placeholder": "XX:XX:XX:XX:XX:XX",
+        "xp": 80,
+        "explanation": "Evil Twin attacks mimic legitimate SSIDs with stronger signal strength to intercept unencrypted user traffic."
+      },
+      {
+        "id": "wifi-m3",
+        "title": "Identify the Modern Wireless Standard",
+        "instruction": "Check the WPA2 vs WPA3 comparison panel and submit the protocol that uses Simultaneous Authentication of Equals (SAE) to prevent offline dictionary attacks.",
+        "hint": "Look at the recommended encryption standard in the Router Security panel.",
+        "expectedAnswer": "WPA3-SAE",
+        "acceptedAliases": ["wpa3", "wpa3-sae", "sae"],
+        "placeholder": "e.g. WEP",
+        "xp": 80,
+        "explanation": "WPA3-SAE replaces WPA2's 4-way PSK exchange with Dragonfly (SAE), providing forward secrecy and blocking offline brute-force captures."
+      },
+      {
+        "id": "wifi-m4",
+        "title": "Harden the Virtual Router",
+        "instruction": "In Router Admin, switch security to WPA3-SAE, disable WPS, replace the default password with a strong passphrase, and enable Client Isolation, then submit `ROUTER_SECURE`.",
+        "hint": "Adjust all controls in the Virtual Router Admin tab until Security Rating hits 100%.",
+        "expectedAnswer": "ROUTER_SECURE",
+        "acceptedAliases": ["router_secure"],
+        "placeholder": "Type ROUTER_SECURE",
+        "xp": 80,
+        "autoCheckHint": "Virtual Router Security Rating reaches 100%",
+        "explanation": "Disabling WPS eliminates PIN brute-forcing, while WPA3-SAE and strong admin passwords protect wireless infrastructure."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "wifi-q1",
+        "question": "Why should WPS (Wi-Fi Protected Setup) be disabled on routers?",
+        "options": [
+          "The 8-digit WPS PIN can be brute-forced rapidly due to split-half validation",
+          "It disables 5 GHz antennas",
+          "It blocks WPA3 devices permanently"
+        ],
+        "correctIndex": 0,
+        "explanation": "WPS validates the two halves of the PIN separately, reducing brute-force combinations from 10^8 to ~11,000."
+      }
+    ],
+    "completionSummary": "You discovered fictional wireless networks, identified a Rogue Evil Twin AP, compared WPA2 and WPA3-SAE, and hardened a virtual router."
+  },
+  {
+    "id": "vlab-linux",
+    "simulator": "linux",
+    "category": "Kali Linux & Terminal",
+    "title": "Kali Linux Filesystem, Networking & Bash Scripting",
+    "subtitle": "Master an interactive Kali shell with virtual filesystem navigation, permissions, network diagnostics, and Bash scripting.",
+    "difficulty": "Beginner",
+    "duration": "35 min",
+    "xpReward": 300,
+    "badgeId": "badge-kali-operator",
+    "badgeTitle": "Kali Shell Operator",
+    "isFeatured": true,
+    "published": true,
+    "heavyDesktopRecommended": false,
+    "introduction": "Step into a safe browser-simulated Kali Linux workstation. Practice navigating directories (`ls`, `cd`, `pwd`, `mkdir`), inspecting permissions and hidden files, checking virtual network interfaces (`ip addr`, `ping`, `nmap --help`), and running a safe Bash audit script without touching your real operating system.",
+    "objectives": [
+      "Navigate a simulated Linux directory tree using cd, ls, pwd, and mkdir",
+      "Inspect file permissions and read hidden configuration notes",
+      "Run simulated network diagnostics with ip addr, ping, and nmap --help",
+      "Execute and understand a defensive Bash enumeration script"
+    ],
+    "sampleFiles": [
+      { "name": "/home/kali/notes.txt", "size": "412 B", "note": "Lab onboarding instructions" },
+      { "name": "/home/kali/.secret_env", "size": "128 B", "note": "Hidden config file with lab token" },
+      { "name": "/home/kali/scripts/recon.sh", "size": "640 B", "note": "Sample Bash audit script" }
+    ],
+    "missions": [
+      {
+        "id": "lin-m1",
+        "title": "Inspect Hidden Files in Home Directory",
+        "instruction": "Run `ls -la` inside the Kali terminal, then read the hidden `.secret_env` file using `cat .secret_env` to extract the environment token.",
+        "hint": "Type `ls -la` first to reveal dotfiles starting with `.`, then run `cat .secret_env`.",
+        "expectedAnswer": "CyberHub{k4l1_d0tf1l3_f0und}",
+        "placeholder": "CyberHub{...}",
+        "xp": 100,
+        "explanation": "Configuration leaks often live in hidden dotfiles (.env, .secret_env, .bash_history) that standard `ls` hides unless `-a` is passed."
+      },
+      {
+        "id": "lin-m2",
+        "title": "Inspect Simulated Network Interface IP",
+        "instruction": "Run `ip addr` in the Kali terminal and enter the IPv4 address assigned to interface `eth0` (without the `/24` mask).",
+        "hint": "Type `ip addr` and look under `2: eth0:` for `inet`.",
+        "expectedAnswer": "10.10.10.42",
+        "acceptedAliases": ["10.10.10.42/24"],
+        "placeholder": "e.g. 10.10.x.x",
+        "xp": 100,
+        "explanation": "Verifying interface IP addresses and subnet masks with `ip addr` is always step one before scanning an authorized target subnet."
+      },
+      {
+        "id": "lin-m3",
+        "title": "Create Workspace Directory & Run Bash Script",
+        "instruction": "Run `mkdir audit_lab` and execute `bash scripts/recon.sh` inside the simulated shell to retrieve the script completion token.",
+        "hint": "Type `bash scripts/recon.sh` (or click Run Recon Script in the Bash panel).",
+        "expectedAnswer": "CyberHub{b4sh_sc0p3_v3r1f13d}",
+        "placeholder": "CyberHub{...}",
+        "xp": 100,
+        "explanation": "Combining Linux CLI commands in repeatable Bash scripts ensures consistent, auditable security checks."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "lin-q1",
+        "question": "Which command shows all files including hidden dotfiles plus ownership and permissions?",
+        "options": ["ls", "ls -la", "pwd"],
+        "correctIndex": 1,
+        "explanation": "-a reveals hidden dotfiles and -l prints permissions, owner, group, and size."
+      }
+    ],
+    "completionSummary": "You navigated the simulated Kali Linux filesystem, inspected hidden dotfiles, verified network interfaces, and ran a safe Bash script."
+  },
+  {
+    "id": "vlab-web",
+    "simulator": "web",
+    "category": "Web Application Hacking",
+    "title": "OWASP Web App Lab: SQLi, XSS & Broken Access Control",
+    "subtitle": "Test isolated vulnerable web forms, inspect live HTTP requests/responses, and toggle secure coding fixes.",
+    "difficulty": "Intermediate",
+    "duration": "50 min",
+    "xpReward": 420,
+    "badgeId": "badge-owasp-breaker",
+    "badgeTitle": "OWASP Defender",
+    "isFeatured": true,
+    "published": true,
+    "heavyDesktopRecommended": true,
+    "introduction": "Interact directly with an isolated, intentionally vulnerable educational web portal ('ShopSec Portal'). Watch raw SQL queries execute in real time during a SQL Injection login test, inspect a safely sandboxed Reflected XSS search sink, exploit an IDOR invoice API endpoint in the HTTP Request/Response viewer, and then enable the secure code patches to verify remediation.",
+    "objectives": [
+      "Understand how unparameterized SQL concatenation enables authentication bypass",
+      "Observe Reflected XSS in unescaped search output and block it with encoding/CSP",
+      "Test Broken Object Level Authorization (IDOR) in the API Inspector",
+      "Verify parameterized queries and server-side ownership checks"
+    ],
+    "missions": [
+      {
+        "id": "web-m1",
+        "title": "Demonstrate SQL Injection Auth Bypass",
+        "instruction": "In the Login Simulation tab, enter `' OR '1'='1` in the Email field (with secure mode OFF) to observe the broken SQL query and reveal the Admin Flag.",
+        "hint": "Click the sample SQLi payload button or type `' OR '1'='1` into the Email input.",
+        "expectedAnswer": "CyberHub{sql1_auth_byp4ss_d3m0}",
+        "placeholder": "CyberHub{...}",
+        "xp": 140,
+        "explanation": "String-concatenated SQL treats user quotes as query syntax. Switching to Prepared Statements separates code from data."
+      },
+      {
+        "id": "web-m2",
+        "title": "Test Reflected XSS in Search Sandbox",
+        "instruction": "Switch to the Search Form tab and submit `<script>alert('XSS')</script>` to observe the unsanitized reflection and capture the XSS token.",
+        "hint": "Submit `<script>alert('XSS')</script>` in the Vulnerable Search form, then toggle Output Encoding ON to see it neutralized.",
+        "expectedAnswer": "CyberHub{xss_s1nk_d3t3ct3d}",
+        "placeholder": "CyberHub{...}",
+        "xp": 140,
+        "explanation": "Contextual HTML escaping and Content-Security-Policy prevent browsers from executing untrusted script tags."
+      },
+      {
+        "id": "web-m3",
+        "title": "Audit Broken Access Control (IDOR) API",
+        "instruction": "Open the API / HTTP Inspector tab, change `orderId` from `1001` to `1002` (belonging to another user), and copy the leaked flag from the JSON response.",
+        "hint": "Send GET `/api/orders/1002` in the API Tester while Access Control Fix is OFF.",
+        "expectedAnswer": "CyberHub{1d0r_b0l4_4ud1t3d}",
+        "placeholder": "CyberHub{...}",
+        "xp": 140,
+        "explanation": "Always verify `order.ownerId === req.user.id` on the server before returning any object record."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "web-q1",
+        "question": "What is the primary defense against SQL Injection?",
+        "options": [
+          "Hiding the login page URL",
+          "Parameterized Queries (Prepared Statements)",
+          "Using shorter passwords"
+        ],
+        "correctIndex": 1,
+        "explanation": "Prepared statements bind parameters strictly as literal values, never executable SQL."
+      }
+    ],
+    "completionSummary": "You safely demonstrated SQLi, Reflected XSS, and IDOR inside an isolated training app and verified secure coding defenses."
+  },
+  {
+    "id": "vlab-network",
+    "simulator": "network",
+    "category": "Network Security",
+    "title": "Network Topology, Firewall Rules & Packet Analysis",
+    "subtitle": "Inspect a virtual enterprise network diagram, trace DNS/TCP packets, and block exposed database ports.",
+    "difficulty": "Intermediate",
+    "duration": "40 min",
+    "xpReward": 360,
+    "badgeId": "badge-packet-hunter",
+    "badgeTitle": "Packet & Firewall Engineer",
+    "published": true,
+    "heavyDesktopRecommended": true,
+    "introduction": "Manage a fictional multi-segment corporate network topology (Internet -> Edge Firewall -> DMZ & Internal LAN). Inspect simulated TCP/DNS packets, diagnose a suspicious DNS lookup to an external command server, and harden the Edge Firewall rules to protect the internal PostgreSQL database.",
+    "objectives": [
+      "Trace simulated TCP 3-way handshake and DNS packets across network nodes",
+      "Identify an exposed internal database port (5432) reachable from the Internet",
+      "Detect a suspicious C2 DNS query in the packet analyzer",
+      "Apply deny rules in the virtual Edge Firewall to secure internal subnets"
+    ],
+    "missions": [
+      {
+        "id": "net-m1",
+        "title": "Identify the Exposed Internal Database Port",
+        "instruction": "Inspect the Edge Firewall rules or click the DB-Server node on the topology map to find which sensitive TCP port is mistakenly set to ALLOW from `0.0.0.0/0`.",
+        "hint": "Check the Edge Firewall table for any rule allowing external traffic (`0.0.0.0/0`) into the Internal LAN.",
+        "expectedAnswer": "5432",
+        "acceptedAliases": ["5432", "tcp/5432", "postgresql"],
+        "placeholder": "e.g. 8080",
+        "xp": 120,
+        "explanation": "Internal databases (PostgreSQL 5432 / MySQL 3306) must never be exposed directly to `0.0.0.0/0`."
+      },
+      {
+        "id": "net-m2",
+        "title": "Spot the Suspicious DNS Query in Packet Log",
+        "instruction": "Filter the simulated Packet Analyzer for `DNS` traffic and enter the malicious beacon domain queried by Workstation-A.",
+        "hint": "Click 'DNS' filter in the Packet Inspector table.",
+        "expectedAnswer": "c2-beacon.bad-net.test",
+        "placeholder": "e.g. domain.test",
+        "xp": 120,
+        "explanation": "DNS monitoring detects anomalous beaconing to unregistered or newly observed external domains."
+      },
+      {
+        "id": "net-m3",
+        "title": "Block Exposed Port & Malicious Beacon",
+        "instruction": "Switch Firewall rule `0.0.0.0/0 -> 5432` to DENY and block outbound traffic to `c2-beacon.bad-net.test`, then submit `NET_SECURED`.",
+        "hint": "Toggle both unsafe rules in the Firewall Configurator panel until Topology Status shows Hardened.",
+        "expectedAnswer": "NET_SECURED",
+        "acceptedAliases": ["net_secured"],
+        "placeholder": "Type NET_SECURED",
+        "xp": 120,
+        "autoCheckHint": "Database ingress and C2 beacon blocked",
+        "explanation": "Zero-trust firewall segmentation ensures internal data tiers only accept connections from authorized application servers."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "net-q1",
+        "question": "In a TCP 3-way handshake, what is the exact sequence of control flags?",
+        "options": ["ACK -> SYN -> FIN", "SYN -> SYN-ACK -> ACK", "RST -> SYN -> ACK"],
+        "correctIndex": 1,
+        "explanation": "Client sends SYN, server replies SYN-ACK, and client confirms with ACK."
+      }
+    ],
+    "completionSummary": "You mapped a virtual network topology, analyzed simulated DNS/TCP packets, and secured exposed firewall ingress rules."
+  },
+  {
+    "id": "vlab-forensics",
+    "simulator": "forensics",
+    "category": "Digital Forensics",
+    "title": "Digital Forensics: Disk, Metadata & Timeline Triage",
+    "subtitle": "Investigate sample forensic disk artifacts, PE metadata, browser history records, and build an incident timeline.",
+    "difficulty": "Intermediate",
+    "duration": "45 min",
+    "xpReward": 380,
+    "badgeId": "badge-forensic-investigator",
+    "badgeTitle": "Forensic Investigator",
+    "published": true,
+    "heavyDesktopRecommended": true,
+    "introduction": "Step into a CyberHub Digital Forensics Lab workstation. Examine a simulated compromised employee disk image, inspect suspicious double-extension files, analyze sample browser download history, verify SHA-256 hashes and metadata, and reconstruct the exact attack timeline.",
+    "objectives": [
+      "Identify masqueraded executables using file metadata and double extensions",
+      "Trace initial infection origin using sample browser history records",
+      "Correlate timestamps across disk artifacts and outbound network beacons",
+      "Produce a structured incident triage summary"
+    ],
+    "missions": [
+      {
+        "id": "for-m1",
+        "title": "Locate the Masqueraded Executable",
+        "instruction": "Browse `/mnt/disk01/Users/jdoe/Downloads/` in the Disk Explorer and identify the suspicious file masquerading as a PDF document.",
+        "hint": "Look for a file with a double extension (`.pdf.exe`) and high Shannon entropy.",
+        "expectedAnswer": "invoice_2026.pdf.exe",
+        "placeholder": "filename.ext",
+        "xp": 120,
+        "explanation": "Double extensions like `.pdf.exe` trick users when Windows hides known file extensions."
+      },
+      {
+        "id": "for-m2",
+        "title": "Trace Browser Download Origin",
+        "instruction": "Open the Browser History tab and find the malicious domain that served `patch_dropper.zip` at 09:14 UTC.",
+        "hint": "Inspect the chronological Browser History records.",
+        "expectedAnswer": "cdn-update-secure.biz",
+        "acceptedAliases": ["http://cdn-update-secure.biz/patch_dropper.zip", "cdn-update-secure.biz"],
+        "placeholder": "e.g. malicious-site.biz",
+        "xp": 130,
+        "explanation": "Correlating browser history timestamps with filesystem creation times establishes patient-zero infection."
+      },
+      {
+        "id": "for-m3",
+        "title": "Verify Evidence Artifact Hash Prefix",
+        "instruction": "Inspect the Metadata Analyzer on `invoice_2026.pdf.exe` and submit the first 8 characters of its SHA-256 hash.",
+        "hint": "Click `invoice_2026.pdf.exe` in Disk Explorer to view its Metadata & Hash panel.",
+        "expectedAnswer": "9f86d081",
+        "placeholder": "8 hex chars",
+        "xp": 130,
+        "explanation": "Cryptographic SHA-256 hashes prove evidence integrity and allow threat-intel lookups across endpoints."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "for-q1",
+        "question": "Why is preserving cryptographic hashes (SHA-256) critical in digital forensics?",
+        "options": [
+          "To prove evidence has not been altered during investigation",
+          "To compress disk images automatically",
+          "To decrypt TLS traffic"
+        ],
+        "correctIndex": 0,
+        "explanation": "Hashing establishes chain-of-custody integrity so any modification changes the hash immediately."
+      }
+    ],
+    "completionSummary": "You inspected simulated disk files, file metadata hashes, and browser history timelines to reconstruct an incident."
+  },
+  {
+    "id": "vlab-phishing",
+    "simulator": "phishing",
+    "category": "Social Engineering & Phishing",
+    "title": "Phishing Detection, Header Audit & Smishing Defense",
+    "subtitle": "Audit simulated emails, inspect spoofed SPF/DKIM headers, spot fake login URLs, and classify SMS lures.",
+    "difficulty": "Beginner",
+    "duration": "30 min",
+    "xpReward": 280,
+    "badgeId": "badge-phish-spotter",
+    "badgeTitle": "Phish Hunter",
+    "published": true,
+    "heavyDesktopRecommended": false,
+    "introduction": "Practice spotting social engineering attacks safely without real emails or credential collection. Inspect simulated corporate inbox messages, check SPF/DKIM/DMARC authentication headers, hover-inspect deceptive links, spot fake SSO login pages, and score 100% on phishing classification.",
+    "objectives": [
+      "Audit email headers (Return-Path, SPF, DKIM) for domain spoofing",
+      "Detect typosquatted lookalike login domains and urgent pretexting",
+      "Classify legitimate notifications vs Phishing / Smishing attempts",
+      "Build an accurate phishing awareness score"
+    ],
+    "missions": [
+      {
+        "id": "phi-m1",
+        "title": "Identify the Spoofed Sender Domain",
+        "instruction": "Inspect Email #1 ('Urgent Account Suspension') in the simulated inbox and enter the lookalike domain in the `From / Reply-To` header.",
+        "hint": "Look closely for digit `1` replacing letter `l` in the sender domain.",
+        "expectedAnswer": "paypa1-security.com",
+        "placeholder": "e.g. fake-domain.com",
+        "xp": 90,
+        "explanation": "Typosquatting swaps visually similar characters (`1` for `l`, `rn` for `m`) to deceive hurried readers."
+      },
+      {
+        "id": "phi-m2",
+        "title": "Spot the Fake SSO Login URL",
+        "instruction": "Open the Fake Login Page Spotter tab and enter the suspicious top-level domain (`.tk`, `.com`, `.org`) used by the credential-harvesting page.",
+        "hint": "Check the simulated browser address bar in the Fake Login Inspector.",
+        "expectedAnswer": ".tk",
+        "acceptedAliases": ["tk", ".tk", "cyberhub-sso-verify.tk"],
+        "placeholder": "e.g. .xyz",
+        "xp": 90,
+        "explanation": "Always verify the exact root domain before entering credentials, even if the page shows a HTTPS padlock."
+      },
+      {
+        "id": "phi-m3",
+        "title": "Achieve 100% Inbox & SMS Classification Score",
+        "instruction": "Classify all 4 simulated email/SMS scenarios accurately inside the Inbox Simulator, then enter `PHISH_CLEARED`.",
+        "hint": "Mark each message as Phishing or Legitimate in the simulator until Detection Score reaches 4/4 (100%).",
+        "expectedAnswer": "PHISH_CLEARED",
+        "acceptedAliases": ["phish_cleared", "100%"],
+        "placeholder": "Type PHISH_CLEARED",
+        "xp": 100,
+        "autoCheckHint": "All 4 simulated messages classified accurately",
+        "explanation": "Combining technical header checks (SPF/DKIM) with skepticism toward artificial urgency defeats social engineering."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "phi-q1",
+        "question": "If a phishing site displays an HTTPS padlock icon, does that mean the website is trustworthy?",
+        "options": [
+          "Yes, HTTPS guarantees the brand is authentic",
+          "No, attackers easily obtain free TLS certificates for lookalike phishing domains",
+          "Only on mobile browsers"
+        ],
+        "correctIndex": 1,
+        "explanation": "HTTPS encrypts transport but never proves who owns a lookalike domain."
+      }
+    ],
+    "completionSummary": "You audited email headers, exposed lookalike login URLs, and classified phishing and smishing lures with 100% accuracy."
+  },
+  {
+    "id": "vlab-cloud",
+    "simulator": "cloud",
+    "category": "Cloud Security",
+    "title": "Cloud IAM Least Privilege & Storage Bucket Hardening",
+    "subtitle": "Audit simulated cloud IAM policies, fix public storage buckets, and close open cloud security groups.",
+    "difficulty": "Advanced",
+    "duration": "45 min",
+    "xpReward": 420,
+    "badgeId": "badge-cloud-architect",
+    "badgeTitle": "Cloud Security Guardian",
+    "published": true,
+    "heavyDesktopRecommended": true,
+    "introduction": "Step into CyberCloud Console to audit a simulated cloud environment. Detect an over-privileged IAM role using wildcard `*` permissions, remediate a publicly readable production backup bucket lacking encryption, and close an open `0.0.0.0/0` administrative Security Group.",
+    "objectives": [
+      "Identify IAM policies violating Principle of Least Privilege (`Action: *`)",
+      "Block public anonymous read access and enable encryption on Storage Buckets",
+      "Restrict open 0.0.0.0/0 SSH/RDP cloud Security Groups",
+      "Verify zero remaining Critical Cloud Misconfigurations"
+    ],
+    "missions": [
+      {
+        "id": "cld-m1",
+        "title": "Spot the Over-Privileged IAM Role",
+        "instruction": "Open the IAM Permissions tab and enter the name of the role containing Action: * and Resource: *.",
+        "hint": "Inspect the JSON policy document of each IAM role listed in the IAM Auditor.",
+        "expectedAnswer": "dev-intern-role",
+        "placeholder": "role-name",
+        "xp": 140,
+        "explanation": "Granting `Action: *` on `Resource: *` turns a single compromised intern key into full cloud account takeover."
+      },
+      {
+        "id": "cld-m2",
+        "title": "Locate the Publicly Exposed Production Bucket",
+        "instruction": "Switch to Storage Buckets and enter the name of the bucket set to `Public Read` and `Unencrypted`.",
+        "hint": "Check the Access & Encryption status columns in Storage Buckets.",
+        "expectedAnswer": "customer-backups-prod",
+        "placeholder": "bucket-name",
+        "xp": 140,
+        "explanation": "Publicly readable backup buckets are one of the leading causes of cloud data breaches."
+      },
+      {
+        "id": "cld-m3",
+        "title": "Remediate All Cloud Misconfigurations",
+        "instruction": "Apply Least Privilege to `dev-intern-role`, lock down `customer-backups-prod` (Block Public + Encrypt), and close the open SSH rule in Security Groups, then submit `CLOUD_HARDENED`.",
+        "hint": "Click Fix / Harden on all flagged items until the Cloud Security Scanner reports 0 Critical issues.",
+        "expectedAnswer": "CLOUD_HARDENED",
+        "acceptedAliases": ["cloud_hardened"],
+        "placeholder": "Type CLOUD_HARDENED",
+        "xp": 140,
+        "autoCheckHint": "Zero critical misconfigurations remaining",
+        "explanation": "Continuous Cloud Security Posture Management (CSPM) catches public storage, wildcard IAM, and wide-open ingress rules before attackers do."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "cld-q1",
+        "question": "Why should cloud storage buckets enforce 'Block Public Access' and encryption at rest by default?",
+        "options": [
+          "To prevent accidental exposure of sensitive customer backups or logs",
+          "To double monthly storage fees",
+          "To disable IAM authentication"
+        ],
+        "correctIndex": 0,
+        "explanation": "Default public-access blocks prevent human misconfigurations from leaking sensitive files."
+      }
+    ],
+    "completionSummary": "You audited IAM JSON policies, secured public cloud storage buckets, and closed open cloud security groups."
+  }
+]

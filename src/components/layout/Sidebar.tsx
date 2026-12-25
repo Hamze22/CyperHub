@@ -1,4 +1,5 @@
 import React from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   Home,
   Users,
@@ -159,16 +160,33 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
         {renderContent()}
       </aside>
 
-      {/* Tablet / Mobile slide-over drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div
-            className="fixed inset-0 bg-[#0F172A]/50 backdrop-blur-sm"
-            onClick={onCloseMobile}
-          />
-          <div className="relative z-10 h-full shadow-2xl">{renderContent()}</div>
-        </div>
-      )}
+      {/* Tablet / Mobile slide-over drawer from left */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            key="mobile-sidebar-drawer"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 lg:hidden"
+          >
+            <div
+              className="fixed inset-0 bg-[#0F172A]/50 backdrop-blur-sm"
+              onClick={onCloseMobile}
+            />
+            <motion.aside
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ type: 'spring', stiffness: 360, damping: 34 }}
+              className="fixed inset-y-0 left-0 z-10 w-64 shadow-2xl"
+            >
+              {renderContent()}
+            </motion.aside>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

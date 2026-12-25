@@ -4,6 +4,7 @@
  */
 import React, { useState } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
+import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { LogoSplash } from './components/ui/LogoSplash';
 import { Sidebar } from './components/layout/Sidebar';
 import { TopBar } from './components/layout/TopBar';
@@ -131,9 +132,11 @@ const CyberHubShell: React.FC = () => {
 
 export default function App() {
   return (
-    <AppProvider>
-      <LogoSplash />
-      <CyberHubShell />
-    </AppProvider>
+    <ErrorBoundary fallbackTitle="CyberHub waxay la kulantay cilad farsamo">
+      <AppProvider>
+        <LogoSplash />
+        <CyberHubShell />
+      </AppProvider>
+    </ErrorBoundary>
   );
 }

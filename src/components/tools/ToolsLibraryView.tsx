@@ -803,15 +803,49 @@ export const ToolsLibraryView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">Maktabadda Qalabka Amniga (Pentest Tools)</h1>
-          <p className="text-xs text-[#5A6B89] mt-1">
-            {tools.length} qalab oo amniga cyber-ka ah (Wi-Fi, MITM, Mobile Hacking, Web & OSINT) — mid kasta waxaad gudaha ka helaysaa laba terminal: mid muuqaal ahaan ku tusaya sida loo soo dejiyo iyo mid layli ah oo aad adigu ku rakibayso.
+      <section className="rounded-3xl cyber-hero-blue p-5 sm:p-7 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="space-y-2 max-w-2xl">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#7DD3FC]">
+            <span>Section Gooni ah</span>
+            <span aria-hidden="true">·</span>
+            <span>Pen Test Tools ({tools.length})</span>
+            <span aria-hidden="true">·</span>
+            <span>{TOOL_CATEGORIES.length - 1} Qaybood</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+            Maktabadda Qalabka Amniga (Pen Test Tools)
+          </h1>
+          <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
+            Dhammaan {tools.length} qalab ee penetration testing-ka (Network, Wi-Fi, MITM, Mobile, Web, OSINT, Cloud &amp; Forensics) sidii ay ahaayeen — mid kasta wuxuu leeyahay laba terminal: mid muuqaal ah iyo mid layli ah oo aad adigu ku rakibayso.
           </p>
         </div>
 
-        <div className="relative w-full md:w-72">
+        <div className="flex flex-col sm:flex-row gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => openTerminalWithEnv('kali')}
+            className="px-4 py-2.5 rounded-xl bg-white text-[#0B5FFF] hover:bg-[#EFF4FD] text-xs font-bold inline-flex items-center justify-center gap-1.5 min-h-[42px]"
+          >
+            <Terminal className="w-4 h-4" />
+            Fur Kali Sandbox
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('labs')}
+            className="px-4 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white hover:bg-white/20 text-xs font-bold inline-flex items-center justify-center gap-1.5 min-h-[42px]"
+          >
+            <Wrench className="w-4 h-4 text-[#38BDF8]" />
+            Eeg Cyber Labs
+          </button>
+        </div>
+      </section>
+
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="text-xs font-semibold text-[#5A6B89] tabular-nums">
+          Waxaa muuqda <strong className="text-[#0F172A]">{filteredTools.length}</strong> ka mid ah {tools.length} qalab
+        </div>
+
+        <div className="relative w-full md:w-80">
           <Search className="w-4 h-4 text-[#5A6B89] absolute left-3.5 top-3" />
           <input
             type="text"

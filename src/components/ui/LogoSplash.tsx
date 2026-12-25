@@ -15,6 +15,7 @@ interface LogoSplashProps {
 export const LogoSplash: React.FC<LogoSplashProps> = ({ onComplete }) => {
   const [visible, setVisible] = useState(true);
   const [filled, setFilled] = useState(false);
+  const [unmounted, setUnmounted] = useState(false);
 
   useEffect(() => {
     const fillTimer = setTimeout(() => setFilled(true), 1200);
@@ -22,20 +23,29 @@ export const LogoSplash: React.FC<LogoSplashProps> = ({ onComplete }) => {
       setVisible(false);
       onComplete?.();
     }, 2500);
+    const hardUnmountTimer = setTimeout(() => {
+      setVisible(false);
+      setUnmounted(true);
+      onComplete?.();
+    }, 3000);
 
     return () => {
       clearTimeout(fillTimer);
       clearTimeout(exitTimer);
+      clearTimeout(hardUnmountTimer);
     };
   }, [onComplete]);
 
   const handleSkip = () => {
     setVisible(false);
+    setUnmounted(true);
     onComplete?.();
   };
 
+  if (unmounted) return null;
+
   return (
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={() => setUnmounted(true)}>
       {visible && (
         <motion.div
           key="cyberhub-logo-splash"
@@ -44,7 +54,7 @@ export const LogoSplash: React.FC<LogoSplashProps> = ({ onComplete }) => {
           onClick={handleSkip}
           className="fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center p-6 select-none cursor-pointer"
         >
-          <div className="w-full max-w-[300px] sm:max-w-[340px] flex items-center justify-center">
+          <div className="w-full max-w-[165px] sm:max-w-[195px] flex flex-col items-center justify-center">
             <svg viewBox="0 0 360 285" className="w-full h-auto" aria-label="CyberHub">
               <defs>
                 <linearGradient id="splashCapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -271,6 +281,16 @@ export const LogoSplash: React.FC<LogoSplashProps> = ({ onComplete }) => {
                 </tspan>
               </motion.text>
             </svg>
+
+            {/* Sleek loading line underneath logo */}
+            <div className="mt-4 w-36 sm:w-44 h-1.5 rounded-full bg-[#E2E8F0] overflow-hidden">
+              <motion.div
+                className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#04194A] via-[#0B5FFF] to-[#00C2FF]"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 2.35, ease: [0.22, 1, 0.36, 1] }}
+              />
+            </div>
           </div>
         </motion.div>
       )}

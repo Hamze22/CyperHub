@@ -27,7 +27,17 @@ function getPasswordStrength(pw: string): { label: string; score: number; color:
 }
 
 export const AuthPages: React.FC = () => {
-  const { currentPage, navigate, loginDemo, updateUserProfile } = useApp();
+  const {
+    currentPage,
+    navigate,
+    loginDemo,
+    updateUserProfile,
+    signInWithEmail,
+    signUpWithEmail,
+    signInWithGoogle,
+    sendPasswordReset,
+    resendVerificationEmail,
+  } = useApp();
 
   const [fullName, setFullName] = useState('');
   const [username, setUsername] = useState('');
@@ -46,23 +56,45 @@ export const AuthPages: React.FC = () => {
 
   const strength = getPasswordStrength(password);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const formatAuthError = (err: unknown): string => {
+    const raw = err instanceof Error ? err.message : String(err);
+    if (raw.includes('auth/invalid-credential') || raw.includes('auth/wrong-password')) {
+      return 'Invalid email or password. Please verify your credentials.';
+    }
+    if (raw.includes('auth/user-not-found')) {
+      return 'No account found with this email address.';
+    }
+    if (raw.includes('auth/email-already-in-use')) {
+      return 'This email is already registered. Try signing in instead.';
+    }
+    if (raw.includes('auth/popup-closed-by-user')) {
+      return 'Google sign-in popup was closed before completion.';
+    }
+    return raw.replace('Firebase: ', '');
+  };
+
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
+    setSuccessMsg('');
     if (!email.trim() || !password.trim()) {
       setErrorMsg('Please enter both email and password.');
       return;
     }
     setLoading(true);
-    setTimeout(() => {
+    try {
+      await signInWithEmail(email.trim(), password);
+    } catch (err) {
+      setErrorMsg(formatAuthError(err));
+    } finally {
       setLoading(false);
-      loginDemo(email.trim());
-    }, 500);
+    }
   };
 
-  const handleSignup = (e: React.FormEvent) => {
+  const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
+    setSuccessMsg('');
     if (!fullName.trim() || !username.trim() || !email.trim() || password.length < 6) {
       setErrorMsg('Please complete all required fields (password minimum 6 characters).');
       return;
@@ -76,28 +108,40 @@ export const AuthPages: React.FC = () => {
       return;
     }
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      updateUserProfile({
+    try {
+      await signUpWithEmail({
+        email: email.trim(),
+        password,
         fullName: fullName.trim(),
         username: username.trim().replace(/^@/, ''),
-        email: email.trim(),
         country,
         experienceLevel: expLevel,
         learningInterest: interest,
       });
-      navigate('auth-verify');
-    }, 600);
+    } catch (err) {
+      setErrorMsg(formatAuthError(err));
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const handleForgot = (e: React.FormEvent) => {
+  const handleForgot = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
+    setSuccessMsg('');
     if (!email.trim()) {
       setErrorMsg('Enter your registered email address.');
       return;
     }
-    setSuccessMsg(`Demo reset instructions prepared for ${email}.`);
+    setLoading(true);
+    try {
+      await sendPasswordReset(email.trim());
+      setSuccessMsg(`Password reset email sent to ${email.trim()}. Check your inbox.`);
+    } catch (err) {
+      setErrorMsg(formatAuthError(err));
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleReset = (e: React.FormEvent) => {
@@ -107,11 +151,20 @@ export const AuthPages: React.FC = () => {
       setErrorMsg('Passwords must match and be at least 6 characters.');
       return;
     }
-    setSuccessMsg('Password updated in demo session. You may now sign in.');
+    setSuccessMsg('Please open the Firebase password reset link sent to your email to confirm.');
   };
 
-  const handleGoogleNotice = () => {
-    setErrorMsg('Google OAuth login requires a connected backend OAuth provider. Please use the demo form below to explore CyberHub.');
+  const handleGoogleSignIn = async () => {
+    setErrorMsg('');
+    setSuccessMsg('');
+    setLoading(true);
+    try {
+      await signInWithGoogle();
+    } catch (err) {
+      setErrorMsg(formatAuthError(err));
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -140,9 +193,8 @@ export const AuthPages: React.FC = () => {
           </div>
         </div>
 
-        {/* Demo notice */}
         <div className="rounded-xl bg-[#EFF4FD] border border-[#0B5FFF]/15 px-3.5 py-2.5 text-xs text-[#475569]">
-          Frontend Demo Mode: Authentication interactions update local demo state until an identity backend is connected.
+          Sign in with your CyberHub Firebase account to sync lab progress, XP, certificates, and community posts across devices.
         </div>
 
         {errorMsg && (
@@ -222,16 +274,26 @@ export const AuthPages: React.FC = () => {
 
             <button
               type="button"
-              onClick={handleGoogleNotice}
+              onClick={handleGoogleSignIn}
+              disabled={loading}
               className="w-full h-11 rounded-xl bg-white border border-[#CBD5E1] text-sm font-semibold text-[#0F172A] hover:bg-[#F8FAFC] transition-colors"
             >
-              Continue with Google (OAuth UI Only)
+              Continue with Google
             </button>
 
             <div className="text-center text-xs text-[#5A6B89]">
               Don&apos;t have an account?{' '}
               <button type="button" onClick={() => navigate('auth-signup')} className="text-[#0B5FFF] hover:underline font-bold">
                 Sign Up
+              </button>
+            </div>
+            <div className="text-center">
+              <button
+                type="button"
+                onClick={() => loginDemo()}
+                className="text-xs text-[#64748B] hover:text-[#0F172A] underline"
+              >
+                Continue locally without signing in
               </button>
             </div>
           </form>
@@ -373,10 +435,11 @@ export const AuthPages: React.FC = () => {
 
             <button
               type="button"
-              onClick={handleGoogleNotice}
+              onClick={handleGoogleSignIn}
+              disabled={loading}
               className="w-full h-11 rounded-xl bg-white border border-[#CBD5E1] text-xs font-semibold text-[#0F172A] hover:bg-[#F8FAFC]"
             >
-              Sign up with Google (OAuth UI Only)
+              Sign up with Google
             </button>
           </form>
         )}
@@ -438,14 +501,30 @@ export const AuthPages: React.FC = () => {
             </div>
             <h1 className="text-xl font-extrabold text-[#0F172A]">Verify Your Email</h1>
             <p className="text-xs text-[#5A6B89] leading-relaxed">
-              In this frontend demo, your verification step is ready to confirm locally. Click below to complete onboarding.
+              A Firebase verification link has been sent to your email address. You can continue setting up your learning track now.
             </p>
-            <button
-              onClick={() => navigate('auth-onboarding')}
-              className="w-full h-12 rounded-xl cyber-gradient-btn text-white text-sm font-bold"
-            >
-              Confirm Demo Verification & Continue
-            </button>
+            <div className="space-y-2.5">
+              <button
+                onClick={() => navigate('auth-onboarding')}
+                className="w-full h-12 rounded-xl cyber-gradient-btn text-white text-sm font-bold"
+              >
+                Continue to Onboarding
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    await resendVerificationEmail();
+                    setSuccessMsg('Verification email resent.');
+                  } catch (err) {
+                    setErrorMsg(formatAuthError(err));
+                  }
+                }}
+                className="text-xs font-semibold text-[#0B5FFF] hover:underline"
+              >
+                Resend Verification Email
+              </button>
+            </div>
           </div>
         )}
 

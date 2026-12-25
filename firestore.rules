@@ -1,0 +1,193 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUserAccount(data, userId) {
+      return data.keys().hasAll(['uid', 'fullName', 'username'])
+        && data.keys().hasOnly([
+          'uid',
+          'fullName',
+          'username',
+          'country',
+          'bio',
+          'experienceLevel',
+          'learningInterest',
+          'skills',
+          'membership',
+          'enrolledCourseIds',
+          'completedLessonIds',
+          'completedLabIds',
+          'activeLabIds',
+          'quizScores',
+          'certificates',
+          'updatedAt'
+        ])
+        && data.uid == userId
+        && data.fullName is string && data.fullName.size() > 0 && data.fullName.size() <= 120
+        && data.username is string && data.username.size() > 0 && data.username.size() <= 60
+        && (!('country' in data) || (data.country is string && data.country.size() <= 80))
+        && (!('bio' in data) || (data.bio is string && data.bio.size() <= 500))
+        && (!('experienceLevel' in data) || data.experienceLevel in ['Beginner', 'Intermediate', 'Advanced'])
+        && (!('learningInterest' in data) || (data.learningInterest is string && data.learningInterest.size() <= 120))
+        && (!('skills' in data) || (data.skills is list && data.skills.size() <= 20))
+        && (!('membership' in data) || data.membership in ['Free', 'Premium'])
+        && (!('enrolledCourseIds' in data) || (data.enrolledCourseIds is list && data.enrolledCourseIds.size() <= 100))
+        && (!('completedLessonIds' in data) || (data.completedLessonIds is list && data.completedLessonIds.size() <= 500))
+        && (!('completedLabIds' in data) || (data.completedLabIds is list && data.completedLabIds.size() <= 100))
+        && (!('activeLabIds' in data) || (data.activeLabIds is list && data.activeLabIds.size() <= 100))
+        && (!('quizScores' in data) || data.quizScores is map)
+        && (!('certificates' in data) || (data.certificates is list && data.certificates.size() <= 100))
+        && (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    function isValidPrivateInfo(data, userId) {
+      return data.keys().hasAll(['uid', 'email'])
+        && data.keys().hasOnly(['uid', 'email', 'updatedAt'])
+        && data.uid == userId
+        && data.email is string && data.email.size() > 0 && data.email.size() <= 160
+        && (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    function isValidLabProgress(data, userId) {
+      return data.keys().hasAll(['uid', 'xp'])
+        && data.keys().hasOnly([
+          'uid',
+          'xp',
+          'streakDays',
+          'lastActiveDate',
+          'completedLabIds',
+          'completedMissionIds',
+          'passedAssessments',
+          'earnedBadgeIds',
+          'dailyChallengeCompletedDate',
+          'weeklyCompletedCount',
+          'simulatorResetCounters',
+          'updatedAt'
+        ])
+        && data.uid == userId
+        && data.xp is number && data.xp >= 0 && data.xp <= 1000000
+        && (!('streakDays' in data) || (data.streakDays is number && data.streakDays >= 0 && data.streakDays <= 10000))
+        && (!('lastActiveDate' in data) || (data.lastActiveDate is string && data.lastActiveDate.size() <= 32))
+        && (!('completedLabIds' in data) || (data.completedLabIds is list && data.completedLabIds.size() <= 100))
+        && (!('completedMissionIds' in data) || data.completedMissionIds is map)
+        && (!('passedAssessments' in data) || (data.passedAssessments is list && data.passedAssessments.size() <= 100))
+        && (!('earnedBadgeIds' in data) || (data.earnedBadgeIds is list && data.earnedBadgeIds.size() <= 100))
+        && (!('dailyChallengeCompletedDate' in data) || data.dailyChallengeCompletedDate == null || (data.dailyChallengeCompletedDate is string && data.dailyChallengeCompletedDate.size() <= 32))
+        && (!('weeklyCompletedCount' in data) || (data.weeklyCompletedCount is number && data.weeklyCompletedCount >= 0 && data.weeklyCompletedCount <= 1000))
+        && (!('simulatorResetCounters' in data) || data.simulatorResetCounters is map)
+        && (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    function isValidLeaderboardEntry(data, userId) {
+      return data.keys().hasAll(['uid', 'name', 'xp', 'solved'])
+        && data.keys().hasOnly(['uid', 'name', 'country', 'xp', 'solved', 'rankLabel', 'updatedAt'])
+        && data.uid == userId
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 80
+        && (!('country' in data) || (data.country is string && data.country.size() <= 24))
+        && data.xp is number && data.xp >= 0 && data.xp <= 1000000
+        && data.solved is number && data.solved >= 0 && data.solved <= 500
+        && (!('rankLabel' in data) || (data.rankLabel is string && data.rankLabel.size() <= 32))
+        && (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    function isValidCommunityPost(data, postId) {
+      return data.keys().hasAll(['id', 'authorId', 'title', 'content'])
+        && data.keys().hasOnly([
+          'id',
+          'authorId',
+          'authorName',
+          'authorUsername',
+          'authorAvatar',
+          'authorRole',
+          'authorCountry',
+          'type',
+          'category',
+          'tags',
+          'title',
+          'content',
+          'codeSnippet',
+          'imagePreview',
+          'createdAt',
+          'createdAtServer',
+          'likes',
+          'likedByMe',
+          'bookmarkedByMe',
+          'comments',
+          'shares'
+        ])
+        && data.id == postId
+        && data.authorId is string && data.authorId == request.auth.uid
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 200
+        && data.content is string && data.content.size() > 0 && data.content.size() <= 4000
+        && (!('authorName' in data) || (data.authorName is string && data.authorName.size() <= 120))
+        && (!('authorUsername' in data) || (data.authorUsername is string && data.authorUsername.size() <= 60))
+        && (!('tags' in data) || (data.tags is list && data.tags.size() <= 10))
+        && (!('likes' in data) || (data.likes is number && data.likes >= 0))
+        && (!('shares' in data) || (data.shares is number && data.shares >= 0));
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isValidId(userId) && isOwner(userId) && isValidUserAccount(incoming(), userId);
+      allow update: if isValidId(userId) && isOwner(userId) && isValidUserAccount(incoming(), userId)
+        && incoming().uid == existing().uid;
+      allow delete: if false;
+
+      match /private/info {
+        allow get: if isValidId(userId) && isOwner(userId);
+        allow create, update: if isValidId(userId) && isOwner(userId) && isValidPrivateInfo(incoming(), userId);
+        allow delete: if false;
+      }
+    }
+
+    match /labProgress/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create, update: if isValidId(userId) && isOwner(userId) && isValidLabProgress(incoming(), userId);
+      allow delete: if false;
+    }
+
+    match /leaderboard/{userId} {
+      allow get: if isValidId(userId);
+      allow list: if resource.data.xp >= 0;
+      allow create, update: if isValidId(userId) && isOwner(userId) && isValidLeaderboardEntry(incoming(), userId);
+      allow delete: if false;
+    }
+
+    match /communityPosts/{postId} {
+      allow get: if isValidId(postId);
+      allow list: if resource.data.title is string;
+      allow create: if isValidId(postId) && isSignedIn() && isValidCommunityPost(incoming(), postId);
+      allow update: if isValidId(postId) && isSignedIn()
+        && existing().authorId == request.auth.uid
+        && isValidCommunityPost(incoming(), postId)
+        && incoming().authorId == existing().authorId;
+      allow delete: if isValidId(postId) && isSignedIn() && existing().authorId == request.auth.uid;
+    }
+  }
+}
