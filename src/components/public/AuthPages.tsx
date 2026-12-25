@@ -70,6 +70,9 @@ export const AuthPages: React.FC = () => {
     if (raw.includes('auth/popup-closed-by-user')) {
       return 'Google sign-in popup was closed before completion.';
     }
+    if (raw.includes('auth/unauthorized-domain')) {
+      return 'Add this domain to Firebase Console -> Authentication -> Settings -> Authorized domains to enable Google Sign-In.';
+    }
     return raw.replace('Firebase: ', '');
   };
 
